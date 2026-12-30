@@ -1,0 +1,47 @@
+{
+  "id": "event-schema-sig-key-id-not-derived",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "A signed control event whose sig.key_id is the retired per-principal label '<actor_id>#k<epoch>' instead of the content-derived key_id of the signing KeyRecord. key_id has exactly one definition - base64url(SHA-256(JCS({alg, public_key}))) unpadded - so a container that names a key any other way names no key at all (PROTOCOL.md 4.3, 17.2.1, 17.2.4).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "sig_key_id_malformed",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZEVGRNK00000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "principal.grants",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 21,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "delegation": [
+        "service"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "01JADZATHRTY00000000000000#k1",
+      "value": "ZN1fNaxk1lshalQrO_4VyqTHIpDMm1bxrKJJmrylXqD5rakbj7uvkCT_lLguJt-pJ4jF1B6bt5HN-8BjhYTZDA"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ingress-data-integer-beyond-2p53-rejected",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "Rule 0 closes the JSON domain before rule 1: every number must be exactly representable as an IEEE 754 binary64, and an integer must be within |n| <= 2^53. The integer 9007199254740993 (2^53+1) breaks both limits, so the document is 400 malformed_cloudevent. RFC 8785 serializes numbers as binary64, so admitting it would make the size bound and the retry digest differ between implementations - and data is opaque but hashed (PROTOCOL.md 15.3 rule 0).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-4f21c9",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 9007199254740993
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "malformed_cloudevent"
+    }
+  }
+}

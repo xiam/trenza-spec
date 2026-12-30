@@ -1,0 +1,151 @@
+{
+  "id": "standalone-stream-gap-detected",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "gap-detected",
+  "description": "Positions 1, 2 and 4 of epoch 1: position 3 is a gap (TRZ-ENV-056).",
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0011STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 1,
+      "payload": {
+        "workflow": "release",
+        "step": "build"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0021STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 2,
+      "payload": {
+        "workflow": "release",
+        "step": "test"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0041STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 4,
+      "payload": {
+        "workflow": "release",
+        "step": "ship"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB1A0S7R3E4A5M6N7P8Q9R0S": [
+        "01JB1B0011STREAMEVENT00000",
+        "01JB1B0021STREAMEVENT00000",
+        "01JB1B0041STREAMEVENT00000"
+      ]
+    },
+    "gaps": [
+      {
+        "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+        "stream_epoch": 1,
+        "missing": [
+          3
+        ]
+      }
+    ],
+    "conflicts": []
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:9ce930c6c0c4108637b0bfd9282de24cffb5822748946b4e7a9cbbc02e3d64d2"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:8b213847f04a30d0457e6cbc6d6e1d59841ff3896a7277ff204ac601f5e668dc"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:cacbbf448a7cc733a62a4970c5316e2074c1195ca077744bff2467e118d42aec"
+      }
+    ],
+    "cores": {
+      "sha256:9ce930c6c0c4108637b0bfd9282de24cffb5822748946b4e7a9cbbc02e3d64d2": {
+        "event_id": "01JB1B0011STREAMEVENT00000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "unsigned",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      },
+      "sha256:8b213847f04a30d0457e6cbc6d6e1d59841ff3896a7277ff204ac601f5e668dc": {
+        "event_id": "01JB1B0021STREAMEVENT00000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "unsigned",
+        "copies": [
+          1
+        ],
+        "disposition": "member"
+      },
+      "sha256:cacbbf448a7cc733a62a4970c5316e2074c1195ca077744bff2467e118d42aec": {
+        "event_id": "01JB1B0041STREAMEVENT00000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "unsigned",
+        "copies": [
+          2
+        ],
+        "disposition": "member"
+      }
+    },
+    "streams": {
+      "01JB1A0S7R3E4A5M6N7P8Q9R0S": {
+        "authority": "unauthenticated",
+        "step": 4,
+        "first_author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "member_test": "unauthenticated",
+        "order": [
+          "01JB1B0011STREAMEVENT00000",
+          "01JB1B0021STREAMEVENT00000",
+          "01JB1B0041STREAMEVENT00000"
+        ],
+        "gaps": [
+          {
+            "stream_epoch": 1,
+            "missing": [
+              3
+            ]
+          }
+        ],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": []
+  }
+}

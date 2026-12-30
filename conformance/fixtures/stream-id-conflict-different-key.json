@@ -1,0 +1,65 @@
+{
+  "id": "stream-id-conflict-different-key",
+  "category": "stream-identity",
+  "description": "A stream.start from a different key (another actor on another host) that carries a stream_id already bound to (agent A, host A, default) is rejected with stream_id_conflict: a stream_id binds to exactly one key per domain and is never rebound (PROTOCOL.md 3, 9).",
+  "expected": "reject",
+  "reject_reason": "stream_id_conflict",
+  "admission_phase": "A",
+  "registry_before": {
+    "key": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "store_label": "default"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "state": "live",
+    "last_epoch": 1,
+    "last_seq": 9
+  },
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V0Y",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "stream.start",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTBKM4P6R8S0V2W4Y"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 1,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STBKM4P6R8S0V2W4XS",
+      "harness": "codex",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "store_label": "default",
+      "protocol_capabilities": [
+        "v1"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "value": "base64url-signature-current-key"
+    }
+  },
+  "registry_after": {
+    "key": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "store_label": "default"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "state": "live",
+    "last_epoch": 1,
+    "last_seq": 9
+  }
+}

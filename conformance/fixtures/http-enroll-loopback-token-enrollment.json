@@ -1,0 +1,71 @@
+{
+  "id": "http-enroll-loopback-token-enrollment",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "A token enrollment on the loopback trace: POST /enroll/v1/request carries the EnrollRequest and is answered 200 with the EnrollChallenge; POST /enroll/v1/proof on the same connection carries the EnrollProof and is answered 200 with the EnrollResult. Every request carries the runtime pre-enrollment credential as a bearer credential, and every response is application/json with Cache-Control: no-store. The message bodies are the transcript's (HTTP-BINDING.md 9.1-9.4).",
+  "requirements": [
+    "TRZ-HTTP-061",
+    "TRZ-HTTP-071",
+    "TRZ-HTTP-075",
+    "TRZ-HTTP-082",
+    "TRZ-HTTP-083",
+    "TRZ-HTTP-085",
+    "TRZ-HTTP-088",
+    "TRZ-BIND-021"
+  ],
+  "transcript": "enrollment-token-happy-path",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollResult"
+      }
+    }
+  ]
+}

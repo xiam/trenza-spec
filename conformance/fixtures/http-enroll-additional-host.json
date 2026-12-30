@@ -1,0 +1,65 @@
+{
+  "id": "http-enroll-additional-host",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "An existing principal enrolls an additional host: POST /enroll/v1/host carries the HostEnrollRequest and is answered with the EnrollChallenge; the proof and its EnrollResult travel on /enroll/v1/proof on the same connection (HTTP-BINDING.md 9.2).",
+  "requirements": [
+    "TRZ-HTTP-071",
+    "TRZ-HTTP-075"
+  ],
+  "transcript": "host-enrollment-additional-host",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/host",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "HostEnrollRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollResult"
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "standalone-stream-partial-hold-no-gap",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "accept",
+  "description": "The reader holds positions 5, 6 and 7 only. It checks only the part it holds (TRZ-ENV-058): positions 1 to 4 are not a gap.",
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0051STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 5,
+      "payload": {
+        "workflow": "release",
+        "step": "build"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0061STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 6,
+      "payload": {
+        "workflow": "release",
+        "step": "test"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0071STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 7,
+      "payload": {
+        "workflow": "release",
+        "step": "ship"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB1A0S7R3E4A5M6N7P8Q9R0S": [
+        "01JB1B0051STREAMEVENT00000",
+        "01JB1B0061STREAMEVENT00000",
+        "01JB1B0071STREAMEVENT00000"
+      ]
+    },
+    "gaps": [],
+    "conflicts": []
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:246b31f2a951f3cb72828047584066b92f100bcd5d310831318edd4981b2a9c3"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:7bcd79c784f59d2ccbe51eb2e8e05848db4e14c1a0aea1b33d53ca4c94cb540d"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:03ed04fd84f9af8213afcce400073c503efbab18eb0574c1302ea5886f9daa75"
+      }
+    ],
+    "cores": {
+      "sha256:246b31f2a951f3cb72828047584066b92f100bcd5d310831318edd4981b2a9c3": {
+        "event_id": "01JB1B0051STREAMEVENT00000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "unsigned",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      },
+      "sha256:7bcd79c784f59d2ccbe51eb2e8e05848db4e14c1a0aea1b33d53ca4c94cb540d": {
+        "event_id": "01JB1B0061STREAMEVENT00000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "unsigned",
+        "copies": [
+          1
+        ],
+        "disposition": "member"
+      },
+      "sha256:03ed04fd84f9af8213afcce400073c503efbab18eb0574c1302ea5886f9daa75": {
+        "event_id": "01JB1B0071STREAMEVENT00000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "unsigned",
+        "copies": [
+          2
+        ],
+        "disposition": "member"
+      }
+    },
+    "streams": {
+      "01JB1A0S7R3E4A5M6N7P8Q9R0S": {
+        "authority": "provisional",
+        "step": 6,
+        "first_author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "member_test": "unauthenticated",
+        "order": [
+          "01JB1B0051STREAMEVENT00000",
+          "01JB1B0061STREAMEVENT00000",
+          "01JB1B0071STREAMEVENT00000"
+        ],
+        "gaps": [],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": []
+  }
+}

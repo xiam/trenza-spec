@@ -1,0 +1,54 @@
+{
+  "id": "external-payload-integer-beyond-2p53",
+  "category": "bridge",
+  "expected": "reject",
+  "reject_reason": "json_domain_violation",
+  "grammar_reject": true,
+  "description": "A stored external.* event is a Trenza document, so the closed JSON domain of PROTOCOL.md 4.2 applies to it: the integer 9007199254740993 (2^53+1) inside data is outside |n| <= 2^53 and has no exact binary64 form, and the event that carries it is malformed (json_domain_violation at the broker, Phase B). The bridge refuses the same document at ingress (15.3 rule 0, a MUST).",
+  "input": {
+    "event_id": "01JADZEVTGH01K4P6R8S0V2W4X",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.fact",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-07T09:14:02.120Z",
+    "subject": "example/event-store#1284",
+    "context": {
+      "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+      "service": "gitlab-bridge",
+      "service_version": "2026.09",
+      "source_policy": "gitlab-hooks",
+      "time_source": "source",
+      "external_type": "com.gitlab.pipeline.success",
+      "data_content_type": "application/json"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-4f21c9",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 9007199254740993
+      }
+    },
+    "on_behalf_of": {
+      "kind": "service",
+      "id": "https://hooks.example.test/hooks/gitlab"
+    }
+  }
+}

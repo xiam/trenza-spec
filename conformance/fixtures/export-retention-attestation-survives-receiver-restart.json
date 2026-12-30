@@ -1,0 +1,93 @@
+{
+  "id": "export-retention-attestation-survives-receiver-restart",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "A receiver restart between the attestation and the record it authenticates. The finalizer commits leaf-a's attestation with its cursor; the restart rebuilds the trust state from what was finalized, so the finalized attestation set survives and the following record's broker_sig authenticates against it.",
+  "expected": "transition-valid",
+  "receiver": {
+    "domain": "agg",
+    "now": 0,
+    "authenticate_records": true,
+    "cursors": {},
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01KB0000000000000000000001",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das"
+        ],
+        "known": []
+      },
+      "incarnation": "01KE0000000000000000000001",
+      "pairing_id": "01KP0000000000000000000001",
+      "export_checkpoint": 0
+    }
+  },
+  "steps": [
+    {
+      "kind": "message",
+      "export_seq": 1,
+      "origin_domain": "leaf-a",
+      "origin_seq": 1,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000001",
+        "domain": "leaf-a",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+          "public_key": "G7mjxphNZ6C30lLrdjvmvnwMc2qUzJ6CDFScQ-W_PbU"
+        },
+        "not_before": "2026-10-01T00:00:00Z",
+        "valid_until": "2027-10-01T00:00:00Z",
+        "sig": {
+          "key_id": "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das",
+          "digest": "sha256:eca08f78472d04e5fdf6a4f0ce5def7b4bba1f4485efce40d787ae924ac298a9"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 1
+      },
+      "after": {
+        "attestations_finalized": {
+          "leaf-a": 1
+        }
+      }
+    },
+    {
+      "kind": "restart",
+      "outcome": {
+        "result": "recovered"
+      },
+      "after": {
+        "attestations_finalized": {
+          "leaf-a": 1
+        },
+        "export_checkpoint": 1
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 2,
+      "origin_domain": "leaf-a",
+      "origin_seq": 2,
+      "broker_time": "2026-10-20T00:00:00Z",
+      "broker_sig": {
+        "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+        "digest": "sha256:6560e7358c7690d18866671557743667e278f70a3e4c657a86861a3acde52bb2"
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 2
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 2
+        },
+        "export_checkpoint": 2
+      }
+    }
+  ]
+}

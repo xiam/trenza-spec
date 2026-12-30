@@ -1,0 +1,45 @@
+{
+  "id": "event-schema-authority-attestation-unsigned",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "An authority.attestation with no ENVELOPE sig. An unsigned attestation would let any writer on the authority stream mint a broker delegation, so it is refused in Phase A (PROTOCOL.md 5, 9, 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "control_event_unsigned",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZEVATTNS0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "authority.attestation",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 11,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "revoked": true,
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "TuDxB5PL5nkHeGUORiL2pkEhaza4dQdJu23HmSjJXJP_SAuQwArPfZC0bokeukZRAouzR0vH3jbgZPI1Eos8CA"
+      }
+    }
+  }
+}

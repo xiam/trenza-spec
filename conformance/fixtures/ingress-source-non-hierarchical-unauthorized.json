@@ -1,0 +1,47 @@
+{
+  "id": "ingress-source-non-hierarchical-unauthorized",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "v1 supports HIERARCHICAL sources only: a namespace is scheme://authority/path_prefix, so an absolute source with no authority ('urn:...') is inside the URI profile but can match no namespace and is 403 source_unauthorized. A non-hierarchical producer sits behind an adapter that mints an absolute hierarchical source (PROTOCOL.md 15.3, namespace matching).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-4f21c9",
+      "source": "urn:example:gitlab:pipeline:1284",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": "source_unauthorized"
+    }
+  }
+}

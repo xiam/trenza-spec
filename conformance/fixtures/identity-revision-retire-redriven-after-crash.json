@@ -1,0 +1,66 @@
+{
+  "id": "identity-revision-retire-redriven-after-crash",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "The retirement's decision is reserved and the record appended, but the broker crashes before the acceptance transaction: nothing has taken effect — the subject is still pinned with k2 — and admission does not resume until the rebuild barrier finalizes the RECORDED decision's complete retirement effect; only then is the subject's publish refused (§9 step 7, §17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "revocation",
+      "key_epoch": 3,
+      "publisher": "root",
+      "retire": true,
+      "append_only": true,
+      "outcome": {
+        "phase": "log",
+        "result": "appended",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "crash",
+      "outcome": {
+        "phase": "crash",
+        "result": "pending",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "barrier",
+      "outcome": {
+        "phase": "barrier",
+        "result": "re-applied",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "retired",
+        "key_epoch": 3,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "retired"
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "principal_retired",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

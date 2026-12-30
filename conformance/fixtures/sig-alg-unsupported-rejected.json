@@ -1,0 +1,17 @@
+{
+  "id": "sig-alg-unsupported-rejected",
+  "category": "signature",
+  "expected": "reject",
+  "profile": "rsa2048",
+  "description": "A KeyRecord naming an algorithm outside the domain's supported_algs is refused with alg_unsupported: the algorithm set is closed and negotiated, never inferred from the key (PROTOCOL.md 17.2.4, 19).",
+  "key_record": {
+    "alg": "rsa2048",
+    "key_id": "nTUKVNLp5fRPyX5Teepxdu_WrMnLpAQK29_RY0M0TFU",
+    "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+  },
+  "supported_algs": [
+    "ed25519",
+    "es256"
+  ],
+  "reject_reason": "alg_unsupported"
+}

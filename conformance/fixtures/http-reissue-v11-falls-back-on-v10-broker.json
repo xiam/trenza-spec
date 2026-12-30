@@ -1,0 +1,82 @@
+{
+  "id": "http-reissue-v11-falls-back-on-v10-broker",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "A v1.1 client tries POST /enroll/v1.1/credential_request first. The broker serves only generation v1 and answers 404, so the client repeats the exchange on /enroll/v1 and receives the legacy CredentialResult without key_epoch (HTTP-BINDING.md 3.2, 9.2; PROTOCOL.md 17.2.2).",
+  "requirements": [
+    "TRZ-HTTP-013",
+    "TRZ-HTTP-014",
+    "TRZ-HTTP-075",
+    "TRZ-HTTP-077"
+  ],
+  "transcript": "credential-reissue-v11-client-falls-back-on-v10-broker",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1.1/credential_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialRequest"
+      },
+      "response": {
+        "status": 404
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/credential_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "CredentialChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/credential_proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialProof"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "CredentialResult"
+      }
+    }
+  ]
+}

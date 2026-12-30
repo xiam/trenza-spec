@@ -1,0 +1,32 @@
+{
+  "id": "standalone-context-empty-label-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "An agent context with harness \"\": every context member is optional in a standalone event, and a present member keeps its value rule; harness is a non-empty string (TRZ-FAM-019, TRZ-ENV-028).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "com.example:door_opened",
+    "actor": {
+      "kind": "agent",
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    },
+    "context": {
+      "harness": ""
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "application",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-ENV-028"
+  ]
+}

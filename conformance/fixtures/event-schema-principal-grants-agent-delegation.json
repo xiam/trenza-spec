@@ -1,0 +1,47 @@
+{
+  "id": "event-schema-principal-grants-agent-delegation",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "A principal.grants granting delegation over agent. An agent is always a first-class enrolled principal and never a delegate, so the grantable set is {human, service, device} - the same closed set on_behalf_of.kind draws from (PROTOCOL.md 4.3, 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "delegation_kind_invalid",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZEVGRNX00000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "principal.grants",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 19,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "delegation": [
+        "agent"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "YV2tzg3IqPeaKTsVgkc3-8MrybL5S-99HTxms2bk74CkP9cHdy-3o_V-qaASxfjsOJPx6fxwB0v94mjQVMx2Cg"
+    }
+  }
+}

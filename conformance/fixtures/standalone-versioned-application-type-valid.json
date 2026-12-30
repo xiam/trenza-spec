@@ -1,0 +1,25 @@
+{
+  "id": "standalone-versioned-application-type-valid",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "An application type with a version suffix in the writer form: com.example:sensor.v2, base name com.example:sensor, version 2 (TRZ-FAM-236, TRZ-FAM-237). A reader of every minor accepts it (TRZ-FAM-239). The writer row selects it, so a writer claim of minor 3 with declared namespaces writes <namespace>:sensor.v2 and the harness grades the version suffix of the bytes that write returns.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0VERS10N2SENS0R0V2AA",
+    "type": "com.example:sensor.v2",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "unsigned",
+    "type_class": "application",
+    "carriage": "accept"
+  }
+}

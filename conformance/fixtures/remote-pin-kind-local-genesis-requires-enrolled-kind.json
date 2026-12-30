@@ -1,0 +1,20 @@
+{
+  "id": "remote-pin-kind-local-genesis-requires-enrolled-kind",
+  "category": "federated-replay",
+  "shape": "remote-pin-copy",
+  "description": "A local pin row cannot be written without the enrolled kind: a local genesis whose enrollment record states no kind is refused (enrolled_kind_required); NULL is reserved for remote copies (REFERENCE.md §9.3).",
+  "expected": "reject",
+  "this_domain": "leaf-a",
+  "steps": [
+    {
+      "kind": "genesis",
+      "home_domain": "leaf-a",
+      "actor_id": "01JA0000000000000000000027",
+      "envelope_actor_kind": "service",
+      "outcome": {
+        "result": "rejected",
+        "reason": "enrolled_kind_required"
+      }
+    }
+  ]
+}

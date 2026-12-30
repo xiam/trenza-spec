@@ -1,0 +1,47 @@
+{
+  "id": "http-enroll-message-malformed-rejected",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "reject",
+  "description": "A JSON EnrollRequest whose nonce_c is padded base64url is outside the message's closed value domain: the broker answers 400 message_malformed with the error body {error} only (HTTP-BINDING.md 9.5).",
+  "requirements": [
+    "TRZ-HTTP-085",
+    "TRZ-HTTP-092"
+  ],
+  "transcript": "enrollment-request-nonce-c-padded-rejected",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "message_malformed"
+        }
+      }
+    }
+  ]
+}

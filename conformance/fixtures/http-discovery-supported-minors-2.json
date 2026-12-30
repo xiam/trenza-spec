@@ -1,0 +1,86 @@
+{
+  "id": "http-discovery-supported-minors-2",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "accept",
+  "description": "The discovery document of a broker whose highest schema_minor is 2: supported_minors lists every schema_minor that the broker supports, so a client can decide without a delivery exchange if it may submit a carrier (HTTP-BINDING.md 3.1; PROTOCOL.md 19). The list has no 3, so a client submits no carrier of minor 3 to this broker.",
+  "requirements": [
+    "TRZ-HTTP-006",
+    "TRZ-HTTP-138",
+    "TRZ-HTTP-139",
+    "TRZ-HTTP-151"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "content_encodings": [
+      "identity"
+    ],
+    "log_last_origin_seq": 4210,
+    "enrollment": {
+      "base_url": "https://broker.example.test:7444/enroll",
+      "generations": [
+        "v1",
+        "v1.1"
+      ]
+    },
+    "supported_minors": [
+      0,
+      1,
+      2
+    ]
+  },
+  "credentials": {},
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/.well-known/trenza",
+        "headers": {
+          "Cache-Control": "no-cache"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "domain": "leaf-a",
+          "event_path": {
+            "base_url": "https://broker.example.test:7443/trenza",
+            "generations": [
+              "v1"
+            ]
+          },
+          "limits": {
+            "transport_ceiling_bytes": 1048576,
+            "inline_limit_bytes": 524288,
+            "max_fetch_wait_seconds": 30
+          },
+          "content_encodings": [
+            "identity"
+          ],
+          "enrollment": {
+            "base_url": "https://broker.example.test:7444/enroll",
+            "generations": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          "supported_minors": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}

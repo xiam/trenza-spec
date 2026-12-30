@@ -1,0 +1,43 @@
+{
+  "id": "event-schema-ack-recipient-host-valid",
+  "category": "event-schema",
+  "expected": "accept",
+  "description": "The same member on a receipt for a host-keyed delivery row (a host-scoped event, or a direct event to a stream target): `host_id` names the host the row's key includes, so the producer can tell this principal's two hosts apart (REFERENCE.md 6.5, 7.4).",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TC2",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 1,
+    "type": "ack",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZBRKR0KM4P6R8S0V2W4XA"
+    },
+    "stream_id": "01JADZSTRMBRM4P6R8S0V2W4XB",
+    "stream_epoch": 1,
+    "producer_seq": 4,
+    "producer_time": "2026-10-09T10:00:04.000Z",
+    "context": {
+      "host_id": "01JADZH0STCKM4P6R8S0V2W4XT",
+      "service": "trenza-broker",
+      "service_version": "1.1"
+    },
+    "routing": {
+      "scope": "direct",
+      "target": {
+        "kind": "actor",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    "causation_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+    "content_type": "application/json",
+    "payload": {
+      "acked_event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+      "state": "processed",
+      "recipient": {
+        "principal": "01JADZAGENTBKM4P6R8S0V2W4Y",
+        "host_id": "01JADZH0STBKM4P6R8S0V2W4XS"
+      }
+    }
+  }
+}

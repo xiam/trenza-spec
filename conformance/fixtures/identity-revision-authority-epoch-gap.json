@@ -1,0 +1,34 @@
+{
+  "id": "identity-revision-authority-epoch-gap",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "The root rotates the subject at epoch 4 against a pin at epoch 2: epochs are dense, so Phase B refuses identity_epoch_gap and consumes one sequence (§17.2).",
+  "expected": "reject",
+  "reject_reason": "identity_epoch_gap",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "rotation",
+      "key_epoch": 4,
+      "publisher": "root",
+      "key": "k4",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "identity_epoch_gap",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

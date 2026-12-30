@@ -1,0 +1,47 @@
+{
+  "id": "enrollment-request-nonce-c-padded-rejected",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "reject",
+  "description": "The request's nonce_c is the canonical nonce with its base64 padding restored. The bytes are the same and the string is not: a nonce is a canonical unpadded base64url value, so one nonce has exactly one spelling and an anti-replay index cannot be split by re-spelling the same 16 bytes. The broker refuses the message it received (PROTOCOL.md 17.2.1, value domains).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "loopback",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "candidate": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollRequest",
+      "body": {
+        "actor_kind": "agent",
+        "key": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "nonce_c": "JH-xvrqONFqUUNTvEpCN1g==",
+        "requested_at": "2026-09-07T12:00:00.000Z"
+      }
+    }
+  ],
+  "reject_reason": "message_malformed",
+  "credentials_before": [],
+  "credentials_after": []
+}

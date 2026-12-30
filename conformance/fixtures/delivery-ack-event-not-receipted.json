@@ -1,0 +1,59 @@
+{
+  "id": "delivery-ack-event-not-receipted",
+  "category": "acknowledgement",
+  "shape": "delivery-trace",
+  "expected": "transition-valid",
+  "description": "A receipt is an ordinary `ack` event routed to the producer of the event it acknowledged. When that producer fetches it and processes it, the row runs the whole delivery machine (entitled, delivered, processed) but the responder authors NO receipt for it: no event_id, no producer_seq taken from the broker's cursor, no broker_outbox row, no bytes (REFERENCE.md 7.4). Without the cut every receipt would mint another without end.",
+  "rows": [
+    {
+      "event": "receipt-1",
+      "type": "ack",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    }
+  ],
+  "bound_bytes": 1000,
+  "next_producer_seq": 10,
+  "steps": [
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-1",
+      "batch": [
+        "receipt-1"
+      ],
+      "projected_bytes": {},
+      "outcome": "answered",
+      "receipts": [],
+      "after": {
+        "rows": {
+          "receipt-1": "delivered"
+        },
+        "next_producer_seq": 10,
+        "unemitted": [],
+        "outbox_bytes": 0,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    },
+    {
+      "op": "ack",
+      "event": "receipt-1",
+      "ack": "processed",
+      "outcome": "advanced",
+      "receipts": [],
+      "after": {
+        "rows": {
+          "receipt-1": "processed"
+        },
+        "next_producer_seq": 10,
+        "unemitted": [],
+        "outbox_bytes": 0,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    }
+  ]
+}

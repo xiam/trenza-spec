@@ -1,0 +1,47 @@
+{
+  "id": "ingress-source-malformed-authority",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "A source that is MEANT to be absolute (it starts with a scheme) but is outside the closed profile is 400 malformed_cloudevent, not source_unresolvable: 'https://hooks.example.test:abc/...' has a non-decimal port, so it is a broken URI rather than a relative reference waiting for a base (PROTOCOL.md 15.3, one URI profile).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-4f21c9",
+      "source": "https://hooks.example.test:abc/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "malformed_cloudevent"
+    }
+  }
+}

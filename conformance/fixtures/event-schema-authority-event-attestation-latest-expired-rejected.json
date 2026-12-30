@@ -1,0 +1,84 @@
+{
+  "id": "event-schema-authority-event-attestation-latest-expired-rejected",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "The newer attestation activated and has since expired, while the older one's window still holds. The event is signed by the newer - effective - key, so Phase A passes and the AUTHORITY fails: supersession is permanent, so an expired latest attestation is not repaired by an older window. Otherwise a broker could let its current delegation lapse and silently fall back to a key the authority had already replaced (PROTOCOL.md 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "authority_invalid",
+  "authority_actor_id": "01JADZATHRTY00000000000000",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "attestations": [
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "bukRdHDOfnCZjeDjey2RJFERjkZMig4sj45-TISYLgwJvRH5auYqhZ7hGxnZpRyjYVrhGoMFr4MvgtpjuN8xDQ"
+      }
+    },
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LvGb7xxrSRr4iAkk9fSMvxWNve6oGr_ZRTJG7PxlwtQ",
+        "public_key": "Q6ro673tuWlBXQILASERgCJyKld3WMX6iNzZ2KIRZTM"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-05T00:00:00.000Z",
+      "valid_until": "2026-09-06T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "d3EUBk2dS8o1lv001S-hWhwxAfry1ts8sCFshp5TxG8EvwrnxI7BOwYLs9kutIfPoT0vn5dA0xs-G6vak8GLCA"
+      }
+    }
+  ],
+  "input": {
+    "event_id": "01JADZEVATEXX0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "enrollment.decision",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZBRKRAKM4P6R8S0V2W4XT"
+    },
+    "stream_id": "01JADZSTRMBRKR000000000000",
+    "stream_epoch": 1,
+    "producer_seq": 28,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-broker"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "enrollment_id": "01JADZENRA0000000000000000",
+      "decision": "approve",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "delegation": [
+        "device"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "LvGb7xxrSRr4iAkk9fSMvxWNve6oGr_ZRTJG7PxlwtQ",
+      "value": "uTq68BBthkuWxAtAM0_OB83nHluMit9lf2-d2U720Fwc1WpKe_0AzHYJE4JLrwbSSzx7kxqoUcX9XTpkBHRcCg"
+    }
+  }
+}

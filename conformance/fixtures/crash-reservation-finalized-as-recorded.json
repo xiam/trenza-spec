@@ -1,0 +1,77 @@
+{
+  "id": "crash-reservation-finalized-as-recorded",
+  "category": "crash-recovery",
+  "shape": "reservation-recovery",
+  "expected": "transition-valid",
+  "description": "The broker crashed between the JetStream append and the finalizing transaction: the record IS in the log at its reserved origin_seq and the pending_acceptance row is still there. Between the reservation and the restart the federation finalizer applied a remote group.membership: B left the group and C joined, so the membership the restart finds is {A, C}. The restart barrier finalizes the landed record FROM THE ROW — the accepted tombstone at the reserved position 1207, the registry cursor advanced to the reserved producer key (3, 8), entitlement rows for A and B at the recorded watermark 41 — never re-resolving the recipients under the restart membership, and deletes the reservation before any publish is answered (REFERENCE.md 9.2 step 6-7, 9.3 pending_acceptance, 6.4; PROTOCOL.md 6.2 (join_seq, leave_seq] exactly, 9, 17.2 the decision is durable before the append).",
+  "reservation": {
+    "event_id": "01JADZEVT0RESERVE000000001",
+    "stream_epoch": 3,
+    "producer_seq": 8,
+    "forecast_origin_seq": 1207,
+    "recipients": [
+      {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      {
+        "actor_id": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      }
+    ],
+    "entitled_at_watermark": 41
+  },
+  "cursor_before": {
+    "stream_epoch": 3,
+    "producer_seq": 7
+  },
+  "key_ownership_before": [
+    {
+      "key": "k1",
+      "source": "pinned"
+    },
+    {
+      "key": "k2",
+      "source": "pinned"
+    }
+  ],
+  "log_has_record": true,
+  "membership_at_restart": [
+    {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    {
+      "actor_id": "01JADZAGENTCKM4P6R8S0V2W4Z"
+    }
+  ],
+  "after": {
+    "finalized": true,
+    "reservation_present": false,
+    "tombstone": {
+      "result": "accepted",
+      "origin_seq": 1207
+    },
+    "registry_cursor": {
+      "stream_epoch": 3,
+      "producer_seq": 8
+    },
+    "key_ownership": [
+      {
+        "key": "k1",
+        "source": "pinned"
+      },
+      {
+        "key": "k2",
+        "source": "pinned"
+      }
+    ],
+    "entitlement_rows": [
+      {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "entitled_at_watermark": 41
+      },
+      {
+        "actor_id": "01JADZAGENTBKM4P6R8S0V2W4Y",
+        "entitled_at_watermark": 41
+      }
+    ]
+  }
+}

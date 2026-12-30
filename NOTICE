@@ -1,0 +1,9 @@
+Trenza
+Copyright 2026 The Trenza Authors
+
+This product includes software developed by The Trenza Authors, licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+This specification package contains no product code and carries no third-party
+runtime dependencies (see THIRD_PARTY_NOTICES.md). The reference product is in its
+own repository, which records the components it redistributes and their licenses.

@@ -1,0 +1,134 @@
+{
+  "id": "standalone-stream-duplicate-is-not-conflict",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "accept",
+  "description": "The same event held twice has one signed core: it is not a conflict (TRZ-ENV-057).",
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0011STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 1,
+      "payload": {
+        "workflow": "release",
+        "step": "build"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0011STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 1,
+      "payload": {
+        "workflow": "release",
+        "step": "build"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1B0021STREAMEVENT00000",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+      "producer_seq": 2,
+      "payload": {
+        "workflow": "release",
+        "step": "test"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB1A0S7R3E4A5M6N7P8Q9R0S": [
+        "01JB1B0011STREAMEVENT00000",
+        "01JB1B0021STREAMEVENT00000"
+      ]
+    },
+    "gaps": [],
+    "conflicts": []
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:9ce930c6c0c4108637b0bfd9282de24cffb5822748946b4e7a9cbbc02e3d64d2"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:9ce930c6c0c4108637b0bfd9282de24cffb5822748946b4e7a9cbbc02e3d64d2"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:8b213847f04a30d0457e6cbc6d6e1d59841ff3896a7277ff204ac601f5e668dc"
+      }
+    ],
+    "cores": {
+      "sha256:9ce930c6c0c4108637b0bfd9282de24cffb5822748946b4e7a9cbbc02e3d64d2": {
+        "event_id": "01JB1B0011STREAMEVENT00000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "unsigned",
+        "copies": [
+          0,
+          1
+        ],
+        "disposition": "member"
+      },
+      "sha256:8b213847f04a30d0457e6cbc6d6e1d59841ff3896a7277ff204ac601f5e668dc": {
+        "event_id": "01JB1B0021STREAMEVENT00000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "unsigned",
+        "copies": [
+          2
+        ],
+        "disposition": "member"
+      }
+    },
+    "streams": {
+      "01JB1A0S7R3E4A5M6N7P8Q9R0S": {
+        "authority": "unauthenticated",
+        "step": 4,
+        "first_author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "member_test": "unauthenticated",
+        "order": [
+          "01JB1B0011STREAMEVENT00000",
+          "01JB1B0021STREAMEVENT00000"
+        ],
+        "gaps": [],
+        "local_findings": [],
+        "duplicates": [
+          {
+            "core": "sha256:9ce930c6c0c4108637b0bfd9282de24cffb5822748946b4e7a9cbbc02e3d64d2",
+            "copies": [
+              0,
+              1
+            ]
+          }
+        ],
+        "successions": [],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": []
+  }
+}

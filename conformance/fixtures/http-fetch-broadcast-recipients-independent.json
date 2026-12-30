@@ -1,0 +1,296 @@
+{
+  "id": "http-fetch-broadcast-recipients-independent",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "reject",
+  "description": "One group event has a delivery row per recipient, with one recv_seq. Each recipient fetches its own row with its own token; one recipient's processed acknowledgement leaves the other's row delivered, and the other recipient cannot advance its row with the first recipient's token (HTTP-BINDING.md 8.1-8.3; PROTOCOL.md 6.2).",
+  "requirements": [
+    "TRZ-HTTP-105",
+    "TRZ-HTTP-120",
+    "TRZ-HTTP-121"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "delivery": {
+      "now": "2026-12-02T18:10:00.000Z",
+      "ack_wait_seconds": 30,
+      "max_deliver": 5,
+      "fetch_retry_horizon_seconds": 600,
+      "replay_horizon_seconds": 86400,
+      "max_clock_skew_seconds": 60
+    }
+  },
+  "credentials": {
+    "r-h1": {
+      "actor_id": "01JADZRCPTAKM4P6R8S0V2W4XA",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "active",
+      "principal_state": "pinned"
+    },
+    "other": {
+      "actor_id": "01JADZ0THRAKM4P6R8S0V2W4XB",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STBKM4P6R8S0V2W4XS",
+      "credential_id": "01JADZCREDEKM4P6R8S0V2W4XE",
+      "credential_state": "active",
+      "principal_state": "pinned"
+    }
+  },
+  "envelopes": {
+    "g": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V06",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 23,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "group",
+        "target": {
+          "kind": "group",
+          "id": "ops"
+        }
+      },
+      "content_type": "text/markdown",
+      "payload": "hello 6",
+      "origin_domain": "leaf-a",
+      "origin_seq": 4206,
+      "broker_time": "2026-12-02T18:06:00.000Z",
+      "recv_seq": 4206
+    }
+  },
+  "deliveries": [
+    {
+      "event": "g",
+      "recipient": {
+        "principal": "01JADZRCPTAKM4P6R8S0V2W4XA"
+      },
+      "recv_seq": 4206,
+      "id": "g-r"
+    },
+    {
+      "id": "g-o",
+      "event": "g",
+      "recipient": {
+        "principal": "01JADZ0THRAKM4P6R8S0V2W4XB"
+      },
+      "recv_seq": 4206
+    }
+  ],
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/fetch",
+        "headers": {
+          "Authorization": "Bearer {{credential:r-h1}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fetch_id": "01M8VZ5X6SF000000000000001"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "fetch_id": "01M8VZ5X6SF000000000000001",
+          "replayed": false,
+          "deliveries": [
+            {
+              "event": {
+                "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V06",
+                "schema": "trenza.event",
+                "schema_major": 1,
+                "schema_minor": 0,
+                "type": "message",
+                "actor": {
+                  "kind": "agent",
+                  "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+                },
+                "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+                "stream_epoch": 3,
+                "producer_seq": 23,
+                "producer_time": "2026-12-02T18:04:10.000Z",
+                "context": {
+                  "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+                  "harness": "claude",
+                  "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+                },
+                "routing": {
+                  "scope": "group",
+                  "target": {
+                    "kind": "group",
+                    "id": "ops"
+                  }
+                },
+                "content_type": "text/markdown",
+                "payload": "hello 6",
+                "origin_domain": "leaf-a",
+                "origin_seq": 4206,
+                "broker_time": "2026-12-02T18:06:00.000Z",
+                "recv_seq": 4206
+              },
+              "recv_seq": 4206,
+              "attempt": 1,
+              "delivery_token": "{{token:tr}}",
+              "ack_deadline": "2026-12-02T18:10:30.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/fetch",
+        "headers": {
+          "Authorization": "Bearer {{credential:other}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fetch_id": "01M8VZ5X6TF000000000000002"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "fetch_id": "01M8VZ5X6TF000000000000002",
+          "replayed": false,
+          "deliveries": [
+            {
+              "event": {
+                "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V06",
+                "schema": "trenza.event",
+                "schema_major": 1,
+                "schema_minor": 0,
+                "type": "message",
+                "actor": {
+                  "kind": "agent",
+                  "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+                },
+                "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+                "stream_epoch": 3,
+                "producer_seq": 23,
+                "producer_time": "2026-12-02T18:04:10.000Z",
+                "context": {
+                  "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+                  "harness": "claude",
+                  "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+                },
+                "routing": {
+                  "scope": "group",
+                  "target": {
+                    "kind": "group",
+                    "id": "ops"
+                  }
+                },
+                "content_type": "text/markdown",
+                "payload": "hello 6",
+                "origin_domain": "leaf-a",
+                "origin_seq": 4206,
+                "broker_time": "2026-12-02T18:06:00.000Z",
+                "recv_seq": 4206
+              },
+              "recv_seq": 4206,
+              "attempt": 1,
+              "delivery_token": "{{token:to}}",
+              "ack_deadline": "2026-12-02T18:10:30.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/acks",
+        "headers": {
+          "Authorization": "Bearer {{credential:r-h1}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V06",
+          "delivery_token": "{{token:tr}}",
+          "outcome": "processed"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "result": "advanced",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V06",
+          "state": "processed",
+          "replayed": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/acks",
+        "headers": {
+          "Authorization": "Bearer {{credential:other}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V06",
+          "delivery_token": "{{token:tr}}",
+          "outcome": "processed"
+        }
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "stale_delivery"
+        }
+      }
+    }
+  ],
+  "after": {
+    "deliveries": {
+      "g-r": {
+        "state": "processed",
+        "attempt": 1
+      },
+      "g-o": {
+        "state": "delivered",
+        "attempt": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "http-discovery-document",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "accept",
+  "description": "An unauthenticated GET of /.well-known/trenza returns the discovery document: broker_id, domain, the event path's base URL and generations, the enrollment channel's base URL and its path generations, the v1 limits (1 MiB transport ceiling, 512 KiB inline limit, a fetch wait of at most 30 s) and the accepted content codings. It confers no trust (HTTP-BINDING.md 3.1).",
+  "requirements": [
+    "TRZ-BIND-027",
+    "TRZ-HTTP-006",
+    "TRZ-HTTP-009",
+    "TRZ-HTTP-010",
+    "TRZ-HTTP-011",
+    "TRZ-HTTP-151"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "content_encodings": [
+      "identity"
+    ],
+    "log_last_origin_seq": 4210,
+    "enrollment": {
+      "base_url": "https://broker.example.test:7444/enroll",
+      "generations": [
+        "v1",
+        "v1.1"
+      ]
+    }
+  },
+  "credentials": {},
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/.well-known/trenza",
+        "headers": {
+          "Cache-Control": "no-cache"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "domain": "leaf-a",
+          "event_path": {
+            "base_url": "https://broker.example.test:7443/trenza",
+            "generations": [
+              "v1"
+            ]
+          },
+          "limits": {
+            "transport_ceiling_bytes": 1048576,
+            "inline_limit_bytes": 524288,
+            "max_fetch_wait_seconds": 30
+          },
+          "content_encodings": [
+            "identity"
+          ],
+          "enrollment": {
+            "base_url": "https://broker.example.test:7444/enroll",
+            "generations": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

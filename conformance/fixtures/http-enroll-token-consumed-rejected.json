@@ -1,0 +1,66 @@
+{
+  "id": "http-enroll-token-consumed-rejected",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "reject",
+  "description": "A proof whose token has no use left is answered 403 token_consumed, a token refusal (HTTP-BINDING.md 9.5).",
+  "requirements": [
+    "TRZ-HTTP-092"
+  ],
+  "transcript": "enrollment-token-consumed",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "token_consumed"
+        }
+      }
+    }
+  ]
+}

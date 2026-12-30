@@ -1,0 +1,128 @@
+{
+  "id": "export-retention-attestation-wrong-origin-refused",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "Negative, wrong origin (REFERENCE.md §14.2 step 1). The relay agg carries the attestations of both leaf-a and leaf-b, and the receiver hub pins and finalizes both. A record that names origin leaf-a but whose broker_sig verifies only against leaf-b's attested broker key is refused origin_conflict (broker_unattested): a record is judged against the attestations finalized from ITS origin. Neither cursor nor checkpoint advances.",
+  "expected": "reject",
+  "receiver": {
+    "domain": "hub",
+    "now": 0,
+    "authenticate_records": true,
+    "cursors": {},
+    "controls": [],
+    "source": {
+      "exporter_domain": "agg",
+      "exporter_broker_id": "01KB0000000000000000000003",
+      "authority": {
+        "domain": "agg",
+        "authority_keys": [
+          "-7HP6ymHjyWfQwLMn3TZHQJKG8YUjxZPO6dKZGSMT6Y"
+        ],
+        "known": []
+      },
+      "incarnation": "01KE0000000000000000000001",
+      "pairing_id": "01KP0000000000000000000001",
+      "export_checkpoint": 0
+    },
+    "origins": {
+      "leaf-a": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das"
+        ],
+        "known": []
+      },
+      "leaf-b": {
+        "domain": "leaf-b",
+        "authority_keys": [
+          "PGYG3MbasfA5pzrsvPBguqXAgJzW8ZMl9u8_41J2m08"
+        ],
+        "known": []
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "message",
+      "export_seq": 1,
+      "origin_domain": "leaf-a",
+      "origin_seq": 1,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000001",
+        "domain": "leaf-a",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+          "public_key": "G7mjxphNZ6C30lLrdjvmvnwMc2qUzJ6CDFScQ-W_PbU"
+        },
+        "not_before": "2026-10-01T00:00:00Z",
+        "valid_until": "2027-10-01T00:00:00Z",
+        "sig": {
+          "key_id": "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das",
+          "digest": "sha256:eca08f78472d04e5fdf6a4f0ce5def7b4bba1f4485efce40d787ae924ac298a9"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 1
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 2,
+      "origin_domain": "leaf-b",
+      "origin_seq": 1,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000002",
+        "domain": "leaf-b",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "ZJtiJQdexCByf4dsSuTnAS5DqoyRwDKuuaWmf7qfv74",
+          "public_key": "OeB76P1yPAApTS0Ge4EOBdXIrxTmi2t0vdHR6jB9zmo"
+        },
+        "not_before": "2026-10-01T00:00:00Z",
+        "valid_until": "2027-10-01T00:00:00Z",
+        "sig": {
+          "key_id": "PGYG3MbasfA5pzrsvPBguqXAgJzW8ZMl9u8_41J2m08",
+          "digest": "sha256:5b37ccdfac2e62e032c1159a003ff092d05ececdd92c3a3dada94cd11a165ba1"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 2
+      },
+      "after": {
+        "attestations_finalized": {
+          "agg": 0,
+          "leaf-a": 1,
+          "leaf-b": 1
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 3,
+      "origin_domain": "leaf-a",
+      "origin_seq": 2,
+      "broker_time": "2026-10-20T00:00:00Z",
+      "broker_sig": {
+        "key_id": "ZJtiJQdexCByf4dsSuTnAS5DqoyRwDKuuaWmf7qfv74",
+        "digest": "sha256:6560e7358c7690d18866671557743667e278f70a3e4c657a86861a3acde52bb2"
+      },
+      "outcome": {
+        "result": "refused",
+        "reason": "origin_conflict",
+        "detail": "broker_unattested"
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 1,
+          "leaf-b": 1
+        },
+        "export_checkpoint": 2,
+        "state": "stopped",
+        "stopped_reason": "origin_conflict"
+      }
+    }
+  ]
+}

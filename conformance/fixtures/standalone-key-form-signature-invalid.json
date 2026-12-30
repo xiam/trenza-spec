@@ -1,0 +1,32 @@
+{
+  "id": "standalone-key-form-signature-invalid",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "PROTOCOL.md Appendix B.1 with its payload changed after signing. The event is well-formed (level a), and its signature is invalid (level b, TRZ-ENV-054). A carrier of it is refused with inner_sig_invalid.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+    "type": "message",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "content_type": "text/plain",
+    "payload": "Nightly backup failed.",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "C57OpJbZwZSjv_OhzFgeUe552jGtoFNotdJEvTpuLzyKOjLuNkSetk1JAB-xWUjy54oK-1YZLrfvCp6bu3XbDQ"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "invalid",
+    "type_class": "format",
+    "carriage": "inner_sig_invalid"
+  }
+}

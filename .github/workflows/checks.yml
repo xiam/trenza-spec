@@ -1,0 +1,27 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      # The formal models are not checked here: they need more time than this job has.
+      # The public copy does not hold the list of private names. Here,
+      # check-public-text only proves that no internal file is present. The names
+      # are checked in the source repository, before each publication.
+      - run: make check-fixtures check-signatures check-requirements check-backrefs check-public-text

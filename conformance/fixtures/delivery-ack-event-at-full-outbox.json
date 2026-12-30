@@ -1,0 +1,115 @@
+{
+  "id": "delivery-ack-event-at-full-outbox",
+  "category": "acknowledgement",
+  "shape": "delivery-trace",
+  "expected": "transition-valid",
+  "description": "The outbox is full (800 of 1000 un-emitted bytes). A batch that includes an ordinary message would need a 300-byte receipt and is refused outbox_full as a WHOLE — nothing changes, the `ack`-event row stays entitled and the fetch_id stays unused. A batch of the `ack` event alone authors no receipt, needs no room, and is answered; so is its acknowledgement.",
+  "rows": [
+    {
+      "event": "msg-1",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    {
+      "event": "receipt-1",
+      "type": "ack",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    }
+  ],
+  "bound_bytes": 1000,
+  "next_producer_seq": 10,
+  "outbox_before": [
+    {
+      "producer_seq": 8,
+      "bytes": 500
+    },
+    {
+      "producer_seq": 9,
+      "bytes": 300
+    }
+  ],
+  "steps": [
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-1",
+      "batch": [
+        "msg-1",
+        "receipt-1"
+      ],
+      "projected_bytes": {
+        "msg-1": 300
+      },
+      "outcome": "outbox_full",
+      "refusal": {
+        "size": 800,
+        "bound": 1000,
+        "oldest_producer_seq": 8
+      },
+      "receipts": [],
+      "after": {
+        "rows": {
+          "msg-1": "entitled",
+          "receipt-1": "entitled"
+        },
+        "next_producer_seq": 10,
+        "unemitted": [
+          8,
+          9
+        ],
+        "outbox_bytes": 800,
+        "fetch_ids_used": []
+      }
+    },
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-2",
+      "batch": [
+        "receipt-1"
+      ],
+      "projected_bytes": {},
+      "outcome": "answered",
+      "receipts": [],
+      "after": {
+        "rows": {
+          "msg-1": "entitled",
+          "receipt-1": "delivered"
+        },
+        "next_producer_seq": 10,
+        "unemitted": [
+          8,
+          9
+        ],
+        "outbox_bytes": 800,
+        "fetch_ids_used": [
+          "fetch-2"
+        ]
+      }
+    },
+    {
+      "op": "ack",
+      "event": "receipt-1",
+      "ack": "processed",
+      "outcome": "advanced",
+      "receipts": [],
+      "after": {
+        "rows": {
+          "msg-1": "entitled",
+          "receipt-1": "processed"
+        },
+        "next_producer_seq": 10,
+        "unemitted": [
+          8,
+          9
+        ],
+        "outbox_bytes": 800,
+        "fetch_ids_used": [
+          "fetch-2"
+        ]
+      }
+    }
+  ]
+}

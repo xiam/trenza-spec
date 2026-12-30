@@ -1,0 +1,73 @@
+{
+  "id": "event-schema-enrollment-pending-by-broker-principal",
+  "category": "event-schema",
+  "expected": "accept",
+  "description": "enrollment.pending, published by the enrolling broker principal on its own stream: the operator-visible notice that a tokenless enrollment awaits an authority decision, carrying the candidate KeyRecord and the host PROPOSAL ({id} or {new: name}) - the binding is not authoritative until a decision selects it (PROTOCOL.md 17.2.1; event-schemas.md Authority family).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "authority_actor_id": "01JADZATHRTY00000000000000",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "attestations": [
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "bukRdHDOfnCZjeDjey2RJFERjkZMig4sj45-TISYLgwJvRH5auYqhZ7hGxnZpRyjYVrhGoMFr4MvgtpjuN8xDQ"
+      }
+    }
+  ],
+  "input": {
+    "event_id": "01JADZEVPEND00000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "enrollment.pending",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZBRKRAKM4P6R8S0V2W4XT"
+    },
+    "stream_id": "01JADZSTRMBRKR000000000000",
+    "stream_epoch": 1,
+    "producer_seq": 5,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-broker"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "enrollment_id": "01JADZENRA0000000000000000",
+      "actor_kind": "service",
+      "key": {
+        "alg": "ed25519",
+        "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+        "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+      },
+      "host": {
+        "new": "db-01"
+      },
+      "requested_at": "2026-09-07T12:00:00.000Z",
+      "expires_at": "2026-09-07T13:00:05.000Z"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "value": "aYd4Qh6i3-dxyGmULfoCOoT7tZNUSMemZf-1JJEAvozIwW6VAi5MAiBHXG0Q5B8tfTw2xiDEL0KWvPV-TMDXBA"
+    }
+  }
+}

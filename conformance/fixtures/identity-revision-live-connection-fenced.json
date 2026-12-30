@@ -1,0 +1,58 @@
+{
+  "id": "identity-revision-live-connection-fenced",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A connection opened before an authority suspension commits is refused at its next request: the fence is evaluated per request, atomically with the request's effect, not at authentication only (§17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "revocation",
+      "key_epoch": 3,
+      "publisher": "broker",
+      "retire": false,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "suspended",
+        "key_epoch": 3,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "principal_suspended",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

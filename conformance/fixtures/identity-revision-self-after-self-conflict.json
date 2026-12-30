@@ -1,0 +1,53 @@
+{
+  "id": "identity-revision-self-after-self-conflict",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "Two distinct self rotations at epoch 3 (to k3 and to k3b), both signed by the predecessor key of epoch 2: the first admitted at the home broker is pinned with its key; the second is bindable in Phase A (the predecessor rule) and refused in Phase B as identity_conflict, consuming one sequence on the subject's stream (PROTOCOL.md §17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "k3",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 3,
+        "key": "k3",
+        "credentials": "c1",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "k3b",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "identity_conflict",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

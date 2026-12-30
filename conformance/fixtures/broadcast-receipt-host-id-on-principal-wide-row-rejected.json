@@ -1,0 +1,69 @@
+{
+  "id": "broadcast-receipt-host-id-on-principal-wide-row-rejected",
+  "category": "broadcast-fanout",
+  "shape": "broadcast-receipts",
+  "expected": "reject",
+  "reject_reason": "ack_recipient_host_mismatch",
+  "description": "A group delivery row is the principal-wide inbox every credential of the principal competes for: no host is the recipient. A receipt that attaches the fetching host would make one principal's single row look host-scoped, so `host_id` is refused where the key does not include it (`ack_recipient_host_mismatch`).",
+  "acked_event": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+    "routing": {
+      "scope": "group",
+      "target": {
+        "kind": "group",
+        "id": "01JADZGRPAKM4P6R8S0V2W4X3Q"
+      }
+    }
+  },
+  "delivery_rows": [
+    {
+      "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    {
+      "principal": "01JADZAGENTBKM4P6R8S0V2W4Y"
+    }
+  ],
+  "receipts": [
+    {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TD1",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 1,
+      "type": "ack",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZBRKR0KM4P6R8S0V2W4XA"
+      },
+      "stream_id": "01JADZSTRMBRM4P6R8S0V2W4XB",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-10-09T10:00:02.000Z",
+      "context": {
+        "host_id": "01JADZH0STCKM4P6R8S0V2W4XT",
+        "service": "trenza-broker",
+        "service_version": "1.1"
+      },
+      "routing": {
+        "scope": "direct",
+        "target": {
+          "kind": "actor",
+          "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+        }
+      },
+      "causation_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+      "content_type": "application/json",
+      "payload": {
+        "acked_event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+        "state": "delivered",
+        "recipient": {
+          "principal": "01JADZAGENTAKM4P6R8S0V2W4X",
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+        }
+      }
+    }
+  ],
+  "producer_view": {
+    "delivered": [],
+    "processed": []
+  }
+}

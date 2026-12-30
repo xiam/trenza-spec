@@ -1,0 +1,42 @@
+{
+  "id": "event-schema-ack-recipient-valid",
+  "category": "event-schema",
+  "expected": "accept",
+  "description": "A broker-authored delivered receipt names the one recipient it concerns with the typed optional `recipient {principal, host_id?}` member (event-schemas.md, an additive schema_minor 1 field, PROTOCOL.md 6.2, 19). `principal` is the recipient's actor id; a principal-wide delivery row carries no host_id.",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TC1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 1,
+    "type": "ack",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZBRKR0KM4P6R8S0V2W4XA"
+    },
+    "stream_id": "01JADZSTRMBRM4P6R8S0V2W4XB",
+    "stream_epoch": 1,
+    "producer_seq": 3,
+    "producer_time": "2026-10-09T10:00:03.000Z",
+    "context": {
+      "host_id": "01JADZH0STCKM4P6R8S0V2W4XT",
+      "service": "trenza-broker",
+      "service_version": "1.1"
+    },
+    "routing": {
+      "scope": "direct",
+      "target": {
+        "kind": "actor",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    "causation_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+    "content_type": "application/json",
+    "payload": {
+      "acked_event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+      "state": "delivered",
+      "recipient": {
+        "principal": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      }
+    }
+  }
+}

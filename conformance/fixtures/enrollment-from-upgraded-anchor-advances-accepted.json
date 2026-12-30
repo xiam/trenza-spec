@@ -1,0 +1,278 @@
+{
+  "id": "enrollment-from-upgraded-anchor-advances-accepted",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "accept",
+  "description": "The client holds root epoch 2 and the challenge presents a two-link chain that PASSES THROUGH it and advances: link one introduces exactly the root the client holds, link two rotates on to epoch 3. The chain is re-verified in full from the immutable genesis anchor, binds to the held pair, and the client advances to the epoch-3 root - which is what signs the attestation and its status. Binding the chain to the held pair refuses another history without freezing the client on the epoch it happens to hold (PROTOCOL.md 17.2.1, client anchor state; 17.2.3).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "loopback",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "candidate": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    },
+    "new_root": {
+      "alg": "ed25519",
+      "key_id": "38mvwEkONy-tIvT9RFOIv0KY5_7OecYzJcTzeT8_zkI",
+      "public_key": "vjtPldHYddcd0vrPbF5NpXwaLHnerZ4fxcO1wd5UwCI"
+    },
+    "next_root": {
+      "alg": "ed25519",
+      "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+      "public_key": "3X6E0BCu0opBbpKPUMTAmsD5So9bNGVIFovdthzbcmM"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollToken",
+      "body": {
+        "v": 1,
+        "token_id": "01JADZTKNA0000000000000000",
+        "issuer": {
+          "alg": "ed25519",
+          "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+          "public_key": "3X6E0BCu0opBbpKPUMTAmsD5So9bNGVIFovdthzbcmM"
+        },
+        "audience": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "allowed_kinds": [
+          "agent"
+        ],
+        "max_uses": 1,
+        "expires_at": "2026-10-01T00:00:00.000Z",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "binding": {
+          "alg": "ed25519",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+          "value": "C8Jj38rOscFhQmEEjhffKMA-zjYe7gRNLF77qf6kq2AOHE-e9yC1Ig3dZNuOai9KoPlM6gCDc-BKr7z2_sZzBg"
+        }
+      }
+    },
+    {
+      "name": "EnrollRequest",
+      "body": {
+        "actor_kind": "agent",
+        "key": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "nonce_c": "QWdu3yFoeqq0qh3BsraRuQ",
+        "requested_at": "2026-09-07T12:00:00.000Z",
+        "token": {
+          "v": 1,
+          "token_id": "01JADZTKNA0000000000000000",
+          "issuer": {
+            "alg": "ed25519",
+            "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+            "public_key": "3X6E0BCu0opBbpKPUMTAmsD5So9bNGVIFovdthzbcmM"
+          },
+          "audience": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "allowed_kinds": [
+            "agent"
+          ],
+          "max_uses": 1,
+          "expires_at": "2026-10-01T00:00:00.000Z",
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "binding": {
+            "alg": "ed25519",
+            "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+          },
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+            "value": "C8Jj38rOscFhQmEEjhffKMA-zjYe7gRNLF77qf6kq2AOHE-e9yC1Ig3dZNuOai9KoPlM6gCDc-BKr7z2_sZzBg"
+          }
+        }
+      }
+    },
+    {
+      "name": "EnrollChallenge",
+      "body": {
+        "enrollment_id": "01JADZENRA0000000000000000",
+        "nonce_c": "QWdu3yFoeqq0qh3BsraRuQ",
+        "nonce_b": "v9EakA84IiAYrQuhHCzbqQ",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "broker_time": "2026-09-07T12:00:05.000Z",
+        "broker_attestation": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+          },
+          "domain": "LEAF-A",
+          "not_before": "2026-09-01T00:00:00.000Z",
+          "valid_until": "2026-12-01T00:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+            "value": "Fe3xUVjITDDcD6HAvh8GrOLZi7zEhI8EImBEub9UaVTt4G4MZA3ZZtaVHsxmYLOS7kmBdC0DTt3M8WN9gJbZBw"
+          }
+        },
+        "attestation_status": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "attestation_digest": "bQcluF2CHKw_E7PC1a8Deoqn1gBfppIoWBp2Ob9zs6c",
+          "root_epoch": 3,
+          "revoked": false,
+          "issued_at": "2026-09-07T09:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+            "value": "OQqppWniyMmrmVLBVs4fzZoMuguPE7gyKAfbQQavGeS_6xDZCQzBNzuZajQ9XArLfqRJY862ckkNJ6pI1jQ4CA"
+          }
+        },
+        "root_chain": [
+          {
+            "actor_id": "01JADZATHRTY00000000000000",
+            "key_epoch": 2,
+            "authority": "self",
+            "new_key": {
+              "alg": "ed25519",
+              "key_id": "38mvwEkONy-tIvT9RFOIv0KY5_7OecYzJcTzeT8_zkI",
+              "public_key": "vjtPldHYddcd0vrPbF5NpXwaLHnerZ4fxcO1wd5UwCI"
+            },
+            "grace_until": "2026-09-01T00:00:00.000Z",
+            "sig": {
+              "alg": "ed25519",
+              "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+              "value": "D-jUFsiU8rnIqAkRMDzaeSPEawc7LHaC90ndBtpWMoknkz0RliW55GcKCC1sM1RpLbdR6L8n8lFsaCpiC1wsCw"
+            }
+          },
+          {
+            "actor_id": "01JADZATHRTY00000000000000",
+            "key_epoch": 3,
+            "authority": "self",
+            "new_key": {
+              "alg": "ed25519",
+              "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+              "public_key": "3X6E0BCu0opBbpKPUMTAmsD5So9bNGVIFovdthzbcmM"
+            },
+            "grace_until": "2026-09-01T00:00:00.000Z",
+            "sig": {
+              "alg": "ed25519",
+              "key_id": "38mvwEkONy-tIvT9RFOIv0KY5_7OecYzJcTzeT8_zkI",
+              "value": "TYVqNVqpImaVOneekRN2ab-WFT74CvnvHmMQ1qaeNCQeUtxb_CnJ7w2oVSjEBhTKFJBFiRiBfBZ9GlUrvTAkCw"
+            }
+          }
+        ],
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "policy": {
+          "allowed_algs": [
+            "ed25519",
+            "es256"
+          ],
+          "token_required": false,
+          "approval_required": false
+        },
+        "expires_at": "2026-09-07T12:05:00.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "ha11G6rVpuyf_u8XJWBHdBQXybjq31ed0C_rs0G1AdDyRRURV-WHqdRfKpF1HewiLMiXTbNjSXQZIFZQTEa1AQ"
+        }
+      }
+    },
+    {
+      "name": "EnrollProof",
+      "body": {
+        "enrollment_id": "01JADZENRA0000000000000000",
+        "nonce_c": "QWdu3yFoeqq0qh3BsraRuQ",
+        "nonce_b": "v9EakA84IiAYrQuhHCzbqQ",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "actor_kind": "agent",
+        "key": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "expires_at": "2026-09-07T12:05:00.000Z",
+        "token": {
+          "v": 1,
+          "token_id": "01JADZTKNA0000000000000000",
+          "issuer": {
+            "alg": "ed25519",
+            "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+            "public_key": "3X6E0BCu0opBbpKPUMTAmsD5So9bNGVIFovdthzbcmM"
+          },
+          "audience": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "allowed_kinds": [
+            "agent"
+          ],
+          "max_uses": 1,
+          "expires_at": "2026-10-01T00:00:00.000Z",
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "binding": {
+            "alg": "ed25519",
+            "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+          },
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+            "value": "C8Jj38rOscFhQmEEjhffKMA-zjYe7gRNLF77qf6kq2AOHE-e9yC1Ig3dZNuOai9KoPlM6gCDc-BKr7z2_sZzBg"
+          }
+        },
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "value": "o8ovJEOX8vZ4IPKpDaX2RIGNkD6t2qPbsGR6keaH2sqEL1riZZSW4_Eivd3h2nyDxIwPQSnoSo5qZ818WUhzCg"
+        }
+      }
+    },
+    {
+      "name": "EnrollResult",
+      "body": {
+        "enrollment_id": "01JADZENRA0000000000000000",
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "key_epoch": 1,
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "credential_id": "01JADZCRDA0000000000000000",
+        "transport_credential": "SS16aIaI3hDpuPnoWpYSbx2ufrPHCXbQu9XCTUHL4pc",
+        "pinned_at": "2026-09-07T12:00:05.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "HcMGSQLBM8TpzluPMN0XZVMvFmtXV4_kpC2EyVRqpEW2Xe7BHMPKUEzSRf2IJz9IsQLkxofKPzEKof9pAA7SAQ"
+        }
+      }
+    }
+  ],
+  "states": [
+    "challenged",
+    "proof_received",
+    "committing",
+    "committed"
+  ],
+  "token_uses_before": {
+    "01JADZTKNA0000000000000000": 0
+  },
+  "credentials_before": [],
+  "credentials_after": [
+    {
+      "credential_id": "01JADZCRDA0000000000000000",
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "state": "active"
+    }
+  ],
+  "client_anchor_epoch": 2,
+  "client_current_root": "new_root"
+}

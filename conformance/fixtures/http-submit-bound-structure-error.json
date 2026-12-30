@@ -1,0 +1,289 @@
+{
+  "id": "http-submit-bound-structure-error",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "accept",
+  "description": "Two events that are bound and next in sequence, and that break a rule of the envelope: no producer_time at (3, 18), and a direct routing with no target at (3, 19). Each is 422 envelope_invalid, Phase B: the broker records a rejected tombstone and consumes the position. The repeat is the stored refusal, another event at a consumed position is seq_stale, and the event at (3, 20) is accepted (PROTOCOL.md 9; HTTP-BINDING.md 5.3).",
+  "requirements": [
+    "TRZ-HTTP-031",
+    "TRZ-HTTP-047",
+    "TRZ-ACC-003",
+    "TRZ-RPL-006"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "content_encodings": [
+      "identity"
+    ],
+    "log_last_origin_seq": 4210
+  },
+  "credentials": {
+    "a-active": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "active",
+      "principal_state": "pinned",
+      "key_record": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      }
+    }
+  },
+  "registry": [
+    {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "store_label": "default",
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "last_epoch": 3,
+      "last_seq": 17
+    }
+  ],
+  "envelopes": {
+    "no-time": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V70",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 18,
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "text/markdown",
+      "payload": "hello"
+    },
+    "no-target": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V71",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 19,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "direct"
+      },
+      "content_type": "text/markdown",
+      "payload": "hello"
+    },
+    "late": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V72",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 19,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "text/markdown",
+      "payload": "hello"
+    },
+    "good": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V73",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 20,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "text/markdown",
+      "payload": "hello"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "no-time"
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "envelope_invalid",
+          "phase": "B",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V70",
+          "replayed": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "no-time"
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "envelope_invalid",
+          "phase": "B",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V70",
+          "replayed": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "no-target"
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "envelope_invalid",
+          "phase": "B",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V71",
+          "replayed": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "late"
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "seq_stale",
+          "phase": "A",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V72"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "good"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "result": "accepted",
+          "ack": "persisted_local",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V73",
+          "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+          "stream_epoch": 3,
+          "producer_seq": 20,
+          "origin_seq": 4211,
+          "broker_time": "2026-12-02T18:04:11.532Z",
+          "replayed": false
+        }
+      }
+    }
+  ],
+  "after": {
+    "registry": [
+      {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "store_label": "default",
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "last_epoch": 3,
+        "last_seq": 20
+      }
+    ]
+  }
+}

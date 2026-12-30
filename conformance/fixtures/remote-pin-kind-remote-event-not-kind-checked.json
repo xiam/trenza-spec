@@ -1,0 +1,32 @@
+{
+  "id": "remote-pin-kind-remote-event-not-kind-checked",
+  "category": "federated-replay",
+  "shape": "remote-pin-copy",
+  "description": "No kind enforcement reads a remote copy: an event by the remote subject (envelope kind agent) reaching agg by replication is finalized on its origin facts and broker_sig, never compared with the NULL copy (PROTOCOL.md §14.6; REFERENCE.md §14.2).",
+  "expected": "transition-valid",
+  "this_domain": "agg",
+  "steps": [
+    {
+      "kind": "genesis",
+      "home_domain": "leaf-a",
+      "actor_id": "01JA0000000000000000000027",
+      "envelope_actor_kind": "service",
+      "outcome": {
+        "result": "applied"
+      },
+      "after": {
+        "actor_kind": null
+      }
+    },
+    {
+      "kind": "admit",
+      "envelope_actor_kind": "agent",
+      "outcome": {
+        "result": "finalized"
+      },
+      "after": {
+        "actor_kind": null
+      }
+    }
+  ]
+}

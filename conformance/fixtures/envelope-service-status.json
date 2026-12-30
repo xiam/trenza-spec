@@ -1,0 +1,33 @@
+{
+  "id": "envelope-service-status",
+  "category": "envelope",
+  "description": "A service principal (a control plane) emitting a status event with a closed service context {host_id, service, service_version} on a domain broadcast; a service carries no harness or runtime_revision (PROTOCOL.md 3, 4.3).",
+  "expected": "accept",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V01",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "status",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCAKM4P6R8S0V2W4X2"
+    },
+    "stream_id": "01JADZSTRMSKM4P6R8S0V2W4XV",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STBKM4P6R8S0V2W4XS",
+      "service": "control-plane",
+      "service_version": "2026.09"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "text": "dashboard reachable"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "http-reissue-v11-extended-result",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "A v1.1 re-issuance on a broker that serves both generations: CredentialRequest and CredentialProof travel on /enroll/v1.1, and the 200 answer to the proof is the v1.1 CredentialResult with key_epoch (HTTP-BINDING.md 9.2).",
+  "requirements": [
+    "TRZ-HTTP-075",
+    "TRZ-HTTP-077"
+  ],
+  "transcript": "credential-reissue-v11-extended-result-epoch-learned",
+  "broker": {
+    "generations": [
+      "v1",
+      "v1.1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1.1/credential_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "CredentialChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1.1/credential_proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialProof"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "CredentialResult"
+      }
+    }
+  ]
+}

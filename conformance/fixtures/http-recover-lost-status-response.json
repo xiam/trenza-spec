@@ -1,0 +1,100 @@
+{
+  "id": "http-recover-lost-status-response",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "A lost status response. The first status exchange commits its answer, but the client receives a 5xx without an error body, an undefined response, while the connection stays open. The client does not re-send the spent EnrollStatus: it runs a new status exchange - a new EnrollStatusRequest with a fresh nonce_s, its own challenge and a new EnrollStatus - and receives the committed state with the result (HTTP-BINDING.md 9.7; PROTOCOL.md 22.3 BR8).",
+  "requirements": [
+    "TRZ-HTTP-096",
+    "TRZ-HTTP-100",
+    "TRZ-HTTP-101",
+    "TRZ-BIND-025"
+  ],
+  "transcript": "enrollment-status-fresh-challenge-after-consumed-accepted",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/status_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollStatusRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollStatusChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/status",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollStatus"
+      },
+      "lost": "undefined-response"
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/status_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollStatusRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollStatusChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/status",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollStatus"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollStatusResponse"
+      }
+    }
+  ]
+}

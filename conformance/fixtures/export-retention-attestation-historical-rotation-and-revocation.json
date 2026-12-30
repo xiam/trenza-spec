@@ -1,0 +1,249 @@
+{
+  "id": "export-retention-attestation-historical-rotation-and-revocation",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "Historical rotation with an explicit learning order, then a broker-wide revocation (PROTOCOL.md §17.2.3). The receiver finalizes leaf-a's attestation A (key A, not_before 2026-10-01) and then B (key B, not_before 2026-11-01), which supersedes A. (a) Before any revocation is learned: a record signed under A at 2026-10-20, before B's not_before, authenticates; a record under A at 2026-11-05, after B activates, is refused (a probe: judged at the head, state unchanged); a record under B at 2026-11-05 authenticates. (b) The receiver then finalizes the §17.2.3 revoking form, which names the broker: from that moment the broker has no effective attestation at any judged instant. A record under B, and an old-timestamp replay under A at 2026-10-15, are both refused (probes), and the record under B arriving at the head is refused origin_conflict (broker_unattested) with neither cursor nor checkpoint advanced. The origin facts finalized before the revocation was learned (leaf-a 1..5) are unchanged. Revocation stays broker-wide; there is no key-scoped or time-scoped revocation.",
+  "expected": "reject",
+  "receiver": {
+    "domain": "agg",
+    "now": 0,
+    "authenticate_records": true,
+    "cursors": {},
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01KB0000000000000000000001",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das"
+        ],
+        "known": []
+      },
+      "incarnation": "01KE0000000000000000000001",
+      "pairing_id": "01KP0000000000000000000001",
+      "export_checkpoint": 0
+    }
+  },
+  "steps": [
+    {
+      "kind": "message",
+      "export_seq": 1,
+      "origin_domain": "leaf-a",
+      "origin_seq": 1,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000001",
+        "domain": "leaf-a",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+          "public_key": "G7mjxphNZ6C30lLrdjvmvnwMc2qUzJ6CDFScQ-W_PbU"
+        },
+        "not_before": "2026-10-01T00:00:00Z",
+        "valid_until": "2027-10-01T00:00:00Z",
+        "sig": {
+          "key_id": "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das",
+          "digest": "sha256:eca08f78472d04e5fdf6a4f0ce5def7b4bba1f4485efce40d787ae924ac298a9"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 1
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 2,
+      "origin_domain": "leaf-a",
+      "origin_seq": 2,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000001",
+        "domain": "leaf-a",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "UILJmCcExCDM-tTROaVYiqGxc3F2D77B2aYDTq_q1Xk",
+          "public_key": "7ILbCO7vNsb1nLMRyQnjR9XGai2EOfVHE6F0_nIGV68"
+        },
+        "not_before": "2026-11-01T00:00:00Z",
+        "valid_until": "2027-11-01T00:00:00Z",
+        "sig": {
+          "key_id": "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das",
+          "digest": "sha256:733eeb0e518452a64e132c7f3d0557f25d4d045c8c14b60de318b6a0320b1c1b"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 2
+      },
+      "after": {
+        "attestations_finalized": {
+          "leaf-a": 2
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 3,
+      "origin_domain": "leaf-a",
+      "origin_seq": 3,
+      "broker_time": "2026-10-20T00:00:00Z",
+      "broker_sig": {
+        "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+        "digest": "sha256:8ebc36e76ab6efad3b5fa118aca353dc6fe84d5a5360ab4bafffba674ca51b91"
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 3
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 3
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 4,
+      "origin_domain": "leaf-a",
+      "origin_seq": 4,
+      "broker_time": "2026-11-05T00:00:00Z",
+      "broker_sig": {
+        "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+        "digest": "sha256:0044dedf544ce6ebb816d01102319417a30262b284af50d4b29fa6e85c242ef1"
+      },
+      "probe": true,
+      "outcome": {
+        "result": "refused",
+        "reason": "origin_conflict",
+        "detail": "broker_unattested"
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 3
+        },
+        "export_checkpoint": 3,
+        "state": "active"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 4,
+      "origin_domain": "leaf-a",
+      "origin_seq": 4,
+      "broker_time": "2026-11-05T00:00:00Z",
+      "broker_sig": {
+        "key_id": "UILJmCcExCDM-tTROaVYiqGxc3F2D77B2aYDTq_q1Xk",
+        "digest": "sha256:0044dedf544ce6ebb816d01102319417a30262b284af50d4b29fa6e85c242ef1"
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 4
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 4
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 5,
+      "origin_domain": "leaf-a",
+      "origin_seq": 5,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000001",
+        "revoked": true,
+        "sig": {
+          "key_id": "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das",
+          "digest": "sha256:0cf09c8d2c008b712ecad89d9cdb9dd96613e4431ed4ee164f3f5db0a467651e"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 5
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 5
+        },
+        "attestations_finalized": {
+          "leaf-a": 3
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 6,
+      "origin_domain": "leaf-a",
+      "origin_seq": 6,
+      "broker_time": "2026-11-12T00:00:00Z",
+      "broker_sig": {
+        "key_id": "UILJmCcExCDM-tTROaVYiqGxc3F2D77B2aYDTq_q1Xk",
+        "digest": "sha256:c2deca31487f9b7a9a8977a0ce0e715ed5358306322c62d3186dc15832adc554"
+      },
+      "probe": true,
+      "outcome": {
+        "result": "refused",
+        "reason": "origin_conflict",
+        "detail": "broker_unattested"
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 5
+        },
+        "export_checkpoint": 5,
+        "state": "active"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 6,
+      "origin_domain": "leaf-a",
+      "origin_seq": 6,
+      "broker_time": "2026-10-15T00:00:00Z",
+      "broker_sig": {
+        "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+        "digest": "sha256:4f15588d0880bda8f4046ec768705c9e3fbcd615566e56f30d2bbb923d63c29f"
+      },
+      "probe": true,
+      "outcome": {
+        "result": "refused",
+        "reason": "origin_conflict",
+        "detail": "broker_unattested"
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 5
+        },
+        "export_checkpoint": 5,
+        "state": "active"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 6,
+      "origin_domain": "leaf-a",
+      "origin_seq": 6,
+      "broker_time": "2026-11-12T00:00:00Z",
+      "broker_sig": {
+        "key_id": "UILJmCcExCDM-tTROaVYiqGxc3F2D77B2aYDTq_q1Xk",
+        "digest": "sha256:c2deca31487f9b7a9a8977a0ce0e715ed5358306322c62d3186dc15832adc554"
+      },
+      "outcome": {
+        "result": "refused",
+        "reason": "origin_conflict",
+        "detail": "broker_unattested"
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 5
+        },
+        "export_checkpoint": 5,
+        "progress_floor": 5,
+        "state": "stopped",
+        "stopped_reason": "origin_conflict",
+        "stopped_detail": "broker_unattested"
+      }
+    }
+  ]
+}

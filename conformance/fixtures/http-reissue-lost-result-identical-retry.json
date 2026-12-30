@@ -1,0 +1,79 @@
+{
+  "id": "http-reissue-lost-result-identical-retry",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "A lost CredentialResult while the connection stays open: the client repeats the identical CredentialProof, the same bytes, on the connection that carried its challenge, before expires_at. The broker answers 200 with the stored result; no second credential exists (HTTP-BINDING.md 9.7; PROTOCOL.md 17.2.2).",
+  "requirements": [
+    "TRZ-HTTP-096",
+    "TRZ-HTTP-102",
+    "TRZ-BIND-025"
+  ],
+  "transcript": "credential-reissue-lost-result-retry",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/credential_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "CredentialChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/credential_proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialProof"
+      },
+      "lost": "undefined-response"
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/credential_proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialProof"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "CredentialResult"
+      }
+    }
+  ]
+}

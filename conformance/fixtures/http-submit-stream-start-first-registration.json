@@ -1,0 +1,123 @@
+{
+  "id": "http-submit-stream-start-first-registration",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "accept",
+  "description": "X3 over X2: the first signed stream.start of a new stream_id at (1, 1) is POSTed to /v1/events with the bearer credential. The broker binds the key (actor, host from the credential; store_label from the payload) and answers 200 with persisted_local, origin_seq and broker_time only after the commit (HTTP-BINDING.md 6.3, 6.6; PROTOCOL.md 3.3, 9, 22.3 BR2).",
+  "requirements": [
+    "TRZ-HTTP-035",
+    "TRZ-HTTP-036",
+    "TRZ-HTTP-045",
+    "TRZ-HTTP-046",
+    "TRZ-BIND-005",
+    "TRZ-BIND-006"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "content_encodings": [
+      "identity"
+    ],
+    "log_last_origin_seq": 4210
+  },
+  "credentials": {
+    "a-active": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "active",
+      "principal_state": "pinned",
+      "key_record": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      }
+    }
+  },
+  "registry": [],
+  "envelopes": {
+    "start": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V21",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "stream.start",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMBKM4P6R8S0V2W4XN",
+      "stream_epoch": 1,
+      "producer_seq": 1,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "application/json",
+      "payload": {
+        "store_label": "work-a",
+        "protocol_capabilities": [
+          "v1"
+        ]
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "TEtb7YStzvB_K7sQJXInamTLMmFWxlCmZw5EEIIY8oEZaiaPgf-rot5QdWI-TPdbXipAEwIJDBwlAbU6EcUSBQ"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "start"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "result": "accepted",
+          "ack": "persisted_local",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V21",
+          "stream_id": "01JADZSTRMBKM4P6R8S0V2W4XN",
+          "stream_epoch": 1,
+          "producer_seq": 1,
+          "origin_seq": 4211,
+          "broker_time": "2026-12-02T18:04:11.532Z",
+          "replayed": false
+        }
+      }
+    }
+  ],
+  "after": {
+    "registry": [
+      {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "store_label": "work-a",
+        "stream_id": "01JADZSTRMBKM4P6R8S0V2W4XN",
+        "last_epoch": 1,
+        "last_seq": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+{
+ "schema": "trenza-tlc-probes/v1",
+ "module": "Enrollment",
+ "mutations": [
+  {
+   "id": "M01",
+   "config": "Enrollment",
+   "desc": "`KeyTaken`: a rotation's key claim is left out of the namespace view",
+   "kind": "invariant",
+   "violated": "OneOwnerPerKey",
+   "edits": [
+    {
+     "old": "KeyTaken(k) == KeyPinned(k) \\/ KeyReserved(k) \\/ KeyEnrolling(k) \\/ KeyAttested(k)",
+     "new": "KeyTaken(k) == KeyPinned(k) \\/ KeyEnrolling(k) \\/ KeyAttested(k)"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "config": "Enrollment",
+   "desc": "`EnrollClaim`: step 1 of an enrollment does not see a pending rotation's claim",
+   "kind": "invariant",
+   "violated": "OneOwnerPerKey",
+   "edits": [
+    {
+     "old": "EnrollClaim ==\n  \\E s \\in Subjects, k \\in Keys :\n    /\\ ~HasPin(s)\n    /\\ enr = NoEnr\n    /\\ ~KeyTaken(k)\n    /\\ enr' = [subj |-> s, key |-> k]\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, bKeys, attOK, nextRow, tRes,\n                   log, pend, claim, indexValid, crashes, member, entOut>>",
+     "new": "EnrollClaim ==\n  \\E s \\in Subjects, k \\in Keys :\n    /\\ ~HasPin(s)\n    /\\ enr = NoEnr\n    /\\ ~(KeyPinned(k) \\/ KeyAttested(k))\n    /\\ enr' = [subj |-> s, key |-> k]\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, bKeys, attOK, nextRow, tRes,\n                   log, pend, claim, indexValid, crashes, member, entOut>>"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "config": "Enrollment",
+   "desc": "`Attest`: an attestation names a broker key without consulting the namespace",
+   "kind": "invariant",
+   "violated": "OneOwnerPerKey",
+   "edits": [
+    {
+     "old": "Attest ==\n  \\E k \\in Keys :\n    /\\ ~attOK\n    /\\ Cardinality(bKeys) < 2\n    /\\ ~KeyTaken(k)\n    /\\ bKeys' = bKeys \\cup {k}\n    /\\ attOK' = TRUE\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, nextRow, tRes, log, pend,\n                   claim, indexValid, crashes, member, entOut>>",
+     "new": "Attest ==\n  \\E k \\in Keys :\n    /\\ ~attOK\n    /\\ Cardinality(bKeys) < 2\n    /\\ bKeys' = bKeys \\cup {k}\n    /\\ attOK' = TRUE\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, nextRow, tRes, log, pend,\n                   claim, indexValid, crashes, member, entOut>>"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "config": "Enrollment",
+   "desc": "`Verdict`: Phase B refuses only keys other principals hold, not the subject's own",
+   "kind": "invariant",
+   "violated": "NoPrincipalRepinsOwnKey",
+   "edits": [
+    {
+     "old": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\"",
+     "new": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) /\\ c.key \\notin RangeOf(c.subject)\n       THEN \"key_already_enrolled\"\n  ELSE \"accept\""
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "config": "Enrollment",
+   "desc": "`Verdict`: remove the epoch-gap cell",
+   "kind": "property",
+   "violated": "EpochStepsByOne",
+   "edits": [
+    {
+     "old": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\"",
+     "new": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF FALSE THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\""
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "config": "Enrollment",
+   "desc": "`Verdict`: remove the `actor_retired` cell",
+   "kind": "property",
+   "violated": "RetiredIsAbsorbing",
+   "edits": [
+    {
+     "old": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\"",
+     "new": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF FALSE THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\""
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "config": "Enrollment",
+   "desc": "`Verdict`, `PredecessorKey`: no fence, and the verifier is the key of the greatest key-bearing epoch below the candidate's epoch, so a suspended subject restores itself",
+   "kind": "property",
+   "violated": "SuspendedExitsAreAuthoritySigned",
+   "edits": [
+    {
+     "old": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\"",
+     "new": "Verdict(c) ==\n  IF FALSE THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\""
+    },
+    {
+     "old": "PredecessorKey(s, e) == IF e > 1 THEN histKey[s][e - 1] ELSE NoKey",
+     "new": "PredecessorKey(s, e) ==\n  LET cands == { d \\in Epochs : d < e /\\ histKey[s][d] # NoKey }\n  IN  IF cands = {} THEN NoKey\n      ELSE histKey[s][CHOOSE d \\in cands : \\A d2 \\in cands : d2 <= d]"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "config": "Enrollment",
+   "desc": "`Verdict`: remove the root's revocation refusal",
+   "kind": "invariant",
+   "violated": "RootNeverSuspendedOrRetired",
+   "edits": [
+    {
+     "old": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\"",
+     "new": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF FALSE THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\""
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "config": "Enrollment",
+   "desc": "`Verdict`: remove `retire_not_authorized` (a self-signed retirement)",
+   "kind": "property",
+   "violated": "RetireByAuthorityOnly",
+   "edits": [
+    {
+     "old": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\"",
+     "new": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF FALSE THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\""
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "config": "Enrollment",
+   "desc": "`AuthorityHolds`: every publisher holds authority over every ordinary subject",
+   "kind": "property",
+   "violated": "ReserveUsesAuthority",
+   "edits": [
+    {
+     "old": "AuthorityHolds(pub, s) ==\n  s \\in Ordinary /\\ (pub = Root \\/ (pub = Broker /\\ attOK))",
+     "new": "AuthorityHolds(pub, s) ==\n  s \\in Ordinary /\\ TRUE"
+    }
+   ]
+  },
+  {
+   "id": "M11",
+   "config": "Enrollment",
+   "desc": "`Genesis`: admit a genesis without an effective attestation",
+   "kind": "property",
+   "violated": "GenesisRequiresEffectiveAttestation",
+   "edits": [
+    {
+     "old": "Genesis ==\n  /\\ indexValid\n  /\\ pend.row = NoOrd\n  /\\ nextRow <= MaxOrds\n  /\\ attOK\n  /\\ enr # NoEnr\n  /\\ ~HasPin(enr.subj)\n  /\\ pend' = [row |-> nextRow, subj |-> enr.subj, ep |-> 1, op |-> \"genesis\",\n              retire |-> FALSE, key |-> enr.key, route |-> \"authority\",\n              pub |-> Broker, ent |-> member]\n  /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, bKeys, attOK, nextRow, tRes, log,\n                 claim, indexValid, crashes, member, entOut>>",
+     "new": "Genesis ==\n  /\\ indexValid\n  /\\ pend.row = NoOrd\n  /\\ nextRow <= MaxOrds\n  /\\ enr # NoEnr\n  /\\ ~HasPin(enr.subj)\n  /\\ pend' = [row |-> nextRow, subj |-> enr.subj, ep |-> 1, op |-> \"genesis\",\n              retire |-> FALSE, key |-> enr.key, route |-> \"authority\",\n              pub |-> Broker, ent |-> member]\n  /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, bKeys, attOK, nextRow, tRes, log,\n                 claim, indexValid, crashes, member, entOut>>"
+    }
+   ]
+  },
+  {
+   "id": "M12",
+   "config": "Enrollment",
+   "desc": "`Rebuild`: the restart barrier discards a reservation whose record landed",
+   "kind": "invariant",
+   "violated": "LoggedHasDecision",
+   "edits": [
+    {
+     "old": "Rebuild ==\n  /\\ ~indexValid\n  /\\ indexValid' = TRUE\n  /\\ IF Landed\n       THEN /\\ FinalizeEffects(pend)\n            /\\ pend' = PendRec\n       ELSE /\\ pend' = PendRec\n            /\\ claim' = NoKey\n            /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, tRes, entOut, nextRow>>\n  /\\ UNCHANGED <<bKeys, attOK, log, crashes, member>>",
+     "new": "Rebuild ==\n  /\\ ~indexValid\n  /\\ indexValid' = TRUE\n  /\\ IF FALSE\n       THEN /\\ FinalizeEffects(pend)\n            /\\ pend' = PendRec\n       ELSE /\\ pend' = PendRec\n            /\\ claim' = NoKey\n            /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, tRes, entOut, nextRow>>\n  /\\ UNCHANGED <<bKeys, attOK, log, crashes, member>>"
+    }
+   ]
+  },
+  {
+   "id": "M13",
+   "config": "Enrollment",
+   "desc": "`Rebuild`: the barrier's discard does not release the key claim",
+   "kind": "invariant",
+   "violated": "ClaimIsReservationKey",
+   "edits": [
+    {
+     "old": "Rebuild ==\n  /\\ ~indexValid\n  /\\ indexValid' = TRUE\n  /\\ IF Landed\n       THEN /\\ FinalizeEffects(pend)\n            /\\ pend' = PendRec\n       ELSE /\\ pend' = PendRec\n            /\\ claim' = NoKey\n            /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, tRes, entOut, nextRow>>\n  /\\ UNCHANGED <<bKeys, attOK, log, crashes, member>>",
+     "new": "Rebuild ==\n  /\\ ~indexValid\n  /\\ indexValid' = TRUE\n  /\\ IF Landed\n       THEN /\\ FinalizeEffects(pend)\n            /\\ pend' = PendRec\n       ELSE /\\ pend' = PendRec\n            /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, tRes, entOut, nextRow, claim>>\n  /\\ UNCHANGED <<bKeys, attOK, log, crashes, member>>"
+    }
+   ]
+  },
+  {
+   "id": "M14",
+   "config": "Enrollment",
+   "desc": "`Finalize`: finalize a reservation whose record is not in the log",
+   "kind": "property",
+   "violated": "PinsComeFromLoggedRecords",
+   "edits": [
+    {
+     "old": "Finalize ==\n  /\\ indexValid\n  /\\ Landed\n  /\\ FinalizeEffects(pend)\n  /\\ pend' = PendRec\n  /\\ UNCHANGED <<bKeys, attOK, log, indexValid, crashes, member>>",
+     "new": "Finalize ==\n  /\\ indexValid\n  /\\ pend.row # NoOrd\n  /\\ FinalizeEffects(pend)\n  /\\ pend' = PendRec\n  /\\ UNCHANGED <<bKeys, attOK, log, indexValid, crashes, member>>"
+    }
+   ]
+  },
+  {
+   "id": "M15",
+   "config": "Enrollment",
+   "desc": "`FinalizeEffects`: the finalization re-resolves the entitlement under the current membership",
+   "kind": "property",
+   "violated": "EntitlementFromReservation",
+   "edits": [
+    {
+     "old": "FinalizeEffects(p) ==\n  /\\ tRes' = [tRes EXCEPT ![p.row] = IF p.op = \"genesis\" THEN \"gen\" ELSE \"rev\"]\n  /\\ pinSt' = [pinSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\"\n       ELSE IF p.op = \"revoke\" THEN \"suspended\"\n       ELSE \"pinned\"]\n  /\\ pinEp' = [pinEp EXCEPT ![p.subj] = p.ep]\n  /\\ histKey' = [histKey EXCEPT ![p.subj] =\n       IF p.op # \"revoke\" THEN [histKey[p.subj] EXCEPT ![p.ep] = p.key]\n       ELSE histKey[p.subj]]\n  /\\ streamSt' = [streamSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\" ELSE streamSt[p.subj]]\n  /\\ enr' = IF p.op = \"genesis\" THEN NoEnr ELSE enr\n  /\\ claim' = NoKey\n  /\\ entOut' = p.ent\n  /\\ nextRow' = nextRow + 1",
+     "new": "FinalizeEffects(p) ==\n  /\\ tRes' = [tRes EXCEPT ![p.row] = IF p.op = \"genesis\" THEN \"gen\" ELSE \"rev\"]\n  /\\ pinSt' = [pinSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\"\n       ELSE IF p.op = \"revoke\" THEN \"suspended\"\n       ELSE \"pinned\"]\n  /\\ pinEp' = [pinEp EXCEPT ![p.subj] = p.ep]\n  /\\ histKey' = [histKey EXCEPT ![p.subj] =\n       IF p.op # \"revoke\" THEN [histKey[p.subj] EXCEPT ![p.ep] = p.key]\n       ELSE histKey[p.subj]]\n  /\\ streamSt' = [streamSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\" ELSE streamSt[p.subj]]\n  /\\ enr' = IF p.op = \"genesis\" THEN NoEnr ELSE enr\n  /\\ claim' = NoKey\n  /\\ entOut' = member\n  /\\ nextRow' = nextRow + 1"
+    }
+   ]
+  },
+  {
+   "id": "M16",
+   "config": "Enrollment",
+   "desc": "`FinalizeEffects`: the finalization writes the tombstone but not the pin epoch",
+   "kind": "property",
+   "violated": "PinEffectAtomicWithTombstone",
+   "edits": [
+    {
+     "old": "FinalizeEffects(p) ==\n  /\\ tRes' = [tRes EXCEPT ![p.row] = IF p.op = \"genesis\" THEN \"gen\" ELSE \"rev\"]\n  /\\ pinSt' = [pinSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\"\n       ELSE IF p.op = \"revoke\" THEN \"suspended\"\n       ELSE \"pinned\"]\n  /\\ pinEp' = [pinEp EXCEPT ![p.subj] = p.ep]\n  /\\ histKey' = [histKey EXCEPT ![p.subj] =\n       IF p.op # \"revoke\" THEN [histKey[p.subj] EXCEPT ![p.ep] = p.key]\n       ELSE histKey[p.subj]]\n  /\\ streamSt' = [streamSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\" ELSE streamSt[p.subj]]\n  /\\ enr' = IF p.op = \"genesis\" THEN NoEnr ELSE enr\n  /\\ claim' = NoKey\n  /\\ entOut' = p.ent\n  /\\ nextRow' = nextRow + 1",
+     "new": "FinalizeEffects(p) ==\n  /\\ tRes' = [tRes EXCEPT ![p.row] = IF p.op = \"genesis\" THEN \"gen\" ELSE \"rev\"]\n  /\\ pinSt' = [pinSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\"\n       ELSE IF p.op = \"revoke\" THEN \"suspended\"\n       ELSE \"pinned\"]\n  /\\ pinEp' = pinEp\n  /\\ histKey' = [histKey EXCEPT ![p.subj] =\n       IF p.op # \"revoke\" THEN [histKey[p.subj] EXCEPT ![p.ep] = p.key]\n       ELSE histKey[p.subj]]\n  /\\ streamSt' = [streamSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\" ELSE streamSt[p.subj]]\n  /\\ enr' = IF p.op = \"genesis\" THEN NoEnr ELSE enr\n  /\\ claim' = NoKey\n  /\\ entOut' = p.ent\n  /\\ nextRow' = nextRow + 1"
+    }
+   ]
+  },
+  {
+   "id": "M17",
+   "config": "Enrollment",
+   "desc": "`FinalizeEffects`: the retirement effect does not retire the subject's streams",
+   "kind": "invariant",
+   "violated": "RetirementRetiresStreams",
+   "edits": [
+    {
+     "old": "FinalizeEffects(p) ==\n  /\\ tRes' = [tRes EXCEPT ![p.row] = IF p.op = \"genesis\" THEN \"gen\" ELSE \"rev\"]\n  /\\ pinSt' = [pinSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\"\n       ELSE IF p.op = \"revoke\" THEN \"suspended\"\n       ELSE \"pinned\"]\n  /\\ pinEp' = [pinEp EXCEPT ![p.subj] = p.ep]\n  /\\ histKey' = [histKey EXCEPT ![p.subj] =\n       IF p.op # \"revoke\" THEN [histKey[p.subj] EXCEPT ![p.ep] = p.key]\n       ELSE histKey[p.subj]]\n  /\\ streamSt' = [streamSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\" ELSE streamSt[p.subj]]\n  /\\ enr' = IF p.op = \"genesis\" THEN NoEnr ELSE enr\n  /\\ claim' = NoKey\n  /\\ entOut' = p.ent\n  /\\ nextRow' = nextRow + 1",
+     "new": "FinalizeEffects(p) ==\n  /\\ tRes' = [tRes EXCEPT ![p.row] = IF p.op = \"genesis\" THEN \"gen\" ELSE \"rev\"]\n  /\\ pinSt' = [pinSt EXCEPT ![p.subj] =\n       IF p.op = \"revoke\" /\\ p.retire THEN \"retired\"\n       ELSE IF p.op = \"revoke\" THEN \"suspended\"\n       ELSE \"pinned\"]\n  /\\ pinEp' = [pinEp EXCEPT ![p.subj] = p.ep]\n  /\\ histKey' = [histKey EXCEPT ![p.subj] =\n       IF p.op # \"revoke\" THEN [histKey[p.subj] EXCEPT ![p.ep] = p.key]\n       ELSE histKey[p.subj]]\n  /\\ streamSt' = [streamSt EXCEPT ![p.subj] =\n       streamSt[p.subj]]\n  /\\ enr' = IF p.op = \"genesis\" THEN NoEnr ELSE enr\n  /\\ claim' = NoKey\n  /\\ entOut' = p.ent\n  /\\ nextRow' = nextRow + 1"
+    }
+   ]
+  },
+  {
+   "id": "M18",
+   "config": "Enrollment",
+   "desc": "`Rebuild`: the branch for a reservation that did not land, or for no reservation, advances the cursor",
+   "kind": "property",
+   "violated": "CursorAdvancesWithTombstone",
+   "edits": [
+    {
+     "old": "Rebuild ==\n  /\\ ~indexValid\n  /\\ indexValid' = TRUE\n  /\\ IF Landed\n       THEN /\\ FinalizeEffects(pend)\n            /\\ pend' = PendRec\n       ELSE /\\ pend' = PendRec\n            /\\ claim' = NoKey\n            /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, tRes, entOut, nextRow>>\n  /\\ UNCHANGED <<bKeys, attOK, log, crashes, member>>",
+     "new": "Rebuild ==\n  /\\ ~indexValid\n  /\\ indexValid' = TRUE\n  /\\ IF Landed\n       THEN /\\ FinalizeEffects(pend)\n            /\\ pend' = PendRec\n       ELSE /\\ pend' = PendRec\n            /\\ claim' = NoKey\n            /\\ nextRow' = nextRow + 1\n            /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, tRes, entOut>>\n  /\\ UNCHANGED <<bKeys, attOK, log, crashes, member>>"
+    }
+   ]
+  },
+  {
+   "id": "M19",
+   "config": "Enrollment",
+   "desc": "`Reserve`: the reservation advances the producer cursor before any tombstone exists",
+   "kind": "invariant",
+   "violated": "RowsAreDense",
+   "edits": [
+    {
+     "old": "Reserve ==\n  \\E c \\in Cands(TRUE) :\n    /\\ indexValid\n    /\\ pend.row = NoOrd\n    /\\ nextRow <= MaxOrds\n    /\\ Verdict(c) = \"accept\"\n    /\\ pend' = [row |-> nextRow, subj |-> c.subject, ep |-> c.epoch, op |-> c.op,\n                retire |-> c.retire, key |-> c.key, route |-> c.route,\n                pub |-> c.pub, ent |-> member]\n    /\\ claim' = IF c.op = \"rotate\" THEN c.key ELSE NoKey\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, bKeys, attOK, nextRow, tRes, log,\n                   indexValid, crashes, member, entOut>>",
+     "new": "Reserve ==\n  \\E c \\in Cands(TRUE) :\n    /\\ indexValid\n    /\\ pend.row = NoOrd\n    /\\ nextRow <= MaxOrds\n    /\\ Verdict(c) = \"accept\"\n    /\\ pend' = [row |-> nextRow, subj |-> c.subject, ep |-> c.epoch, op |-> c.op,\n                retire |-> c.retire, key |-> c.key, route |-> c.route,\n                pub |-> c.pub, ent |-> member]\n    /\\ claim' = IF c.op = \"rotate\" THEN c.key ELSE NoKey\n    /\\ nextRow' = nextRow + 1\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, bKeys, attOK, tRes, log,\n                   indexValid, crashes, member, entOut>>"
+    }
+   ]
+  },
+  {
+   "id": "M20",
+   "config": "EnrollmentLedger",
+   "desc": "`Verdict` (core module, ledger configuration): the transport fence is removed, so a fenced request reaches Phase B and is refused with a row",
+   "kind": "invariant",
+   "violated": "FencedRequestsWriteNothing",
+   "edits": [
+    {
+     "old": "Verdict(c) ==\n  IF ~FenceOK(c.subject, c.route) THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\"",
+     "new": "Verdict(c) ==\n  IF FALSE THEN \"fence\"\n  ELSE IF c.subject = Root /\\ c.op = \"revoke\" THEN \"authority_invalid\"\n  ELSE IF c.route = \"authority\" /\\ ~AuthorityHolds(c.pub, c.subject)\n       THEN \"authority_invalid\"\n  ELSE IF c.route = \"self\" /\\ PredecessorKey(c.subject, c.epoch) = NoKey\n       THEN \"sig_invalid\"\n  ELSE IF ~HasPin(c.subject) THEN \"sig_invalid\"\n  ELSE IF ~c.formOk\n       THEN IF c.op = \"revoke\" THEN \"revocation_form_invalid\"\n            ELSE \"identity_revision_form_invalid\"\n  ELSE IF IsRetired(c.subject) THEN \"actor_retired\"\n  ELSE IF c.epoch < pinEp[c.subject] THEN \"identity_revision_stale_epoch\"\n  ELSE IF c.epoch = pinEp[c.subject] THEN \"identity_conflict\"\n  ELSE IF c.epoch > pinEp[c.subject] + 1 THEN \"identity_epoch_gap\"\n  ELSE IF c.op = \"revoke\" /\\ c.retire /\\ c.route = \"self\"\n       THEN \"retire_not_authorized\"\n  ELSE IF c.op = \"rotate\" /\\ KeyTaken(c.key) THEN \"key_already_enrolled\"\n  ELSE \"accept\""
+    }
+   ]
+  }
+ ],
+ "reachability": [
+  {
+   "id": "R01",
+   "config": "Enrollment",
+   "scenario": "A subject reaches epoch 5",
+   "predicate": "\\E s \\in Subjects : pinEp[s] = 5",
+   "fixtures": [
+    "identity-revision-restore-reissue-then-self-rotation"
+   ]
+  },
+  {
+   "id": "R02",
+   "config": "Enrollment",
+   "scenario": "One subject has pinned at least three distinct keys",
+   "predicate": "\\E s \\in Subjects : Cardinality(RangeOf(s)) >= 3",
+   "fixtures": []
+  },
+  {
+   "id": "R03",
+   "config": "Enrollment",
+   "scenario": "A subject was pinned again after a suspension (a key-less epoch between key-bearing ones)",
+   "predicate": "\\E s \\in Subjects, e \\in 2..(MaxEpoch - 1) :\n    histKey[s][e] = NoKey /\\ histKey[s][e - 1] # NoKey /\\ histKey[s][e + 1] # NoKey",
+   "fixtures": [
+    "identity-revision-restore-then-reissue"
+   ]
+  },
+  {
+   "id": "R04",
+   "config": "Enrollment",
+   "scenario": "A subject pinned at epoch 5 after a suspension, with at least three distinct keys in its history",
+   "predicate": "\\E s \\in Subjects :\n    IsPinned(s) /\\ pinEp[s] = 5 /\\ Cardinality(RangeOf(s)) >= 3\n    /\\ (\\E e \\in 2..4 : histKey[s][e] = NoKey)",
+   "fixtures": [
+    "identity-revision-restore-reissue-then-self-rotation"
+   ]
+  },
+  {
+   "id": "R05",
+   "config": "Enrollment",
+   "scenario": "A subject retired and its streams retired with it",
+   "predicate": "\\E s \\in Subjects : IsRetired(s) /\\ streamSt[s] = \"retired\"",
+   "fixtures": [
+    "identity-revision-retire-absorbing",
+    "identity-revision-suspended-then-retired"
+   ]
+  }
+ ]
+}

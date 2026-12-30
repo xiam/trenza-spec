@@ -1,0 +1,58 @@
+{
+  "id": "ingress-null-vs-omitted-exact-retry",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "dedup-noop",
+  "description": "Normalization step 1 unsets every null optional, so the null form and the omitted form are identical afterwards: an event first admitted WITHOUT a subject and retried with \"subject\": null hashes to the same admitted_digest and is an exact retry, not a source_id_conflict. The validator recomputes the digest from the retried body, so the claim is proven (PROTOCOL.md 15.3, normalization).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "prior": [
+    {
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "id": "gl-pipeline-6b0e",
+      "admitted_digest": "sha256:e879e20e291039e3232d9b7dc9f6acbdbee7b1ab68a186e732b044f7fd6135fc",
+      "event_id": "01JADZEVTG02K4P6R8S0V2W4X7",
+      "queued_at": "2026-09-07T09:14:02.480Z"
+    }
+  ],
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-6b0e",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": null,
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "event_id": "01JADZEVTG02K4P6R8S0V2W4X7",
+      "status": "replayed",
+      "queued_at": "2026-09-07T09:14:02.480Z"
+    }
+  }
+}

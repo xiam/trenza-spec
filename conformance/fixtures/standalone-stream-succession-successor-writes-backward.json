@@ -1,0 +1,191 @@
+{
+  "id": "standalone-stream-succession-successor-writes-backward",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "conflict-detected",
+  "description": "A committed to B at 1. B writes an admissible recovery at 3, then an ordinary event at the unused position 2. Writer result: TRZ-ENV-129 is broken: after the recovery at 3 the successor continues at 4, and a write before the recovery is no continuation; at 2 the author is still A, so B breaks TRZ-ENV-127 and TRZ-ENV-128 too. Minor 3: the recovery at 3 is a member; at 2 the author is still A, so B's event is foreign; 2 is a gap.",
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2ACS000000000000000001",
+      "type": "key.succession",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "next_key_id": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "MHeNHmDtG6ACvb2m9bXmUuZjfsjKvri4G6bkqh9a_yO7zePJeSQQRAT-DO-GaeasvADGlZDmravi5VQnWwuUDw"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2BRS000000000000000003",
+      "type": "key.succession",
+      "actor": {
+        "id": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 3,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "to": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538",
+        "value": "YasGkOG7vYY0yBABBztPt-1jXgnsHM61PtKaw0nkb4DZmR1837i1dMZ82S7mc7tXS8ZfsDhvx2DK3NewpfPaAg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2B0S000000000000000002",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 2,
+      "payload": {
+        "step": 2,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538",
+        "value": "5JY6vHlhukREKLSTo-va2rZ6DC0Cea9FIsxuZhPXvQxRsv6dnOfsIDmbplSqd3WU7GXqQgC04JTGcyY-WzzPCw"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB2S0000000000000000000S": [
+        "01JB2ACS000000000000000001",
+        "01JB2B0S000000000000000002",
+        "01JB2BRS000000000000000003"
+      ]
+    },
+    "gaps": [],
+    "conflicts": [
+      {
+        "kind": "actor",
+        "stream_id": "01JB2S0000000000000000000S"
+      }
+    ]
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:a0ada391b3a226286c0f9f194687c6b48081d0dcb596f9d1520f63f59c9e21bb"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:e22824b554e89369d18991047230b47f08a2cb66268875747eec04ab698c8357"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:fa46f3b82af0902fad0ede5e73d352181ca85eefff0835c90cea3acdd2f4d08d"
+      }
+    ],
+    "cores": {
+      "sha256:a0ada391b3a226286c0f9f194687c6b48081d0dcb596f9d1520f63f59c9e21bb": {
+        "event_id": "01JB2ACS000000000000000001",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      },
+      "sha256:e22824b554e89369d18991047230b47f08a2cb66268875747eec04ab698c8357": {
+        "event_id": "01JB2BRS000000000000000003",
+        "actor": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg",
+        "signature": "valid",
+        "copies": [
+          1
+        ],
+        "disposition": "member"
+      },
+      "sha256:fa46f3b82af0902fad0ede5e73d352181ca85eefff0835c90cea3acdd2f4d08d": {
+        "event_id": "01JB2B0S000000000000000002",
+        "actor": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg",
+        "signature": "valid",
+        "copies": [
+          2
+        ],
+        "disposition": "foreign"
+      }
+    },
+    "streams": {
+      "01JB2S0000000000000000000S": {
+        "authority": "authenticated",
+        "step": 2,
+        "first_author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "member_test": "authenticated",
+        "order": [
+          "01JB2ACS000000000000000001",
+          "01JB2BRS000000000000000003"
+        ],
+        "gaps": [
+          {
+            "stream_epoch": 1,
+            "missing": [
+              2
+            ]
+          }
+        ],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [
+          {
+            "core": "sha256:a0ada391b3a226286c0f9f194687c6b48081d0dcb596f9d1520f63f59c9e21bb",
+            "event_id": "01JB2ACS000000000000000001",
+            "stream_epoch": 1,
+            "producer_seq": 1,
+            "form": "commitment",
+            "author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+            "commitment": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538"
+          },
+          {
+            "core": "sha256:e22824b554e89369d18991047230b47f08a2cb66268875747eec04ab698c8357",
+            "event_id": "01JB2BRS000000000000000003",
+            "stream_epoch": 1,
+            "producer_seq": 3,
+            "form": "recovery",
+            "author": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg",
+            "commitment": null
+          }
+        ],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": []
+  },
+  "writer_result": [
+    {
+      "write": 2,
+      "breaks": [
+        "TRZ-ENV-127",
+        "TRZ-ENV-128",
+        "TRZ-ENV-129"
+      ]
+    }
+  ]
+}

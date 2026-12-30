@@ -1,0 +1,63 @@
+{
+  "id": "identity-revision-remote-apply-defers-on-reserved-claim",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "expected": "transition-valid",
+  "description": "The subject rotates to z5 at its home domain (accepted, epoch 3). At the remote domain a PENDING local rotation of another principal has CLAIMED z5 at its reservation - a key_ownership row with source reserved, not yet finalized or discarded. The remote's federation finalizer applies the subject's rotation in home-log order and meets the claim: the claim is exclusive but TRANSIENT, and the finalizer cannot pick another key for a record the home already made authoritative, so it DEFERS - nothing committed, the record left at the head of the source, the cursor unadvanced (40), no stopped_reason and no operator involved - and re-tries after the single writer's finalization or barrier resolves the claim: a claim turned into a pin is then the permanent key_collision of the -halts-source trace; a discarded claim lets the record apply as in -applies-home-order. key_collision is reserved for a key another principal durably owns (REFERENCE.md 9.2 step 6, 9.3 key_ownership, 14.2; PROTOCOL.md 17.2, 14.6).",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "remote": {
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "cursor": 40,
+    "history_keys": [
+      "k1"
+    ],
+    "reserved_keys": [
+      "z5"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "z5",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 3,
+        "key": "z5",
+        "credentials": "c1",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "apply",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "origin_seq": 41,
+      "key": "z5",
+      "outcome": {
+        "phase": "apply",
+        "result": "deferred",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

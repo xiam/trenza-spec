@@ -1,0 +1,39 @@
+{
+  "id": "identity-revision-retire-self-refused",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A self revocation with retire:true is retire_not_authorized in Phase B — retirement is an authority-only operation — and the subject stays pinned with its key (§17.2).",
+  "expected": "reject",
+  "reject_reason": "retire_not_authorized",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "revocation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "retire": true,
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "retire_not_authorized",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 2,
+        "key": "k2"
+      }
+    }
+  ]
+}

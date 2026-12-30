@@ -1,0 +1,101 @@
+{
+  "id": "ingress-source-default-port-leading-zero-matches",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "accept",
+  "description": "Namespace matching compares the port by DECIMAL VALUE, not as text: ':0443' is 443, the default for https, so it is removed during normalization and the source matches the namespace {https, hooks.example.test, /hooks/gitlab}. The STORED source keeps the producer's spelling (':0443'), because normalization decides membership only (PROTOCOL.md 15.3, namespace matching).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "base_uri": "https://hooks.example.test/hooks/gitlab/",
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "outbox_capacity": 8,
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-p0443",
+      "source": "https://hooks.example.test:0443/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "event_id": "01JADZEVTPRT1K4P6R8S0V2W4X",
+      "status": "admitted",
+      "queued_at": "2026-09-07T09:14:02.480Z"
+    }
+  },
+  "admitted": [
+    {
+      "event_id": "01JADZEVTPRT1K4P6R8S0V2W4X",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "external.fact",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+      },
+      "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-09-07T09:14:02.120Z",
+      "subject": "example/event-store#1284",
+      "context": {
+        "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+        "service": "gitlab-bridge",
+        "service_version": "2026.09",
+        "source_policy": "gitlab-hooks",
+        "time_source": "source",
+        "external_type": "com.gitlab.pipeline.success",
+        "data_content_type": "application/json"
+      },
+      "routing": {
+        "scope": "domain"
+      },
+      "content_type": "application/cloudevents+json",
+      "payload": {
+        "specversion": "1.0",
+        "id": "gl-pipeline-p0443",
+        "source": "https://hooks.example.test:0443/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1284",
+        "time": "2026-09-07T09:14:02.120Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1284,
+          "ref": "main",
+          "status": "success"
+        }
+      },
+      "on_behalf_of": {
+        "kind": "service",
+        "id": "https://hooks.example.test:0443/hooks/gitlab"
+      }
+    }
+  ]
+}

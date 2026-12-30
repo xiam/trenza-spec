@@ -1,0 +1,71 @@
+{
+  "id": "stream-reactivation-expired-wrong-epoch-rejected",
+  "category": "stream-identity",
+  "description": "A same-key reactivation of an expired reservation at an epoch other than last_epoch + 1 (here (4, 1) against last_epoch 2) is rejected as a gap in Phase A; the reservation is unchanged (PROTOCOL.md 3, 9, 10.2).",
+  "expected": "reject",
+  "reject_reason": "epoch_gap",
+  "admission_phase": "A",
+  "registry_before": {
+    "entry": null,
+    "reservation": {
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "key": {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "store_label": "default"
+      },
+      "state": "expired",
+      "last_epoch": 2,
+      "last_seq": 55
+    }
+  },
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V12",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "stream.start",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 4,
+    "producer_seq": 1,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "store_label": "default",
+      "protocol_capabilities": [
+        "v1"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "base64url-signature-current-key"
+    }
+  },
+  "registry_after": {
+    "entry": null,
+    "reservation": {
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "key": {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "store_label": "default"
+      },
+      "state": "expired",
+      "last_epoch": 2,
+      "last_seq": 55
+    }
+  }
+}

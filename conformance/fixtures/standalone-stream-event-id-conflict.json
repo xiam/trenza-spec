@@ -1,0 +1,104 @@
+{
+  "id": "standalone-stream-event-id-conflict",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "conflict-detected",
+  "description": "Two events without a position under one event_id with different signed cores (TRZ-ENV-057).",
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+      "type": "com.example:door_opened",
+      "actor": {
+        "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+      },
+      "payload": {
+        "door": "front"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+      "type": "com.example:door_opened",
+      "actor": {
+        "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+      },
+      "payload": {
+        "door": "back"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {},
+    "gaps": [],
+    "conflicts": [
+      {
+        "kind": "event_id",
+        "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5"
+      }
+    ]
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:19a95b05671ecdace481a58c968cd2a451e5b6f22537d1621ef86b6d96722b52"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:1ed8823e77169e85cff1292f0b4e239d14cece32ef588e4d982b111fc3ef60cb"
+      }
+    ],
+    "cores": {
+      "sha256:19a95b05671ecdace481a58c968cd2a451e5b6f22537d1621ef86b6d96722b52": {
+        "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+        "actor": "01JB1A0ACT0R2B4C6D8E0F2G4H",
+        "signature": "unsigned",
+        "copies": [
+          0
+        ],
+        "disposition": null
+      },
+      "sha256:1ed8823e77169e85cff1292f0b4e239d14cece32ef588e4d982b111fc3ef60cb": {
+        "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+        "actor": "01JB1A0ACT0R2B4C6D8E0F2G4H",
+        "signature": "unsigned",
+        "copies": [
+          1
+        ],
+        "disposition": null
+      }
+    },
+    "streams": {},
+    "id_collisions": [
+      {
+        "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+        "cores": [
+          {
+            "core": "sha256:19a95b05671ecdace481a58c968cd2a451e5b6f22537d1621ef86b6d96722b52",
+            "actor": "01JB1A0ACT0R2B4C6D8E0F2G4H",
+            "signature": "unsigned",
+            "copies": [
+              0
+            ]
+          },
+          {
+            "core": "sha256:1ed8823e77169e85cff1292f0b4e239d14cece32ef588e4d982b111fc3ef60cb",
+            "actor": "01JB1A0ACT0R2B4C6D8E0F2G4H",
+            "signature": "unsigned",
+            "copies": [
+              1
+            ]
+          }
+        ],
+        "attributed_to": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,447 @@
+{
+  "id": "standalone-stream-forged-opening",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "accept",
+  "description": "A's events 2 to 11 and an opening whose signature is invalid. Minor 3: the opening is invalid; step 6, one candidate A with valid signatures, so provisional with author A; members 2-11; no gap.",
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000002",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 2,
+      "payload": {
+        "step": 2,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "m2-z5SGmf6rpIFDhpv-4tzx6dKcdUif90oW3c-SB7eBODVZZWvBZmj-74m2RaG1gIwN7sS7djwT9b-Kq3IdODA"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000003",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 3,
+      "payload": {
+        "step": 3,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "98M2DtgIGa1vQEWUdg27oH2KcpWFEuKlY65SLnyUVZUVK6LyfvZOupT10Ci67YOiQ_1EyyROat-XFELH2mCIAg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000004",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 4,
+      "payload": {
+        "step": 4,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "_8wEvBqRDjk4wEiY6P4NUHwm5MViQVZgo-hZeZ881m8qtRHzSW2Ptqw1ijY3ZM6H1T3Ksiv9N062WpIIrWzDBg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000005",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 5,
+      "payload": {
+        "step": 5,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "NcGQrt3Z7uMQpNWhDPoI0dy1EKwfNWMWCrXjHFCVfUBQ4T-JF2B45valK65ESKpjLUGBaghMZLyXlVWLcDPnCQ"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000006",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 6,
+      "payload": {
+        "step": 6,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "R0FWQ1zQixmkgVCR-IjTt7PRS4f-LE3YGIfPrtuWINmPuJc0V3OtdgCWx-JdE8ipEpKAiNKAjEajZ_i44Ut6Cw"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000007",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 7,
+      "payload": {
+        "step": 7,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "rAAZqFnUNRuyzE0zV3Z4pWxlHuE1GZmTEzNoVYDJ8__avsii7KdCZwHVpziDrD8RlzOB-nXcKTGOP35a0IgrCA"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000008",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 8,
+      "payload": {
+        "step": 8,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "QlsrnXvpvXZsod9BC0KjukvBoLOZVYh5_e0ZC8LZaebXWhp4dMqNaTc8ty7vJvPBjCGrtomQYqoE-34a7x7GBQ"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000009",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 9,
+      "payload": {
+        "step": 9,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "0J3PAYYUwBrgYmpuFxXNdG_ZvnFX0XXSSUb1mBlkX0DfUlpOAP3GwQdvYntX2Ch0a05PoOs_YmJ8D5ZmGHk4Bg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000010",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 10,
+      "payload": {
+        "step": 10,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "Xu3ScHFLW7eogNwVh8AlNp7ijEddn88wIgo8l-1Mrmb5ZFw8mpkTt18K_q20Jo_lO2LlXgjnQ6EbRJZ6QEAOCg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000011",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 11,
+      "payload": {
+        "step": 11,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "-RodlMZyELDQRkYtqHZzOseKbt33MdiWh2jh-7xeT2aeRcB97tn9dOQLTFtyCk0wrCUF03IVUCR4hUh8G1sNDA"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000001",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "step": 1,
+        "variant": "0",
+        "forged": true
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "49eZc-P_lBD3ggRmNEVg2CO3WpPGUZfJa8tvhXreaQB2ewV9dHDw2ptKDH2FrwBLOJ-PE8f7mnYFJ1oWjw15Cg"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB2S0000000000000000000S": [
+        "01JB2A0S000000000000000001",
+        "01JB2A0S000000000000000002",
+        "01JB2A0S000000000000000003",
+        "01JB2A0S000000000000000004",
+        "01JB2A0S000000000000000005",
+        "01JB2A0S000000000000000006",
+        "01JB2A0S000000000000000007",
+        "01JB2A0S000000000000000008",
+        "01JB2A0S000000000000000009",
+        "01JB2A0S000000000000000010",
+        "01JB2A0S000000000000000011"
+      ]
+    },
+    "gaps": [],
+    "conflicts": []
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:50eab607e3ad13fdc01c9d656551bd7569b8742eacded77463fede8ba43b11f6"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:bb989b0cea1b0e567ae0a008a3a0af23cebcb6feb5b7d3e80384e7003feea465"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:378b2749fa991ad564b82f93c5f19caf54334863974ee9d5990405cb38b9aa13"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:260e9c7efba9fbe39f3e7efae6532623431ea50874d28d33bff5dbae7c49f52e"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:43af4a9dd768adbe867f7cb075eaa5c0a8117bbc8f2a34731ab68a20312e67cd"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:e1a6d38a6190d8d94fc409444e36c4e605e737d85b32bf68cadc12ccaf066614"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:0a1a51bacff7f3a972930c7afb61058f46df92fda32a90c679f44f9e90a5dc31"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:f1e26a5e56bfac0fa83b54125c3c661caa841bede55e33fd5f7243b106dcd03f"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:178766561e8e17e115e54b496ce8b10d2dd07453eb54be65e3e0f7bc9679bda8"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:5058e6fc26b13ed5f032d0ec53f0513fe13cf32541128ae81373464e63c781dc"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "invalid",
+        "core": "sha256:1fe4f95d53e2dbcc559a73f5080c3a3ee788c901697906d103b334c1a7e416f7"
+      }
+    ],
+    "cores": {
+      "sha256:50eab607e3ad13fdc01c9d656551bd7569b8742eacded77463fede8ba43b11f6": {
+        "event_id": "01JB2A0S000000000000000002",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      },
+      "sha256:bb989b0cea1b0e567ae0a008a3a0af23cebcb6feb5b7d3e80384e7003feea465": {
+        "event_id": "01JB2A0S000000000000000003",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          1
+        ],
+        "disposition": "member"
+      },
+      "sha256:378b2749fa991ad564b82f93c5f19caf54334863974ee9d5990405cb38b9aa13": {
+        "event_id": "01JB2A0S000000000000000004",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          2
+        ],
+        "disposition": "member"
+      },
+      "sha256:260e9c7efba9fbe39f3e7efae6532623431ea50874d28d33bff5dbae7c49f52e": {
+        "event_id": "01JB2A0S000000000000000005",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          3
+        ],
+        "disposition": "member"
+      },
+      "sha256:43af4a9dd768adbe867f7cb075eaa5c0a8117bbc8f2a34731ab68a20312e67cd": {
+        "event_id": "01JB2A0S000000000000000006",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          4
+        ],
+        "disposition": "member"
+      },
+      "sha256:e1a6d38a6190d8d94fc409444e36c4e605e737d85b32bf68cadc12ccaf066614": {
+        "event_id": "01JB2A0S000000000000000007",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          5
+        ],
+        "disposition": "member"
+      },
+      "sha256:0a1a51bacff7f3a972930c7afb61058f46df92fda32a90c679f44f9e90a5dc31": {
+        "event_id": "01JB2A0S000000000000000008",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          6
+        ],
+        "disposition": "member"
+      },
+      "sha256:f1e26a5e56bfac0fa83b54125c3c661caa841bede55e33fd5f7243b106dcd03f": {
+        "event_id": "01JB2A0S000000000000000009",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          7
+        ],
+        "disposition": "member"
+      },
+      "sha256:178766561e8e17e115e54b496ce8b10d2dd07453eb54be65e3e0f7bc9679bda8": {
+        "event_id": "01JB2A0S000000000000000010",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          8
+        ],
+        "disposition": "member"
+      },
+      "sha256:5058e6fc26b13ed5f032d0ec53f0513fe13cf32541128ae81373464e63c781dc": {
+        "event_id": "01JB2A0S000000000000000011",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          9
+        ],
+        "disposition": "member"
+      },
+      "sha256:1fe4f95d53e2dbcc559a73f5080c3a3ee788c901697906d103b334c1a7e416f7": {
+        "event_id": "01JB2A0S000000000000000001",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "invalid",
+        "copies": [
+          10
+        ],
+        "disposition": "invalid"
+      }
+    },
+    "streams": {
+      "01JB2S0000000000000000000S": {
+        "authority": "provisional",
+        "step": 6,
+        "first_author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "member_test": "authenticated",
+        "order": [
+          "01JB2A0S000000000000000002",
+          "01JB2A0S000000000000000003",
+          "01JB2A0S000000000000000004",
+          "01JB2A0S000000000000000005",
+          "01JB2A0S000000000000000006",
+          "01JB2A0S000000000000000007",
+          "01JB2A0S000000000000000008",
+          "01JB2A0S000000000000000009",
+          "01JB2A0S000000000000000010",
+          "01JB2A0S000000000000000011"
+        ],
+        "gaps": [],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": []
+  }
+}

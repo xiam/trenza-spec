@@ -1,0 +1,39 @@
+{
+  "id": "standalone-payload-and-attachment-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "Both payload and attachment: a standalone event carries at most one (TRZ-ENV-030).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "com.example:door_opened",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    },
+    "payload": {
+      "door": "front"
+    },
+    "attachment": {
+      "digest": {
+        "alg": "sha-256",
+        "value": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"
+      },
+      "byte_length": 2048,
+      "media_type": "image/jpeg"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "application",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-ENV-030"
+  ]
+}

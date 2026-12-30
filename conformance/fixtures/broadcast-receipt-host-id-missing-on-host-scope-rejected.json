@@ -1,0 +1,67 @@
+{
+  "id": "broadcast-receipt-host-id-missing-on-host-scope-rejected",
+  "category": "broadcast-fanout",
+  "shape": "broadcast-receipts",
+  "expected": "reject",
+  "reject_reason": "ack_recipient_host_mismatch",
+  "description": "A host-scoped delivery row is keyed (event, principal, host); a receipt that names the principal but not the host omits a member of the row's key, so it is refused (`ack_recipient_host_mismatch`): `host_id` is present exactly when the delivery key includes the host.",
+  "acked_event": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+    "routing": {
+      "scope": "host"
+    },
+    "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+  },
+  "delivery_rows": [
+    {
+      "principal": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+    },
+    {
+      "principal": "01JADZAGENTBKM4P6R8S0V2W4Y",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+    }
+  ],
+  "receipts": [
+    {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TD1",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 1,
+      "type": "ack",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZBRKR0KM4P6R8S0V2W4XA"
+      },
+      "stream_id": "01JADZSTRMBRM4P6R8S0V2W4XB",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-10-09T10:00:02.000Z",
+      "context": {
+        "host_id": "01JADZH0STCKM4P6R8S0V2W4XT",
+        "service": "trenza-broker",
+        "service_version": "1.1"
+      },
+      "routing": {
+        "scope": "direct",
+        "target": {
+          "kind": "actor",
+          "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+        }
+      },
+      "causation_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+      "content_type": "application/json",
+      "payload": {
+        "acked_event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+        "state": "delivered",
+        "recipient": {
+          "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+        }
+      }
+    }
+  ],
+  "producer_view": {
+    "delivered": [],
+    "processed": []
+  }
+}

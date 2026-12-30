@@ -1,0 +1,38 @@
+{
+  "id": "egress-native-bodyless-heartbeat",
+  "category": "bridge",
+  "shape": "bridge-egress",
+  "expected": "accept",
+  "description": "A bodyless event (no payload, no attachment) projects with neither data nor data_base64 and NO datacontenttype - the attribute describes an inline payload, so it is absent when there is none. The case uses heartbeat, a v1 type whose event can have no body; an ack requires a payload ({acked_event_id, state}, event-schemas.md) (deferred: PROTOCOL.md 20.1, egress projection; v1 has no normative text for it).",
+  "event": {
+    "event_id": "01JADZEVTNAT04K4P6R8S0V2W4",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "heartbeat",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMAK4P6R8S0V2W4X7Q",
+    "stream_epoch": 1,
+    "producer_seq": 7,
+    "producer_time": "2026-09-07T10:05:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAK4P6R8S0V2W4X7Q",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMDK4P6R8S0V2W4X7Q"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json"
+  },
+  "cloudevent": {
+    "specversion": "1.0",
+    "id": "01JADZEVTNAT04K4P6R8S0V2W4",
+    "source": "trenza://actor/01JADZAGENTAK4P6R8S0V2W4X7",
+    "type": "io.trenza.heartbeat",
+    "time": "2026-09-07T10:05:00.000Z"
+  }
+}

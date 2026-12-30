@@ -1,0 +1,83 @@
+{
+  "id": "ingress-relative-source-custom-scheme-resolved",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "accept",
+  "description": "Reference resolution is the GENERIC RFC 3986 section 5.2 algorithm, independent of the scheme: a 'trenza://' base resolves a relative source exactly as an 'https://' one does, so 'door/7' against 'trenza://hub.example.test/hooks/' stores 'trenza://hub.example.test/hooks/door/7' and that URI is the dedup key, on_behalf_of.id and what egress reproduces. A resolver that only knows registered schemes would reject this event (deferred: PROTOCOL.md 20.1, relative-source resolution; v1 has no normative text for it).",
+  "policy": {
+    "name": "trenza-hub",
+    "kind": "device",
+    "namespaces": [
+      {
+        "scheme": "trenza",
+        "authority": "hub.example.test",
+        "path_prefix": "/hooks"
+      }
+    ],
+    "base_uri": "trenza://hub.example.test/hooks/",
+    "routing": {
+      "scope": "host"
+    },
+    "max_event_bytes": 4096
+  },
+  "outbox_capacity": 4,
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "door-4411",
+      "source": "door/7",
+      "type": "com.example.door.opened",
+      "subject": "door-7"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "event_id": "01JADZEVTTRZ01K4P6R8S0V2W4",
+      "status": "admitted",
+      "queued_at": "2026-09-07T09:20:44.310Z"
+    }
+  },
+  "admitted": [
+    {
+      "event_id": "01JADZEVTTRZ01K4P6R8S0V2W4",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "external.fact",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZSRVCHBK4P6R8S0V2W4X7"
+      },
+      "stream_id": "01JADZSTRMHBK4P6R8S0V2W4X7",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-09-07T09:20:44.310Z",
+      "subject": "door-7",
+      "context": {
+        "host_id": "01JADZH0STHBK4P6R8S0V2W4X7",
+        "service": "device-hub",
+        "service_version": "2026.09",
+        "source_policy": "trenza-hub",
+        "time_source": "bridge",
+        "external_type": "com.example.door.opened"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "application/cloudevents+json",
+      "payload": {
+        "specversion": "1.0",
+        "id": "door-4411",
+        "source": "trenza://hub.example.test/hooks/door/7",
+        "type": "com.example.door.opened",
+        "subject": "door-7"
+      },
+      "on_behalf_of": {
+        "kind": "device",
+        "id": "trenza://hub.example.test/hooks/door/7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "standalone-type-not-allowed-for-claimed-kind-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "A runtime.revision with the claimed actor.kind human: when actor.kind is present, the allowed types per kind apply as a shape check, and runtime.revision is for agents only (TRZ-ENV-023).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "runtime.revision",
+    "actor": {
+      "kind": "human",
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    },
+    "payload": {
+      "revision_id": "01JADZREVMD4P6R8S0V2W4XYZ2",
+      "vendor": "anthropic",
+      "model": "claude"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "format",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-ENV-023"
+  ]
+}

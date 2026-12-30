@@ -1,0 +1,61 @@
+{
+  "id": "crash-reservation-empty-recipients-finalized",
+  "category": "crash-recovery",
+  "shape": "reservation-recovery",
+  "expected": "transition-valid",
+  "description": "A group-scoped event whose group had NO members at the reservation's membership watermark: the recipient set resolved to the empty set and was recorded as such. The record landed, so the restart barrier finalizes it exactly as recorded — the accepted tombstone at 1207, the registry cursor advanced to (3, 8), and ZERO entitlement rows — even though two principals joined the group between the reservation and the restart. An empty recipient set is a valid entitlement effect, not a refusal: (join_seq, leave_seq] is evaluated at the acceptance sequence and nobody was a member then (REFERENCE.md 6.4, 9.2 step 6-7; PROTOCOL.md 6.2).",
+  "reservation": {
+    "event_id": "01JADZEVT0RESERVE000000003",
+    "stream_epoch": 3,
+    "producer_seq": 8,
+    "forecast_origin_seq": 1207,
+    "recipients": [],
+    "entitled_at_watermark": 41
+  },
+  "cursor_before": {
+    "stream_epoch": 3,
+    "producer_seq": 7
+  },
+  "key_ownership_before": [
+    {
+      "key": "k1",
+      "source": "pinned"
+    },
+    {
+      "key": "k2",
+      "source": "pinned"
+    }
+  ],
+  "log_has_record": true,
+  "membership_at_restart": [
+    {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    {
+      "actor_id": "01JADZAGENTCKM4P6R8S0V2W4Z"
+    }
+  ],
+  "after": {
+    "finalized": true,
+    "reservation_present": false,
+    "tombstone": {
+      "result": "accepted",
+      "origin_seq": 1207
+    },
+    "registry_cursor": {
+      "stream_epoch": 3,
+      "producer_seq": 8
+    },
+    "key_ownership": [
+      {
+        "key": "k1",
+        "source": "pinned"
+      },
+      {
+        "key": "k2",
+        "source": "pinned"
+      }
+    ],
+    "entitlement_rows": []
+  }
+}

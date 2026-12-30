@@ -1,0 +1,9 @@
+{
+  "id": "event-schema-identity-revision-stale-epoch",
+  "category": "event-schema",
+  "description": "An identity.revision whose key_epoch is not greater than the pinned epoch is rejected as stale (SPECS.md 17.2 monotonic epoch).",
+  "expected": "reject",
+  "reject_reason": "identity_revision_stale_epoch",
+  "pinned_key_epoch": 3,
+  "revision_key_epoch": 3
+}

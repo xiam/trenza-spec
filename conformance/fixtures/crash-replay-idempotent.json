@@ -1,0 +1,9 @@
+{
+  "id": "crash-replay-idempotent",
+  "category": "crash-recovery",
+  "description": "After a client crash between broker PubAck and recording persisted_local, the client re-publishes; the broker deduplicates by event_id and expected-sequence, accepting no duplicate (SPECS.md 8.2, 10).",
+  "expected": "dedup-noop",
+  "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TCR",
+  "producer_seq": 7,
+  "already_accepted": true
+}

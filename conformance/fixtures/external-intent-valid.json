@@ -1,0 +1,46 @@
+{
+  "id": "external-intent-valid",
+  "category": "bridge",
+  "expected": "accept",
+  "description": "A door-unlock request relayed by a hub as an external.intent: the policy's type map makes it an intent, so retention_class is directive (a delivered-but-never-processed trigger stays visible); on_behalf_of is {kind: device} - the hub is the signing service, the device is the delegated principal; the CloudEvent carries no time, so context.time_source is bridge and producer_time is the bridge's receive time; it carries no datacontenttype, so context.data_content_type is absent (PROTOCOL.md 5.1, 15.3).",
+  "input": {
+    "event_id": "01JADZEVTHB01K4P6R8S0V2W4X",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.intent",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCHBK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMHBK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-07T09:20:44.000Z",
+    "subject": "front-door",
+    "retention_class": "directive",
+    "context": {
+      "host_id": "01JADZH0STHBK4P6R8S0V2W4X7",
+      "service": "device-hub",
+      "service_version": "2026.09",
+      "source_policy": "door-hub",
+      "time_source": "bridge",
+      "external_type": "com.example.door.unlock"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "door-unlock-3b",
+      "source": "https://hub.example.test/devices/front-door",
+      "type": "com.example.door.unlock",
+      "subject": "front-door"
+    },
+    "on_behalf_of": {
+      "kind": "device",
+      "id": "https://hub.example.test/devices/front-door"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "envelope-direct-without-target",
+  "category": "envelope",
+  "description": "A direct-scope event without routing.target is malformed: direct and group REQUIRE a target (PROTOCOL.md 6.1).",
+  "expected": "reject",
+  "reject_reason": "target_required",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V0A",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "direct"
+    },
+    "content_type": "text/plain",
+    "payload": "hi"
+  }
+}

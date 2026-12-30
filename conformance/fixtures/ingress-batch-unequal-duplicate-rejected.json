@@ -1,0 +1,86 @@
+{
+  "id": "ingress-batch-unequal-duplicate-rejected",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "A class holding unequal retry identities rejects the WHOLE batch before any commit: member 2 reuses member 0's (source, id) with a different body, so the response is 409 source_id_conflict naming member 2 and nothing is committed - there is never a committed partial prefix (PROTOCOL.md 15.3, batches).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "outbox_capacity": 8,
+  "request": {
+    "content_type": "application/cloudevents-batch+json",
+    "body": [
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-a001",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1284",
+        "time": "2026-09-07T09:14:02.120Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1284,
+          "ref": "main",
+          "status": "success"
+        }
+      },
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-b002",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1285",
+        "time": "2026-09-07T09:15:41.900Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1285,
+          "ref": "main",
+          "status": "success"
+        }
+      },
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-a001",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1284",
+        "time": "2026-09-07T09:14:02.120Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1284,
+          "ref": "main",
+          "status": "failed"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "error": "source_id_conflict",
+      "members": [
+        {
+          "index": 2,
+          "error": "source_id_conflict"
+        }
+      ]
+    }
+  }
+}

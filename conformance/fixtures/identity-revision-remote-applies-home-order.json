@@ -1,0 +1,106 @@
+{
+  "id": "identity-revision-remote-applies-home-order",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A rotation to k3 then a suspension accepted at the home broker (origin_seq 41, 42) are applied at another domain in the home log's order, each complete effect — the key included — written in the transaction that advances the replication cursor to that origin_seq; the remote pin converges to the home pin (§14.6, §17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "remote": {
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "cursor": 40,
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "k3",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 3,
+        "key": "k3",
+        "credentials": "c1",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "revocation",
+      "key_epoch": 4,
+      "publisher": "root",
+      "retire": false,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "suspended",
+        "key_epoch": 4,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "apply",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "origin_seq": 41,
+      "key": "k3",
+      "outcome": {
+        "phase": "apply",
+        "result": "applied",
+        "sequence_consumed": false
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 3,
+        "key": "k3",
+        "streams": "live",
+        "cursor": 41
+      }
+    },
+    {
+      "kind": "apply",
+      "operation": "revocation",
+      "key_epoch": 4,
+      "origin_seq": 42,
+      "retire": false,
+      "outcome": {
+        "phase": "apply",
+        "result": "applied",
+        "sequence_consumed": false
+      },
+      "after": {
+        "state": "suspended",
+        "key_epoch": 4,
+        "key": null,
+        "streams": "live",
+        "cursor": 42
+      }
+    }
+  ]
+}

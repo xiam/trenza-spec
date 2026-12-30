@@ -1,0 +1,45 @@
+{
+  "id": "identity-revision-broker-retired-by-attestation-revocation",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A broker principal is retired by the revocation form of authority.attestation — terminal: its pin is frozen with no key, its credential revoked and its streams retired — and a later attestation naming a fresh key is actor_retired: a retired broker is never resurrected (§17.2 authority partition, §17.2.3).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "broker",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "b2",
+    "credential": "cb1",
+    "history_keys": [
+      "b1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "attest",
+      "revoke": true,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "retired",
+        "key_epoch": 2,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "retired"
+      }
+    },
+    {
+      "kind": "attest",
+      "key": "b3",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "actor_retired",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

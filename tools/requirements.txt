@@ -1,0 +1,3 @@
+# Python packages for the checks. Install them in a virtual environment.
+cryptography>=41   # make check-signatures (Apache-2.0 or BSD-3-Clause)
+pytest>=7.4        # make test-py (MIT)

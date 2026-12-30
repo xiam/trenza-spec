@@ -1,0 +1,161 @@
+{
+  "id": "enrollment-status-response-after-attestation-expiry-rejected",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "reject",
+  "description": "A recovery poll whose EnrollStatusChallenge is issued well inside attestation A's window and whose EnrollStatusResponse is answered five seconds after A closed, with no renewal presented anywhere in the exchange. Answering a poll is a broker-side action judged at ITS own instant, and the only authority history a client holds is the set of attestations the broker put on the wire - here A alone - so the response is authority_invalid and the client discards it: client_abort, with the record left exactly as it was. The result the response carries is pinned INSIDE A's window and does not rescue the delivery: a commit the broker was entitled to make does not entitle it to hand the credential back once its attestation has lapsed, and the remedy is a fresh challenge presenting the renewal (PROTOCOL.md 17.2.1, action-local instants; 17.2.3, authority from the wire).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "loopback",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "candidate": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollStatusRequest",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "v5QfZpzk7_XBZ2Wo-QehAw"
+      }
+    },
+    {
+      "name": "EnrollStatusChallenge",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "v5QfZpzk7_XBZ2Wo-QehAw",
+        "nonce_b": "LAhNtI_Ku2x2rgeUlXmsMg",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "broker_time": "2026-09-07T12:00:05.000Z",
+        "broker_attestation": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+          },
+          "domain": "LEAF-A",
+          "not_before": "2026-09-01T00:00:00.000Z",
+          "valid_until": "2026-09-07T12:00:09.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "zXG81lcAP0G7yT5mCCIOrmShVJGSvB_g3doN2JUF1Dlke5QvbBsa51Eycc2UFiJU6GzKxKSNX0npbWH7PQ15Dw"
+          }
+        },
+        "attestation_status": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "attestation_digest": "r-JHt9s2sjzuoiQEvZrNYBakLuM-2MLF4692tpih3wc",
+          "root_epoch": 1,
+          "revoked": false,
+          "issued_at": "2026-09-07T09:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "YcaKNbIkz_Y43LGejso7x_VKmSea5jZjoQO7kbl4D6ziHZgHeWJcyNGFami7Obfz2DX43Odwg1R2CVtFmnafBQ"
+          }
+        },
+        "root_chain": [],
+        "expires_at": "2026-09-07T12:05:05.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "Fxo8Vtr7oCxr6hTCiL3GUhBRsSpx1FmsOBr8LJNKFGJhFd0iGZjhbcs6QZYlaA3VzatL0ZvCf-Z9xX61ChUuDA"
+        }
+      }
+    },
+    {
+      "name": "EnrollStatus",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "v5QfZpzk7_XBZ2Wo-QehAw",
+        "nonce_b": "LAhNtI_Ku2x2rgeUlXmsMg",
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "value": "tDL-2dscTaldTIKDoewDJx4DeqGXcHd-FHBzTUcZ38H7bkSvH6XLAPOsBhHbrd1SZnUhRrNkrXEbAcmy_mgnDw"
+        }
+      }
+    },
+    {
+      "name": "EnrollStatusResponse",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "v5QfZpzk7_XBZ2Wo-QehAw",
+        "state": "committed",
+        "broker_time": "2026-09-07T12:00:12.000Z",
+        "result": {
+          "enrollment_id": "01JADZENRC0000000000000000",
+          "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+          "key_epoch": 1,
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "credential_id": "01JADZCRDA0000000000000000",
+          "transport_credential": "SS16aIaI3hDpuPnoWpYSbx2ufrPHCXbQu9XCTUHL4pc",
+          "pinned_at": "2026-09-07T12:00:08.000Z",
+          "broker_sig": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "value": "fH_aGiCBLWnUIKXkyk8dASdagco4UDrjFv5aFkyWJXH9pNJqRJf1DfwPpMJ3z1YvhZYhrTevizVdkRyzsG_pCg"
+          }
+        },
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "PN3VYHl9TrvxI_kfA5Et8I2H4CIU2REz3lzgVYvj0vDLclJtQHULYH3u1Lo0HnL5PtECgHfw5SDui1YZHS0iCg"
+        }
+      }
+    }
+  ],
+  "reject_reason": "authority_invalid",
+  "client_abort": true,
+  "states": [
+    "challenged",
+    "proof_received",
+    "committing",
+    "committed"
+  ],
+  "pin_before": {
+    "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+    "key_epoch": 1,
+    "key": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    },
+    "actor_kind": "agent",
+    "delegation": [
+      "service"
+    ]
+  },
+  "credentials_before": [
+    {
+      "credential_id": "01JADZCRDA0000000000000000",
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "state": "active"
+    }
+  ],
+  "credentials_after": [
+    {
+      "credential_id": "01JADZCRDA0000000000000000",
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "state": "active"
+    }
+  ]
+}

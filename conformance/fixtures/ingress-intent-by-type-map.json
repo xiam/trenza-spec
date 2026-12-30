@@ -1,0 +1,86 @@
+{
+  "id": "ingress-intent-by-type-map",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "accept",
+  "description": "Fact versus intent is a per-source policy choice: the policy's type map names the CloudEvents type 'com.example.door.unlock' as an external.intent, so the admitted envelope's type is external.intent and retention_class is directive; every unmapped type stays external.fact (PROTOCOL.md 5.1, 15.3 wrap table).",
+  "policy": {
+    "name": "door-hub",
+    "kind": "device",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hub.example.test",
+        "path_prefix": "/devices"
+      }
+    ],
+    "type_map": {
+      "com.example.door.unlock": "external.intent"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "max_event_bytes": 4096
+  },
+  "outbox_capacity": 4,
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "door-unlock-3b",
+      "source": "https://hub.example.test/devices/front-door",
+      "type": "com.example.door.unlock",
+      "subject": "front-door"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "event_id": "01JADZEVTHB02K4P6R8S0V2W4X",
+      "status": "admitted",
+      "queued_at": "2026-09-07T09:20:44.310Z"
+    }
+  },
+  "admitted": [
+    {
+      "event_id": "01JADZEVTHB02K4P6R8S0V2W4X",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "external.intent",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZSRVCHBK4P6R8S0V2W4X7"
+      },
+      "stream_id": "01JADZSTRMHBK4P6R8S0V2W4X7",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-09-07T09:20:44.310Z",
+      "subject": "front-door",
+      "retention_class": "directive",
+      "context": {
+        "host_id": "01JADZH0STHBK4P6R8S0V2W4X7",
+        "service": "device-hub",
+        "service_version": "2026.09",
+        "source_policy": "door-hub",
+        "time_source": "bridge",
+        "external_type": "com.example.door.unlock"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "application/cloudevents+json",
+      "payload": {
+        "specversion": "1.0",
+        "id": "door-unlock-3b",
+        "source": "https://hub.example.test/devices/front-door",
+        "type": "com.example.door.unlock",
+        "subject": "front-door"
+      },
+      "on_behalf_of": {
+        "kind": "device",
+        "id": "https://hub.example.test/devices/front-door"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "standalone-correlation-id-not-string-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "correlation_id is the number 42: the optional members keep their shape in a standalone event, and correlation_id is a string (PROTOCOL.md 4.3, TRZ-ENV-029).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "com.example:door_opened",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    },
+    "correlation_id": 42
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "application",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-ENV-029"
+  ]
+}

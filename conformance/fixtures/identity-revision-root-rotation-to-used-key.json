@@ -1,0 +1,35 @@
+{
+  "id": "identity-revision-root-rotation-to-used-key",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "The root rotates to a key a broker attestation in its domain already binds (b1): the key rule covers the root's own history and every other history the domain holds, so the root rotation is key_already_enrolled (§17.2, §17.2.3).",
+  "expected": "reject",
+  "reject_reason": "key_already_enrolled",
+  "subject": {
+    "kind": "root",
+    "state": "pinned",
+    "key_epoch": 1,
+    "key": "r1",
+    "credential": "cr1",
+    "history_keys": [],
+    "other_keys": [
+      "b1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 2,
+      "signer_epoch": 1,
+      "key": "b1",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "key_already_enrolled",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

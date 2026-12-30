@@ -1,0 +1,46 @@
+{
+  "id": "ingress-relative-source-colon-first-segment-rejected",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "A source that is not a well-formed RFC 3986 URI-reference is 400 malformed_cloudevent: RFC 3986 section 4.2 forbids ':' in the first segment of a path-noscheme reference, so ':foo' would be read as a scheme and is not a URI-reference at all. A well-formed relative reference is 400 source_unresolvable instead (PROTOCOL.md 15.3).",
+  "policy": {
+    "name": "base-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "example.test",
+        "path_prefix": "/base"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-4f21c9",
+      "source": ":foo",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "malformed_cloudevent"
+    }
+  }
+}

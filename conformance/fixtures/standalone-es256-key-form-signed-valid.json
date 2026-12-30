@@ -1,0 +1,33 @@
+{
+  "id": "standalone-es256-key-form-signed-valid",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "A status event signed with an es256 key whose key-form actor.id is key:es256:<compressed point> (TRZ-ENV-041, PROTOCOL.md 17.2.4): valid.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0E5256K3Y4F0RM5V7W9X",
+    "type": "status",
+    "actor": {
+      "id": "key:es256:ApxG3aIgiuJSqsWHZwXGLSIlHwYrr2FxO0JKJkisYKlU"
+    },
+    "payload": {
+      "text": "door sensor online"
+    },
+    "sig": {
+      "alg": "es256",
+      "key_id": "Z1W1MWfduTSNWKIhAz5sqRM0M8DvG-VBKKBTX-eNhCQ",
+      "value": "e2GSwa4sxUu-Hm2oPfZ1Xq5T4uvLaTelkJXnxgsBjoBh8SG17wolmDjBpixl-BnYoTI7tj9zjzghvNtA68zTDw"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "valid",
+    "type_class": "format",
+    "carriage": "accept"
+  }
+}

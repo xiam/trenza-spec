@@ -1,0 +1,38 @@
+{
+  "id": "envelope-device-presence-via-bridge",
+  "category": "envelope",
+  "description": "A device behind a hub: the durable producer is the bridge service (its own actor, stream and service context) and the device is named by on_behalf_of {kind: device, id: ULID}; presence is a native type every kind may emit. The device origin is ingress-only, so the ladder starts at queued_client at the bridge; admission requires the bridge's delegation grant for kind device (PROTOCOL.md 4.3, 7, 8).",
+  "expected": "accept",
+  "origin_profile": "ingress-only",
+  "delegation_grant_required": "device",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V02",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "presence",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCBKM4P6R8S0V2W4X3"
+    },
+    "stream_id": "01JADZSTRMDKM4P6R8S0V2W4XW",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STBKM4P6R8S0V2W4XS",
+      "service": "device-hub"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "state": "online"
+    },
+    "on_behalf_of": {
+      "kind": "device",
+      "id": "01JADZDVCEAKM4P6R8S0V2W4X4"
+    }
+  }
+}

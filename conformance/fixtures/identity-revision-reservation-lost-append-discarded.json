@@ -1,0 +1,69 @@
+{
+  "id": "identity-revision-reservation-lost-append-discarded",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A rotation's decision is RESERVED but the broker crashes before the append reaches the log: the barrier finds no record at the reserved position and DISCARDS the reservation — nothing was consumed, the pin is unchanged — and the client's retry is a fresh admission. Reservation and append are distinct, monotonic states: a landed record can never take this branch (§9 step 7).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "k3",
+      "outcome": {
+        "phase": "log",
+        "result": "reserved",
+        "sequence_consumed": false
+      },
+      "reserve_only": true
+    },
+    {
+      "kind": "crash",
+      "outcome": {
+        "phase": "crash",
+        "result": "pending",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "barrier",
+      "outcome": {
+        "phase": "barrier",
+        "result": "discarded",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "k3",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 3,
+        "key": "k3",
+        "credentials": "c1",
+        "streams": "live"
+      }
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "id": "search-removal-only-when-both-sources-gone",
+  "category": "search-projection",
+  "shape": "search-projection",
+  "description": "An event leaves the projection only when its body AND its acceptance row are both absent: the body expiring first demotes the row, the acceptance row expiring second removes it, the event is then absent from every query, and a rebuild leaves it absent (REFERENCE.md 13.2).",
+  "expected": "transition-valid",
+  "domain": "hub-a",
+  "sources": {
+    "log": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+        "schema": "trenza.event",
+        "schema_major": 1,
+        "schema_minor": 0,
+        "type": "message",
+        "actor": {
+          "kind": "agent",
+          "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+        },
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "stream_epoch": 1,
+        "producer_seq": 2,
+        "producer_time": "2026-08-01T10:00:00.000Z",
+        "context": {
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "harness": "claude",
+          "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+        },
+        "routing": {
+          "scope": "host"
+        },
+        "content_type": "text/plain",
+        "payload": "status ok",
+        "origin_domain": "hub-a",
+        "origin_seq": 301,
+        "broker_time": "2026-08-01T10:00:00.000Z",
+        "core_digest": "sha256:6565656565656565656565656565656565656565656565656565656565656565",
+        "subject": "old-incident"
+      }
+    ],
+    "acceptance_index": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "stream_epoch": 1,
+        "producer_seq": 2,
+        "core_digest": "sha256:6565656565656565656565656565656565656565656565656565656565656565",
+        "result": "accepted",
+        "broker_time": "2026-08-01T10:00:00.000Z",
+        "origin_seq": 301
+      }
+    ],
+    "stream_reservations": [
+      {
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+      },
+      {
+        "stream_id": "01JADZSTRMBKM4P6R8S0V2W4XR",
+        "actor_id": "01JADZAGENTBKM4P6R8S0V2W4Y",
+        "host_id": "01JADZH0STBKM4P6R8S0V2W4XS"
+      }
+    ],
+    "federated_records": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+        "origin_domain": "hub-a",
+        "recv_seq": 10
+      }
+    ]
+  },
+  "steps": [
+    {
+      "do": "feed",
+      "expect": {
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+            },
+            "origin_domain": "hub-a",
+            "origin_seq": 301,
+            "broker_time": "2026-08-01T10:00:00.000Z",
+            "producer_time": "2026-08-01T10:00:00.000Z",
+            "core_digest": "sha256:6565656565656565656565656565656565656565656565656565656565656565",
+            "type": "message",
+            "content_type": "text/plain",
+            "subject": "old-incident",
+            "recv_seq": 10,
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "harness": "claude"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "do": "expire_body",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+      "expect": {
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+            },
+            "origin_domain": "hub-a",
+            "origin_seq": 301,
+            "broker_time": "2026-08-01T10:00:00.000Z",
+            "producer_time": "2026-08-01T10:00:00.000Z",
+            "core_digest": "sha256:6565656565656565656565656565656565656565656565656565656565656565",
+            "type": "message",
+            "content_type": "text/plain",
+            "subject": "old-incident",
+            "recv_seq": 10,
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "harness": "claude"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "do": "reconcile",
+      "expect": {
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+            "detail": "body-less",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "core_digest": "sha256:6565656565656565656565656565656565656565656565656565656565656565",
+            "origin_seq": 301,
+            "broker_time": "2026-08-01T10:00:00.000Z",
+            "origin_domain": "hub-a",
+            "recv_seq": 10,
+            "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+            "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+          }
+        ]
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "actor": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "expect": {
+        "found": [
+          "01JADZ8Q2K7B9V6X0M3F5R8T5A"
+        ]
+      }
+    },
+    {
+      "do": "expire_acceptance",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+      "expect": {
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T5A",
+            "detail": "body-less",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "core_digest": "sha256:6565656565656565656565656565656565656565656565656565656565656565",
+            "origin_seq": 301,
+            "broker_time": "2026-08-01T10:00:00.000Z",
+            "origin_domain": "hub-a",
+            "recv_seq": 10,
+            "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+            "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+          }
+        ]
+      }
+    },
+    {
+      "do": "reconcile",
+      "expect": {
+        "projection": []
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "actor": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "expect": {
+        "found": []
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ"
+      },
+      "expect": {
+        "found": []
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "q": "01JADZ8Q2K7B9V6X0M3F5R8T5A"
+      },
+      "expect": {
+        "found": []
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "type": "message"
+      },
+      "expect": {
+        "found": []
+      }
+    },
+    {
+      "do": "rebuild",
+      "expect": {
+        "equals_live": true,
+        "projection": []
+      }
+    }
+  ]
+}

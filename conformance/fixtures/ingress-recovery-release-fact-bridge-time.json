@@ -1,0 +1,344 @@
+{
+  "id": "ingress-recovery-release-fact-bridge-time",
+  "category": "bridge",
+  "shape": "bridge-recovery",
+  "expected": "transition-valid",
+  "description": "Release of a quarantined time-less external.fact: `time_source: bridge`, and the replacement keeps the held event's producer_time - the bridge's ORIGINAL receive time, an origin fact - never the time of the release. No causation_id; the retry is replayed with the original event_id.",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "bridge_stream": {
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+    "last_producer_seq": 1
+  },
+  "mapping_horizon_seconds": 2592000,
+  "steps": [
+    {
+      "op": "arrive",
+      "at": "2026-09-07T09:14:02.480Z",
+      "request": {
+        "content_type": "application/cloudevents+json",
+        "body": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-q29",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "datacontenttype": "application/json",
+          "data": {
+            "project": "example/event-store",
+            "pipeline_id": 1284,
+            "ref": "main",
+            "status": "success"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "event_id": "01JB0QRNTN00000000000000E1",
+          "status": "admitted",
+          "queued_at": "2026-09-07T09:14:02.480Z"
+        }
+      },
+      "admitted": [
+        {
+          "event_id": "01JB0QRNTN00000000000000E1",
+          "schema": "trenza.event",
+          "schema_major": 1,
+          "schema_minor": 0,
+          "type": "external.fact",
+          "actor": {
+            "kind": "service",
+            "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+          },
+          "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+          "stream_epoch": 1,
+          "producer_seq": 2,
+          "producer_time": "2026-09-07T09:14:02.300Z",
+          "subject": "example/event-store#1284",
+          "context": {
+            "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+            "service": "gitlab-bridge",
+            "service_version": "2026.10",
+            "source_policy": "gitlab-hooks",
+            "time_source": "bridge",
+            "external_type": "com.gitlab.pipeline.success",
+            "data_content_type": "application/json"
+          },
+          "routing": {
+            "scope": "domain"
+          },
+          "content_type": "application/cloudevents+json",
+          "payload": {
+            "specversion": "1.0",
+            "id": "gl-pipeline-q29",
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "type": "com.gitlab.pipeline.success",
+            "subject": "example/event-store#1284",
+            "datacontenttype": "application/json",
+            "data": {
+              "project": "example/event-store",
+              "pipeline_id": 1284,
+              "ref": "main",
+              "status": "success"
+            }
+          },
+          "on_behalf_of": {
+            "kind": "service",
+            "id": "https://hooks.example.test/hooks/gitlab"
+          }
+        }
+      ],
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "state": "queued_client",
+            "stream_epoch": 1,
+            "producer_seq": 2
+          }
+        ],
+        "mapping": [
+          {
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "id": "gl-pipeline-q29",
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "queued_at": "2026-09-07T09:14:02.480Z"
+          }
+        ]
+      }
+    },
+    {
+      "op": "rebaseline",
+      "at": "2026-10-20T06:00:00Z",
+      "stream_epoch": 2,
+      "quarantined": [
+        "01JB0QRNTN00000000000000E1"
+      ],
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "state": "quarantined",
+            "stream_epoch": 1,
+            "producer_seq": 2
+          }
+        ],
+        "mapping": [
+          {
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "id": "gl-pipeline-q29",
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "queued_at": "2026-09-07T09:14:02.480Z"
+          }
+        ]
+      }
+    },
+    {
+      "op": "arrive",
+      "at": "2026-10-20T07:00:00Z",
+      "request": {
+        "content_type": "application/cloudevents+json",
+        "body": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-q29",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "datacontenttype": "application/json",
+          "data": {
+            "project": "example/event-store",
+            "pipeline_id": 1284,
+            "ref": "main",
+            "status": "success"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "event_id": "01JB0QRNTN00000000000000E1",
+          "status": "replayed",
+          "queued_at": "2026-09-07T09:14:02.480Z"
+        }
+      },
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "state": "quarantined",
+            "stream_epoch": 1,
+            "producer_seq": 2
+          }
+        ],
+        "mapping": [
+          {
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "id": "gl-pipeline-q29",
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "queued_at": "2026-09-07T09:14:02.480Z"
+          }
+        ]
+      }
+    },
+    {
+      "op": "release",
+      "at": "2026-10-21T08:00:00Z",
+      "event_id": "01JB0QRNTN00000000000000E1",
+      "note": "operator: deliver the held event",
+      "operator": "ops.alice@bridge-host",
+      "replacement": {
+        "event_id": "01JB0QRNTN00000000000000R1",
+        "schema": "trenza.event",
+        "schema_major": 1,
+        "schema_minor": 0,
+        "type": "external.fact",
+        "actor": {
+          "kind": "service",
+          "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+        },
+        "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+        "stream_epoch": 2,
+        "producer_seq": 2,
+        "producer_time": "2026-09-07T09:14:02.300Z",
+        "subject": "example/event-store#1284",
+        "context": {
+          "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+          "service": "gitlab-bridge",
+          "service_version": "2026.10",
+          "source_policy": "gitlab-hooks",
+          "time_source": "bridge",
+          "external_type": "com.gitlab.pipeline.success",
+          "data_content_type": "application/json"
+        },
+        "routing": {
+          "scope": "domain"
+        },
+        "content_type": "application/cloudevents+json",
+        "payload": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-q29",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "datacontenttype": "application/json",
+          "data": {
+            "project": "example/event-store",
+            "pipeline_id": 1284,
+            "ref": "main",
+            "status": "success"
+          }
+        },
+        "on_behalf_of": {
+          "kind": "service",
+          "id": "https://hooks.example.test/hooks/gitlab"
+        }
+      },
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "state": "released",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "released_as": "01JB0QRNTN00000000000000R1",
+            "audit_note": "operator: deliver the held event",
+            "disposed_at": "2026-10-21T08:00:00Z",
+            "disposed_by": "ops.alice@bridge-host"
+          },
+          {
+            "event_id": "01JB0QRNTN00000000000000R1",
+            "state": "queued_client",
+            "stream_epoch": 2,
+            "producer_seq": 2
+          }
+        ],
+        "mapping": [
+          {
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "id": "gl-pipeline-q29",
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "queued_at": "2026-09-07T09:14:02.480Z"
+          }
+        ]
+      }
+    },
+    {
+      "op": "arrive",
+      "at": "2026-10-22T08:00:00Z",
+      "request": {
+        "content_type": "application/cloudevents+json",
+        "body": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-q29",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "datacontenttype": "application/json",
+          "data": {
+            "project": "example/event-store",
+            "pipeline_id": 1284,
+            "ref": "main",
+            "status": "success"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "event_id": "01JB0QRNTN00000000000000E1",
+          "status": "replayed",
+          "queued_at": "2026-09-07T09:14:02.480Z"
+        }
+      },
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "state": "released",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "released_as": "01JB0QRNTN00000000000000R1",
+            "audit_note": "operator: deliver the held event",
+            "disposed_at": "2026-10-21T08:00:00Z",
+            "disposed_by": "ops.alice@bridge-host"
+          },
+          {
+            "event_id": "01JB0QRNTN00000000000000R1",
+            "state": "queued_client",
+            "stream_epoch": 2,
+            "producer_seq": 2
+          }
+        ],
+        "mapping": [
+          {
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "id": "gl-pipeline-q29",
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "queued_at": "2026-09-07T09:14:02.480Z"
+          }
+        ]
+      }
+    }
+  ]
+}

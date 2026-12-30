@@ -1,0 +1,480 @@
+{
+  "id": "ingress-recovery-resequence-drop-retains-history",
+  "category": "bridge",
+  "shape": "bridge-recovery",
+  "expected": "transition-valid",
+  "description": "Resequencing a blocked head with an operator drop opens the next epoch and retains the original row with its disposition. The key replays until the drop horizon. The row remains ineligible for history purge until actual expiry, and counts against the bound until purged.",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "bridge_stream": {
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+    "last_producer_seq": 1
+  },
+  "mapping_horizon_seconds": 2592000,
+  "steps": [
+    {
+      "op": "arrive",
+      "at": "2026-09-07T09:14:02.480Z",
+      "request": {
+        "content_type": "application/cloudevents+json",
+        "body": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-q29",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "datacontenttype": "application/json",
+          "data": {
+            "project": "example/event-store",
+            "pipeline_id": 1284,
+            "ref": "main",
+            "status": "success"
+          },
+          "time": "2026-09-07T11:14:02.120+02:00"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "event_id": "01JB0QRNTN00000000000000E1",
+          "status": "admitted",
+          "queued_at": "2026-09-07T09:14:02.480Z"
+        }
+      },
+      "admitted": [
+        {
+          "event_id": "01JB0QRNTN00000000000000E1",
+          "schema": "trenza.event",
+          "schema_major": 1,
+          "schema_minor": 0,
+          "type": "external.fact",
+          "actor": {
+            "kind": "service",
+            "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+          },
+          "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+          "stream_epoch": 1,
+          "producer_seq": 2,
+          "producer_time": "2026-09-07T09:14:02.120Z",
+          "subject": "example/event-store#1284",
+          "context": {
+            "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+            "service": "gitlab-bridge",
+            "service_version": "2026.10",
+            "source_policy": "gitlab-hooks",
+            "time_source": "source",
+            "external_type": "com.gitlab.pipeline.success",
+            "data_content_type": "application/json"
+          },
+          "routing": {
+            "scope": "domain"
+          },
+          "content_type": "application/cloudevents+json",
+          "payload": {
+            "specversion": "1.0",
+            "id": "gl-pipeline-q29",
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "type": "com.gitlab.pipeline.success",
+            "subject": "example/event-store#1284",
+            "datacontenttype": "application/json",
+            "data": {
+              "project": "example/event-store",
+              "pipeline_id": 1284,
+              "ref": "main",
+              "status": "success"
+            },
+            "time": "2026-09-07T11:14:02.120+02:00"
+          },
+          "on_behalf_of": {
+            "kind": "service",
+            "id": "https://hooks.example.test/hooks/gitlab"
+          }
+        }
+      ],
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "producer_seq": 2,
+            "state": "queued_client",
+            "stream_epoch": 1
+          }
+        ],
+        "mapping": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "id": "gl-pipeline-q29",
+            "queued_at": "2026-09-07T09:14:02.480Z",
+            "source": "https://hooks.example.test/hooks/gitlab"
+          }
+        ],
+        "outbox_bytes": 1086
+      }
+    },
+    {
+      "op": "block",
+      "at": "2027-01-01T10:00:00Z",
+      "event_id": "01JB0QRNTN00000000000000E1",
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "producer_seq": 2,
+            "state": "blocked",
+            "stream_epoch": 1
+          }
+        ],
+        "mapping": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "id": "gl-pipeline-q29",
+            "queued_at": "2026-09-07T09:14:02.480Z",
+            "source": "https://hooks.example.test/hooks/gitlab"
+          }
+        ],
+        "outbox_bytes": 1086
+      }
+    },
+    {
+      "op": "resequence_drop",
+      "at": "2027-01-02T00:00:00Z",
+      "event_id": "01JB0QRNTN00000000000000E1",
+      "stream_epoch": 2,
+      "operator": "operator-A",
+      "note": "discard blocked head",
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "producer_seq": 2,
+            "state": "dropped",
+            "stream_epoch": 1,
+            "audit_note": "discard blocked head",
+            "disposed_at": "2027-01-02T00:00:00Z",
+            "disposed_by": "operator-A"
+          }
+        ],
+        "mapping": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "id": "gl-pipeline-q29",
+            "queued_at": "2026-09-07T09:14:02.480Z",
+            "source": "https://hooks.example.test/hooks/gitlab"
+          }
+        ],
+        "outbox_bytes": 1086
+      }
+    },
+    {
+      "op": "arrive",
+      "at": "2027-01-31T23:59:59.999Z",
+      "request": {
+        "content_type": "application/cloudevents+json",
+        "body": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-q29",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "datacontenttype": "application/json",
+          "data": {
+            "project": "example/event-store",
+            "pipeline_id": 1284,
+            "ref": "main",
+            "status": "success"
+          },
+          "time": "2026-09-07T11:14:02.120+02:00"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "event_id": "01JB0QRNTN00000000000000E1",
+          "status": "replayed",
+          "queued_at": "2026-09-07T09:14:02.480Z"
+        }
+      },
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "producer_seq": 2,
+            "state": "dropped",
+            "stream_epoch": 1,
+            "audit_note": "discard blocked head",
+            "disposed_at": "2027-01-02T00:00:00Z",
+            "disposed_by": "operator-A"
+          }
+        ],
+        "mapping": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "id": "gl-pipeline-q29",
+            "queued_at": "2026-09-07T09:14:02.480Z",
+            "source": "https://hooks.example.test/hooks/gitlab"
+          }
+        ],
+        "outbox_bytes": 1086
+      }
+    },
+    {
+      "op": "expire",
+      "at": "2027-01-31T23:59:59.999Z",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "id": "gl-pipeline-q29",
+      "refused": true,
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "producer_seq": 2,
+            "state": "dropped",
+            "stream_epoch": 1,
+            "audit_note": "discard blocked head",
+            "disposed_at": "2027-01-02T00:00:00Z",
+            "disposed_by": "operator-A"
+          }
+        ],
+        "mapping": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "id": "gl-pipeline-q29",
+            "queued_at": "2026-09-07T09:14:02.480Z",
+            "source": "https://hooks.example.test/hooks/gitlab"
+          }
+        ],
+        "outbox_bytes": 1086
+      }
+    },
+    {
+      "op": "purge_history",
+      "at": "2027-02-01T00:00:00Z",
+      "event_ids": [
+        "01JB0QRNTN00000000000000E1"
+      ],
+      "operator": "operator-O",
+      "note": "clear history entries",
+      "refused": true,
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "producer_seq": 2,
+            "state": "dropped",
+            "stream_epoch": 1,
+            "audit_note": "discard blocked head",
+            "disposed_at": "2027-01-02T00:00:00Z",
+            "disposed_by": "operator-A"
+          }
+        ],
+        "mapping": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "id": "gl-pipeline-q29",
+            "queued_at": "2026-09-07T09:14:02.480Z",
+            "source": "https://hooks.example.test/hooks/gitlab"
+          }
+        ],
+        "outbox_bytes": 1086
+      }
+    },
+    {
+      "op": "expire",
+      "at": "2027-02-01T00:00:00Z",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "id": "gl-pipeline-q29",
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E1",
+            "producer_seq": 2,
+            "state": "dropped",
+            "stream_epoch": 1,
+            "audit_note": "discard blocked head",
+            "disposed_at": "2027-01-02T00:00:00Z",
+            "disposed_by": "operator-A"
+          }
+        ],
+        "mapping": [],
+        "outbox_bytes": 1086
+      }
+    },
+    {
+      "op": "purge_history",
+      "at": "2027-02-01T00:00:00Z",
+      "event_ids": [
+        "01JB0QRNTN00000000000000E1"
+      ],
+      "operator": "operator-O",
+      "note": "clear history entries",
+      "durable": {
+        "outbox": [],
+        "mapping": [],
+        "outbox_bytes": 0,
+        "purge_audit": [
+          {
+            "kind": "history",
+            "purged_at": "2027-02-01T00:00:00Z",
+            "event_ids": [
+              "01JB0QRNTN00000000000000E1"
+            ],
+            "operator": "operator-O",
+            "note": "clear history entries",
+            "rows_removed": 1,
+            "bytes_freed": 1086,
+            "dispositions": [
+              {
+                "event_id": "01JB0QRNTN00000000000000E1",
+                "state": "dropped",
+                "audit_note": "discard blocked head",
+                "disposed_at": "2027-01-02T00:00:00Z",
+                "disposed_by": "operator-A"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "arrive",
+      "at": "2027-02-01T00:00:01Z",
+      "request": {
+        "content_type": "application/cloudevents+json",
+        "body": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-q29",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "datacontenttype": "application/json",
+          "data": {
+            "project": "example/event-store",
+            "pipeline_id": 1284,
+            "ref": "main",
+            "status": "success"
+          },
+          "time": "2026-09-07T11:14:02.120+02:00"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "event_id": "01JB0QRNTN00000000000000E2",
+          "status": "admitted",
+          "queued_at": "2027-02-01T00:00:01Z"
+        }
+      },
+      "admitted": [
+        {
+          "event_id": "01JB0QRNTN00000000000000E2",
+          "schema": "trenza.event",
+          "schema_major": 1,
+          "schema_minor": 0,
+          "type": "external.fact",
+          "actor": {
+            "kind": "service",
+            "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+          },
+          "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+          "stream_epoch": 2,
+          "producer_seq": 2,
+          "producer_time": "2026-09-07T09:14:02.120Z",
+          "subject": "example/event-store#1284",
+          "context": {
+            "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+            "service": "gitlab-bridge",
+            "service_version": "2026.10",
+            "source_policy": "gitlab-hooks",
+            "time_source": "source",
+            "external_type": "com.gitlab.pipeline.success",
+            "data_content_type": "application/json"
+          },
+          "routing": {
+            "scope": "domain"
+          },
+          "content_type": "application/cloudevents+json",
+          "payload": {
+            "specversion": "1.0",
+            "id": "gl-pipeline-q29",
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "type": "com.gitlab.pipeline.success",
+            "subject": "example/event-store#1284",
+            "datacontenttype": "application/json",
+            "data": {
+              "project": "example/event-store",
+              "pipeline_id": 1284,
+              "ref": "main",
+              "status": "success"
+            },
+            "time": "2026-09-07T11:14:02.120+02:00"
+          },
+          "on_behalf_of": {
+            "kind": "service",
+            "id": "https://hooks.example.test/hooks/gitlab"
+          }
+        }
+      ],
+      "durable": {
+        "outbox": [
+          {
+            "event_id": "01JB0QRNTN00000000000000E2",
+            "state": "queued_client",
+            "stream_epoch": 2,
+            "producer_seq": 2
+          }
+        ],
+        "mapping": [
+          {
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "id": "gl-pipeline-q29",
+            "event_id": "01JB0QRNTN00000000000000E2",
+            "queued_at": "2027-02-01T00:00:01Z"
+          }
+        ],
+        "outbox_bytes": 1086,
+        "purge_audit": [
+          {
+            "kind": "history",
+            "purged_at": "2027-02-01T00:00:00Z",
+            "event_ids": [
+              "01JB0QRNTN00000000000000E1"
+            ],
+            "operator": "operator-O",
+            "note": "clear history entries",
+            "rows_removed": 1,
+            "bytes_freed": 1086,
+            "dispositions": [
+              {
+                "event_id": "01JB0QRNTN00000000000000E1",
+                "state": "dropped",
+                "audit_note": "discard blocked head",
+                "disposed_at": "2027-01-02T00:00:00Z",
+                "disposed_by": "operator-A"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

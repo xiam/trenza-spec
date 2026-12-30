@@ -1,0 +1,98 @@
+{
+  "id": "identity-revision-restore-reissue-then-self-rotation",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "After a restore the subject is pinned with the restored key but every credential issued under a retired key stays revoked: a publish over the old credential c1 is credential_revoked, re-issuance signed by the restored key mints c2, and only then can the subject publish and rotate itself again (PROTOCOL.md §17.2, §17.2.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "suspended",
+    "key_epoch": 3,
+    "key": null,
+    "credential": null,
+    "history_keys": [
+      "k1",
+      "k2"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "reissue",
+      "credential": "c2",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "principal_suspended",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "rotation",
+      "key_epoch": 4,
+      "publisher": "root",
+      "key": "k4",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 4,
+        "key": "k4",
+        "credentials": "revoked",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "credential_revoked",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "reissue",
+      "credential": "c2",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c2",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 5,
+      "signer_epoch": 4,
+      "key": "k5",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 5,
+        "key": "k5",
+        "credentials": "c2",
+        "streams": "live"
+      }
+    }
+  ]
+}

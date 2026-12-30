@@ -1,0 +1,95 @@
+{
+  "id": "http-enroll-transient-refusal-then-identical-proof",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "A broker that cannot take a message now answers an EnrollProof with 503 temporarily_unavailable and Retry-After, and records and consumes nothing: not the nonce_b and not the token. The identical EnrollProof on the same connection is then judged as a first proof and answered 200 with the EnrollResult (HTTP-BINDING.md 9.5, 9.7).",
+  "requirements": [
+    "TRZ-HTTP-146",
+    "TRZ-HTTP-150",
+    "TRZ-BIND-028"
+  ],
+  "transcript": "enrollment-token-happy-path",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollChallenge"
+      }
+    },
+    {
+      "transient": "temporarily_unavailable"
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "Retry-After": "5"
+        },
+        "body": {
+          "error": "temporarily_unavailable"
+        }
+      }
+    },
+    {
+      "transient": null
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollResult"
+      }
+    }
+  ]
+}

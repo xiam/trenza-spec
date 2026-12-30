@@ -1,0 +1,13 @@
+{
+  "id": "envelope-oversized-inline-no-attachment",
+  "category": "envelope",
+  "description": "An encoded event exceeding the 512 KiB inline limit without an attachment reference is rejected (SPECS.md 11.1).",
+  "expected": "reject",
+  "reject_reason": "inline_event_too_large",
+  "input": {
+    "note": "The payload here is a stand-in; the fixture asserts that encoded size > inline_event_max (512 KiB) with no attachment must be rejected.",
+    "encoded_size_bytes": 786432,
+    "inline_event_max_bytes": 524288,
+    "has_attachment": false
+  }
+}

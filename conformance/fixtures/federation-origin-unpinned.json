@@ -1,0 +1,17 @@
+{
+ "id": "federation-origin-unpinned",
+ "category": "federated-replay",
+ "description": "A replicated event whose origin_domain the receiving domain has not pinned is refused, whoever forwarded it: broker_sig is the ORIGIN's, made under the origin's authority, and appending to the domain path re-signs nothing \u2014 so a partner's pin cannot vouch for a third domain. v1 federation is pinned pairing (REFERENCE.md 14.2; PROTOCOL.md 14.1); transitive trust is deferred.",
+ "expected": "reject",
+ "aggregator_domain": "AGG",
+ "pinned_origin_domains": [
+  "LEAF-A"
+ ],
+ "event_origin_domain": "PEER",
+ "event_domain_path": [
+  "PEER",
+  "LEAF-A"
+ ],
+ "forwarded_by": "LEAF-A",
+ "reason": "origin_unpinned"
+}

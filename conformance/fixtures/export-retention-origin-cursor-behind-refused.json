@@ -1,0 +1,115 @@
+{
+  "id": "export-retention-origin-cursor-behind-refused",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "Contiguity per origin. The hole's map names dom-a 100, but this receiver's dom-a cursor is 98 (dom-a 99 was never finalized here). Acceptance would skip dom-a 99, so it is refused (gap_origin_not_contiguous, naming dom-a); NOTHING changes — dom-b is not advanced either — and the source stays stopped (PROTOCOL.md §14.5; REFERENCE.md §14.6 rule A).",
+  "expected": "reject",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "dom-a": 98,
+      "dom-b": 199
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "hub-x",
+      "exporter_broker_id": "01JB000000000000000000000C",
+      "authority": {
+        "domain": "hub-x",
+        "authority_keys": [
+          "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 9
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "hub-x",
+        "exporter_broker_id": "01JB000000000000000000000C",
+        "export_stream": "trenza_fed_nb2welly",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT000000000000000000004N",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000C",
+          "domain": "hub-x",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+            "public_key": "Tn5I-12tcEY6CwsHm2PMocbTMSn0hQkxl0QtpXqqwuk"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q",
+            "digest": "sha256:e7eb30d0a3c6a3b8d1f059b4be2b57eb51be14f3e63deaa9dc7085c0b688e286"
+          }
+        },
+        "body": {
+          "export_from": 10,
+          "export_to": 11,
+          "positions": [
+            {
+              "export_seq": 10,
+              "origin_domain": "dom-a",
+              "origin_seq": 100
+            },
+            {
+              "export_seq": 11,
+              "origin_domain": "dom-b",
+              "origin_seq": 200
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+          "digest": "sha256:0b94a83e1ddf4aa2735bcf2984093c27c1ad4eaf3bd93ae231c1f6835d225471"
+        }
+      },
+      "outcome": {
+        "result": "stored"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 12,
+      "origin_domain": "dom-b",
+      "origin_seq": 201,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT000000000000000000004N"
+      ],
+      "operator": "ops@agg",
+      "note": "try",
+      "outcome": {
+        "result": "refused",
+        "reason": "gap_origin_not_contiguous",
+        "origin": "dom-a"
+      },
+      "after": {
+        "state": "stopped",
+        "cursors": {
+          "dom-a": 98,
+          "dom-b": 199
+        },
+        "export_checkpoint": 9,
+        "audit_rows": 0
+      }
+    }
+  ]
+}

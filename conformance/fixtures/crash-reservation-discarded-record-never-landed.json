@@ -1,0 +1,65 @@
+{
+  "id": "crash-reservation-discarded-record-never-landed",
+  "category": "crash-recovery",
+  "shape": "reservation-recovery",
+  "expected": "transition-valid",
+  "description": "The broker crashed between the reservation and the JetStream append: the pending_acceptance row is there but no record is in the log at its reserved origin_seq. The restart barrier DISCARDS the reservation: no tombstone, no entitlement row, the registry cursor left at (3, 7) — nothing was consumed, and the client's retry is a fresh admission judged under the state it then finds. The row is gone before any publish is answered, so a client can never observe a pending decision (REFERENCE.md 9.2 step 6-7, 9.3 pending_acceptance; PROTOCOL.md 9, 17.2).",
+  "reservation": {
+    "event_id": "01JADZEVT0RESERVE000000002",
+    "stream_epoch": 3,
+    "producer_seq": 8,
+    "forecast_origin_seq": 1207,
+    "recipients": [
+      {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      {
+        "actor_id": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      }
+    ],
+    "entitled_at_watermark": 41
+  },
+  "cursor_before": {
+    "stream_epoch": 3,
+    "producer_seq": 7
+  },
+  "key_ownership_before": [
+    {
+      "key": "k1",
+      "source": "pinned"
+    },
+    {
+      "key": "k2",
+      "source": "pinned"
+    }
+  ],
+  "log_has_record": false,
+  "membership_at_restart": [
+    {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    {
+      "actor_id": "01JADZAGENTCKM4P6R8S0V2W4Z"
+    }
+  ],
+  "after": {
+    "finalized": false,
+    "reservation_present": false,
+    "tombstone": null,
+    "registry_cursor": {
+      "stream_epoch": 3,
+      "producer_seq": 7
+    },
+    "key_ownership": [
+      {
+        "key": "k1",
+        "source": "pinned"
+      },
+      {
+        "key": "k2",
+        "source": "pinned"
+      }
+    ],
+    "entitlement_rows": []
+  }
+}

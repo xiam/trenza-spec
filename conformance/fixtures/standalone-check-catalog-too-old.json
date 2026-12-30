@@ -1,0 +1,81 @@
+{
+  "id": "standalone-check-catalog-too-old",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "accept",
+  "description": "A type notice (no ':') that the checker's catalog does not hold, and a writer schema_minor newer than the checker's minor 3: membership not-evaluated, catalog_too_old.",
+  "writer_context": {
+    "schema_minor": 4
+  },
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2AWS000000000000000000",
+    "type": "notice",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "odfXy0X4onRuiA1NP9PAI9QsQDmhX9_erCY0owvXUU6svjOoZVMOad53xWuowszDCqBbfDvZxh_B60sQdjEfCw"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:9bc1fa957f3e84f8c6d51c236ec3ae4a3fd2b499f2b4a34be76d86c627f0caf7",
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "not-evaluated",
+            "code": "catalog_too_old"
+          }
+        ]
+      }
+    ],
+    "cores": {
+      "sha256:9bc1fa957f3e84f8c6d51c236ec3ae4a3fd2b499f2b4a34be76d86c627f0caf7": {
+        "event_id": "01JB2AWS000000000000000000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": null
+      }
+    },
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

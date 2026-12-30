@@ -1,0 +1,123 @@
+{
+  "id": "export-retention-same-incarnation-evidence-survives-repair-and-restart",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "Same-incarnation evidence stays valid. A trim stored under I1 survives a re-pair that keeps I1 (a credential rotation: new pairing_id, same stream) and a receiver restart; the hole it covers is explained at once and accepted (REFERENCE.md §14.6 rule I).",
+  "expected": "transition-valid",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "leaf-a": 3
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01JB000000000000000000000B",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 3
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT0000000000000000000052",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000B",
+          "domain": "leaf-a",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+            "public_key": "b9M6DHjwTm1nWnPXJLtFEtzucZGf8bAMPuNCJRvqNB8"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+            "digest": "sha256:ffbd0b14eda7dad6cf08da9c355fad2c8d34811ce74387cfa386bd32021f6177"
+          }
+        },
+        "body": {
+          "export_from": 4,
+          "export_to": 4,
+          "positions": [
+            {
+              "export_seq": 4,
+              "origin_domain": "leaf-a",
+              "origin_seq": 4
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+          "digest": "sha256:e1386e2abe0c282e50b0202cc5b724b7033a9e30f581c9ec172c68bb30eba350"
+        }
+      },
+      "outcome": {
+        "result": "stored"
+      }
+    },
+    {
+      "kind": "repair",
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP0000000000000000000010",
+      "outcome": {
+        "result": "repaired",
+        "incarnation": "kept"
+      },
+      "after": {
+        "controls_current": 1,
+        "export_checkpoint": 3
+      }
+    },
+    {
+      "kind": "restart",
+      "outcome": {
+        "result": "recovered"
+      },
+      "after": {
+        "controls_current": 1
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 5,
+      "origin_domain": "leaf-a",
+      "origin_seq": 5,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT0000000000000000000052"
+      ],
+      "operator": "ops@agg",
+      "note": "kept",
+      "outcome": {
+        "result": "accepted",
+        "advanced": {
+          "leaf-a": 4
+        }
+      }
+    }
+  ]
+}

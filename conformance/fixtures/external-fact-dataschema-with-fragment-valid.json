@@ -1,0 +1,55 @@
+{
+  "id": "external-fact-dataschema-with-fragment-valid",
+  "category": "bridge",
+  "expected": "accept",
+  "description": "dataschema is the ONE deliberate difference from the closed URI profile: CloudEvents 1.0.2 types it URI (absolute), not URI-reference, and a JSON-Schema pointer fragment is the common case - so an absolute URI WITH a fragment is valid here while a source carrying one is malformed. It is stored verbatim in the payload and lifted nowhere (PROTOCOL.md 15.3, one URI profile).",
+  "input": {
+    "event_id": "01JADZEVTGH04K4P6R8S0V2W4X",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.fact",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "producer_seq": 5,
+    "producer_time": "2026-09-07T09:14:02.120Z",
+    "subject": "example/event-store#1284",
+    "context": {
+      "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+      "service": "gitlab-bridge",
+      "service_version": "2026.09",
+      "source_policy": "gitlab-hooks",
+      "time_source": "source",
+      "external_type": "com.gitlab.pipeline.success",
+      "data_content_type": "application/json"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-7ae2",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      },
+      "dataschema": "https://schemas.example.test/gitlab.json#/definitions/pipeline"
+    },
+    "on_behalf_of": {
+      "kind": "service",
+      "id": "https://hooks.example.test/hooks/gitlab"
+    }
+  }
+}

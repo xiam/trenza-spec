@@ -1,0 +1,10 @@
+{
+  "id": "federation-gap-detected",
+  "category": "federated-replay",
+  "description": "A non-contiguous origin_seq at the aggregator source is a gap; it is surfaced and re-sourced from last_origin_seq+1, never silently skipped (SPECS.md 14.5).",
+  "expected": "gap-detected",
+  "origin_domain": "LEAF-A",
+  "last_origin_seq": 300,
+  "arriving_origin_seq": 302,
+  "missing": [301]
+}

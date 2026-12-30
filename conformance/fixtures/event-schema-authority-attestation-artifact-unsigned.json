@@ -1,0 +1,52 @@
+{
+  "id": "event-schema-authority-attestation-artifact-unsigned",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "An authority.attestation whose ENVELOPE sig is present but whose payload carries no inner sig. The envelope signature only says who published the event; it is the inner sig that makes the artifact portable, so a payload without one cannot be carried into a challenge and verified there (PROTOCOL.md 17.2.1, 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "attestation_artifact_unsigned",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZEVATTNA0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "authority.attestation",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "c-pu0OuP38TQpe0_aA43WSnkasyze4Y-st9MTVyKINDJqsLWEq3gz4zcbVOHNUFJmIKrkj61_NooM0OirQhyDw"
+    }
+  }
+}

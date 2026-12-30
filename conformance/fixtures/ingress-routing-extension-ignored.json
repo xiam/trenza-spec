@@ -1,0 +1,98 @@
+{
+  "id": "ingress-routing-extension-ignored",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "accept",
+  "description": "A chat bridge relaying a person (on_behalf_of {kind: human}, the room member's URI) with the policy's own direct routing to an agent. Routing is bridge-owned and is NEVER taken from the external payload: the 'trenzarouting' extension attribute stays verbatim in the stored payload and is ignored for delivery, and dataschema is likewise stored and never lifted. The CloudEvent's time carries no fractional digits, so producer_time carries none either (PROTOCOL.md 6.1, 15.3 lift table).",
+  "policy": {
+    "name": "chat-bridge",
+    "kind": "human",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "chat.example.test",
+        "path_prefix": "/rooms"
+      }
+    ],
+    "routing": {
+      "scope": "direct",
+      "target": {
+        "kind": "actor",
+        "id": "01JADZAGENTAK4P6R8S0V2W4X7"
+      }
+    },
+    "max_event_bytes": 4096
+  },
+  "outbox_capacity": 4,
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "chat-77a1b0",
+      "source": "https://chat.example.test/rooms/ops/users/jose",
+      "type": "com.example.chat.message",
+      "time": "2026-09-07T08:02:11Z",
+      "datacontenttype": "text/plain",
+      "data": "please re-run the failed pipeline",
+      "trenzarouting": "domain",
+      "dataschema": "https://schemas.example.test/chat-message.json"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "event_id": "01JADZEVTCHAT1K4P6R8S0V2W4",
+      "status": "admitted",
+      "queued_at": "2026-09-07T08:02:11.700Z"
+    }
+  },
+  "admitted": [
+    {
+      "event_id": "01JADZEVTCHAT1K4P6R8S0V2W4",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "external.fact",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZSRVCCHATK4P6R8S0V2W4"
+      },
+      "stream_id": "01JADZSTRMCHATK4P6R8S0V2W4",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-09-07T08:02:11Z",
+      "context": {
+        "host_id": "01JADZH0STCHATK4P6R8S0V2W4",
+        "service": "chat-bridge",
+        "service_version": "2026.09",
+        "source_policy": "chat-bridge",
+        "time_source": "source",
+        "external_type": "com.example.chat.message",
+        "data_content_type": "text/plain"
+      },
+      "routing": {
+        "scope": "direct",
+        "target": {
+          "kind": "actor",
+          "id": "01JADZAGENTAK4P6R8S0V2W4X7"
+        }
+      },
+      "content_type": "application/cloudevents+json",
+      "payload": {
+        "specversion": "1.0",
+        "id": "chat-77a1b0",
+        "source": "https://chat.example.test/rooms/ops/users/jose",
+        "type": "com.example.chat.message",
+        "time": "2026-09-07T08:02:11Z",
+        "datacontenttype": "text/plain",
+        "data": "please re-run the failed pipeline",
+        "trenzarouting": "domain",
+        "dataschema": "https://schemas.example.test/chat-message.json"
+      },
+      "on_behalf_of": {
+        "kind": "human",
+        "id": "https://chat.example.test/rooms/ops/users/jose"
+      }
+    }
+  ]
+}

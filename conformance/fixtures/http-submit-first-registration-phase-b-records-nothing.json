@@ -1,0 +1,128 @@
+{
+  "id": "http-submit-first-registration-phase-b-records-nothing",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "reject",
+  "description": "The first stream.start of a new stream_id has a store_label outside the grammar: 422 store_label_invalid, Phase B. A first registration's permanent rejection binds nothing and records no tombstone, so its repeat is judged again and answered replayed false; the registry stays empty (HTTP-BINDING.md 6.3; PROTOCOL.md 9).",
+  "requirements": [
+    "TRZ-HTTP-031"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "content_encodings": [
+      "identity"
+    ],
+    "log_last_origin_seq": 4210
+  },
+  "credentials": {
+    "a-active": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "active",
+      "principal_state": "pinned",
+      "key_record": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      }
+    }
+  },
+  "registry": [],
+  "envelopes": {
+    "e": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V2E",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "stream.start",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMBKM4P6R8S0V2W4XN",
+      "stream_epoch": 1,
+      "producer_seq": 1,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "application/json",
+      "payload": {
+        "store_label": "bad label!",
+        "protocol_capabilities": [
+          "v1"
+        ]
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "VZ7uE85Vijz_zGMApe3FEOyesPSqz9CaZadzbrL7dB8cig1VLT9Y2WT9a877t8yRT_dJpXRAg2CMRZNmYVLODw"
+      }
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "e"
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "store_label_invalid",
+          "phase": "B",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V2E",
+          "replayed": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "e"
+      },
+      "response": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "store_label_invalid",
+          "phase": "B",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V2E",
+          "replayed": false
+        }
+      }
+    }
+  ],
+  "after": {
+    "registry": []
+  }
+}

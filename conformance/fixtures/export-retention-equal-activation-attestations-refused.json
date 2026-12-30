@@ -1,0 +1,159 @@
+{
+  "id": "export-retention-equal-activation-attestations-refused",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "PROTOCOL §17.2.3 fails closed on two different attestations of one broker with equal not_before. With such a twin known, a trim signed with either key (carrying either artifact) is refused control_unauthorized; replaying the IDENTICAL artifact the receiver already knows is not a tie, and a valid ordinary trim is stored (REFERENCE.md §14.6 rule S).",
+  "expected": "reject",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "leaf-a": 3
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01JB000000000000000000000B",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4"
+        ],
+        "known": [
+          {
+            "broker_id": "01JB000000000000000000000B",
+            "domain": "leaf-a",
+            "broker_key": {
+              "alg": "ed25519",
+              "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+              "public_key": "b9M6DHjwTm1nWnPXJLtFEtzucZGf8bAMPuNCJRvqNB8"
+            },
+            "not_before": "2026-10-01T00:00:00Z",
+            "valid_until": "2027-10-01T00:00:00Z",
+            "sig": {
+              "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+              "digest": "sha256:ffbd0b14eda7dad6cf08da9c355fad2c8d34811ce74387cfa386bd32021f6177"
+            }
+          },
+          {
+            "broker_id": "01JB000000000000000000000B",
+            "domain": "leaf-a",
+            "broker_key": {
+              "alg": "ed25519",
+              "key_id": "QcNDlaNRKC9yoxNqgMR3X9szir0D2Axr5kZ_TolW6Qs",
+              "public_key": "k_tJTsfFmRl6aUgmfHy7x2rXribN_VbRQSLbUDMIgcg"
+            },
+            "not_before": "2026-10-01T00:00:00Z",
+            "valid_until": "2027-10-01T00:00:00Z",
+            "sig": {
+              "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+              "digest": "sha256:9823b867b104a0e34d7aa23b5d758d4e5c92aded9532e59c1b839c3e43206f05"
+            }
+          }
+        ]
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 3
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT0000000000000000000064",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000B",
+          "domain": "leaf-a",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+            "public_key": "b9M6DHjwTm1nWnPXJLtFEtzucZGf8bAMPuNCJRvqNB8"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+            "digest": "sha256:ffbd0b14eda7dad6cf08da9c355fad2c8d34811ce74387cfa386bd32021f6177"
+          }
+        },
+        "body": {
+          "export_from": 4,
+          "export_to": 4,
+          "positions": [
+            {
+              "export_seq": 4,
+              "origin_domain": "leaf-a",
+              "origin_seq": 4
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+          "digest": "sha256:ce33e0923af8a5c4282a9b321fcb6de6eafba720e2c84edf4eea40ac9357ad43"
+        }
+      },
+      "outcome": {
+        "result": "refused",
+        "reason": "control_unauthorized"
+      }
+    },
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT0000000000000000000065",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000B",
+          "domain": "leaf-a",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "QcNDlaNRKC9yoxNqgMR3X9szir0D2Axr5kZ_TolW6Qs",
+            "public_key": "k_tJTsfFmRl6aUgmfHy7x2rXribN_VbRQSLbUDMIgcg"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+            "digest": "sha256:9823b867b104a0e34d7aa23b5d758d4e5c92aded9532e59c1b839c3e43206f05"
+          }
+        },
+        "body": {
+          "export_from": 4,
+          "export_to": 4,
+          "positions": [
+            {
+              "export_seq": 4,
+              "origin_domain": "leaf-a",
+              "origin_seq": 4
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "QcNDlaNRKC9yoxNqgMR3X9szir0D2Axr5kZ_TolW6Qs",
+          "digest": "sha256:aaa5d6d6c7d4b3bc138ab5e5a79b717d8bc8f2539d2b0500415a425912d1a5d0"
+        }
+      },
+      "outcome": {
+        "result": "refused",
+        "reason": "control_unauthorized"
+      },
+      "after": {
+        "controls_total": 0
+      }
+    }
+  ]
+}

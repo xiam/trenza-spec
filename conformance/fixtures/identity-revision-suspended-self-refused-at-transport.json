@@ -1,0 +1,35 @@
+{
+  "id": "identity-revision-suspended-self-refused-at-transport",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A suspended subject's own rotation never reaches admission: the transport fence refuses principal_suspended and no sequence is consumed (§17.2).",
+  "expected": "reject",
+  "reject_reason": "principal_suspended",
+  "subject": {
+    "kind": "ordinary",
+    "state": "suspended",
+    "key_epoch": 3,
+    "key": null,
+    "credential": null,
+    "history_keys": [
+      "k1",
+      "k2"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 4,
+      "signer_epoch": 3,
+      "key": "k4",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "principal_suspended",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

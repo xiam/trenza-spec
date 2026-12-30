@@ -1,0 +1,33 @@
+{
+  "id": "event-schema-status-valid",
+  "category": "event-schema",
+  "expected": "accept",
+  "description": "A valid status event conforms to its per-type schema (event-schemas.md).",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB8",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "status",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-04T18:30:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "text": "working"
+    }
+  }
+}

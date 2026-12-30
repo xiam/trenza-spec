@@ -1,0 +1,175 @@
+{
+  "id": "export-retention-partial-deletion-interleaving-1",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "One signed trim declares export 10..16 for three interleaved origins; the sweep deleted only 10..12 before crashing and 13 (dom-a 101) had already landed. The per-position map restricts the accepted loss to the actual hole [10,12]: dom-a 100 and dom-b 200..201. 13 and then 14 finalize normally; nothing retained is skipped and no cursor rewinds (REFERENCE.md §14.6 rules C, H and A).",
+  "expected": "transition-valid",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "dom-a": 99,
+      "dom-b": 199,
+      "dom-c": 299
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "hub-x",
+      "exporter_broker_id": "01JB000000000000000000000C",
+      "authority": {
+        "domain": "hub-x",
+        "authority_keys": [
+          "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 9
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "hub-x",
+        "exporter_broker_id": "01JB000000000000000000000C",
+        "export_stream": "trenza_fed_nb2welly",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT000000000000000000004D",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000C",
+          "domain": "hub-x",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+            "public_key": "Tn5I-12tcEY6CwsHm2PMocbTMSn0hQkxl0QtpXqqwuk"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q",
+            "digest": "sha256:e7eb30d0a3c6a3b8d1f059b4be2b57eb51be14f3e63deaa9dc7085c0b688e286"
+          }
+        },
+        "body": {
+          "export_from": 10,
+          "export_to": 16,
+          "positions": [
+            {
+              "export_seq": 10,
+              "origin_domain": "dom-a",
+              "origin_seq": 100
+            },
+            {
+              "export_seq": 11,
+              "origin_domain": "dom-b",
+              "origin_seq": 200
+            },
+            {
+              "export_seq": 12,
+              "origin_domain": "dom-b",
+              "origin_seq": 201
+            },
+            {
+              "export_seq": 13,
+              "origin_domain": "dom-a",
+              "origin_seq": 101
+            },
+            {
+              "export_seq": 14,
+              "origin_domain": "dom-b",
+              "origin_seq": 202
+            },
+            {
+              "export_seq": 15,
+              "origin_domain": "dom-c",
+              "origin_seq": 300
+            },
+            {
+              "export_seq": 16,
+              "origin_domain": "dom-c",
+              "origin_seq": 301
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+          "digest": "sha256:90778a559ae8f2340b0a3d4059e308d2cf82dcd3a4f3280dfebe2695a48693ee"
+        }
+      },
+      "outcome": {
+        "result": "stored"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 13,
+      "origin_domain": "dom-a",
+      "origin_seq": 101,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      },
+      "after": {
+        "hole": [
+          10,
+          12
+        ],
+        "control_ids": [
+          "01JT000000000000000000004D"
+        ]
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT000000000000000000004D"
+      ],
+      "operator": "ops@agg",
+      "note": "hub-x trimmed 10..12 before agg sourced them",
+      "outcome": {
+        "result": "accepted",
+        "advanced": {
+          "dom-a": 100,
+          "dom-b": 201
+        }
+      },
+      "after": {
+        "export_checkpoint": 12,
+        "audit_rows": 1
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 13,
+      "origin_domain": "dom-a",
+      "origin_seq": 101,
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 13
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 14,
+      "origin_domain": "dom-b",
+      "origin_seq": 202,
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 14
+      },
+      "after": {
+        "export_checkpoint": 14,
+        "cursors": {
+          "dom-a": 101,
+          "dom-b": 202,
+          "dom-c": 299
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "ingress-batch-mixed-errors-precedence",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "Precedence is total and deterministic: within a member the first failing check of 15.3 wins, and across a batch the top-level error is the code of the LOWEST-INDEX offending member while members lists every offender with its own code. Member 0 fails rule 1 and member 1 fails rule 3, so the batch is 400 unsupported_specversion naming both (PROTOCOL.md 15.3, ingress response).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "base_uri": "https://hooks.example.test/hooks/gitlab/",
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "outbox_capacity": 8,
+  "request": {
+    "content_type": "application/cloudevents-batch+json",
+    "body": [
+      {
+        "specversion": "0.3",
+        "id": "gl-pipeline-p001",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1284",
+        "time": "2026-09-07T09:14:02.120Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1284,
+          "ref": "main",
+          "status": "success"
+        }
+      },
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-p002",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1284",
+        "time": "07/09/2026 09:14",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1284,
+          "ref": "main",
+          "status": "success"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "unsupported_specversion",
+      "members": [
+        {
+          "index": 0,
+          "error": "unsupported_specversion"
+        },
+        {
+          "index": 1,
+          "error": "time_malformed"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sig-keyrecord-roundtrip",
+  "category": "signature",
+  "expected": "accept",
+  "profile": "ed25519",
+  "description": "A KeyRecord serialized, parsed and re-derived: JCS({alg, public_key}) hashed with SHA-256 and encoded as unpadded base64url reproduces the record's key_id exactly, so two records naming the same key always share a key_id (PROTOCOL.md 17.2.4).",
+  "key_record": {
+    "alg": "ed25519",
+    "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+    "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+  },
+  "supported_algs": [
+    "ed25519",
+    "es256"
+  ],
+  "key_id_derivation": {
+    "jcs": "{\"alg\":\"ed25519\",\"public_key\":\"TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik\"}",
+    "sha256": "6e63a4f9c4c4078585de416efee2d31525b34b0510781a6c741f4fb7cdb55a25",
+    "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU"
+  }
+}

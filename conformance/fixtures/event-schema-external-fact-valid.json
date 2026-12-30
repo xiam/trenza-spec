@@ -1,0 +1,54 @@
+{
+  "id": "event-schema-external-fact-valid",
+  "category": "event-schema",
+  "expected": "accept",
+  "description": "A valid service external.fact: the bridge family is service-only and carries the bridge-only context fields source_policy, time_source and external_type (data_content_type iff the payload has datacontenttype). The payload is the stored CloudEvent of the 15.3 bounded profile and every lifted envelope field - subject, external_type, data_content_type, time_source, producer_time, on_behalf_of, content_type - agrees with it (PROTOCOL.md 4.3, 5, 15.3; event-schemas.md).",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB6",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.fact",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-07T09:14:02.120Z",
+    "subject": "example/event-store#1284",
+    "context": {
+      "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+      "service": "gitlab-bridge",
+      "service_version": "2026.09",
+      "source_policy": "gitlab-hooks",
+      "time_source": "source",
+      "external_type": "com.gitlab.pipeline.success",
+      "data_content_type": "application/json"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "gh-evt-8f3",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    },
+    "on_behalf_of": {
+      "kind": "service",
+      "id": "https://hooks.example.test/hooks/gitlab"
+    }
+  }
+}

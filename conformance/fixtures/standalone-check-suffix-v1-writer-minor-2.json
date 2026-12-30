@@ -1,0 +1,96 @@
+{
+  "id": "standalone-check-suffix-v1-writer-minor-2",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "accept",
+  "description": "com.example:y.v1 with its namespace declared and writer schema_minor 2: the result of minor 2, no verdict fails; the version-suffix check does not apply and has no entry.",
+  "writer_context": {
+    "namespaces": [
+      "com.example"
+    ],
+    "schema_minor": 2
+  },
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2AWS000000000000000000",
+    "type": "com.example:y.v1",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "f9XcVi6nodon_DVtHKBpqa8GxMnraYxLvD3qOKSrJ6fes8Ne5JM82hCA3iUXrtsZtr242NOkB9PVMJQ42C4cAw"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:37ec9e04c4e60bdc3a3544ce6bc44162151e0aac912472850417da923116b482",
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "namespace",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          }
+        ]
+      }
+    ],
+    "cores": {
+      "sha256:37ec9e04c4e60bdc3a3544ce6bc44162151e0aac912472850417da923116b482": {
+        "event_id": "01JB2AWS000000000000000000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": null
+      }
+    },
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "namespaces",
+        "subject": null,
+        "verdict": "pass",
+        "code": null
+      },
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

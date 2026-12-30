@@ -1,0 +1,227 @@
+{
+  "id": "standalone-stream-mixed-openings",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "conflict-detected",
+  "description": "Openings by A and by B with valid signatures, an unsigned opening by C and an opening by D with an invalid signature. Minor 3: step 3, contested, candidates A and B only (TRZ-ENV-081); D's opening invalid; under each candidate C's opening unattested and D's invalid.",
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000001",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "step": 1,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "49eZc-P_lBD3ggRmNEVg2CO3WpPGUZfJa8tvhXreaQB2ewV9dHDw2ptKDH2FrwBLOJ-PE8f7mnYFJ1oWjw15Cg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2B0S000000000000000001",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "step": 1,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538",
+        "value": "xBNrgzo9aDrPLkxQIgEYDvSTTUrHuNMiYSpaejgX1rKYpMeEDJs0ugvZsG79mbIf2v2EyH2Zfs68i6N_wBqRBA"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2C0S000000000000000001",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:djkpq14lBzVyxsY6JhvFs3Wltm8c_ibK_jaIVALWljI"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "step": 1,
+        "variant": "0"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2D0S000000000000000001",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:ZuHftmV_-W4JSlbbpqBW7aV4dqAZNF-rFt9yaYZfOCM"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "step": 1,
+        "variant": "0",
+        "forged": true
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "93JH1tCX-BgecLp4K9JuP3eIAYOm4r8fGRd6yQ9_jng",
+        "value": "3UxqwKw_QwIG7rdeIvClU4b3HWYa-Fkg2cP3XpieZBxuBVY7qAf3XsT1ASH4D-ez7IkIu2qC1Ap3LWRogKDQBA"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB2S0000000000000000000S": [
+        [
+          "01JB2A0S000000000000000001",
+          "01JB2B0S000000000000000001",
+          "01JB2C0S000000000000000001",
+          "01JB2D0S000000000000000001"
+        ]
+      ]
+    },
+    "gaps": [],
+    "conflicts": [
+      {
+        "kind": "position",
+        "stream_id": "01JB2S0000000000000000000S",
+        "stream_epoch": 1,
+        "producer_seq": 1
+      },
+      {
+        "kind": "actor",
+        "stream_id": "01JB2S0000000000000000000S"
+      }
+    ]
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:069ee86a7224109460f3956457a1b19800b33a808b8d340c2bb479b4079a69e7"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:f1d6637cd648afc1b84e024fca7e5a38e00f703bfa56514637527dcf94fff89d"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:b66be7ee9eaa5a91cdf61388f6d39219e6d3e51dd74bf32d0243f87f6d0a9a5f"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "invalid",
+        "core": "sha256:677b5cc2452123edcf78da7ef092b59142023352d65e0e6a7b86823da1c06942"
+      }
+    ],
+    "cores": {
+      "sha256:069ee86a7224109460f3956457a1b19800b33a808b8d340c2bb479b4079a69e7": {
+        "event_id": "01JB2A0S000000000000000001",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": "contested"
+      },
+      "sha256:f1d6637cd648afc1b84e024fca7e5a38e00f703bfa56514637527dcf94fff89d": {
+        "event_id": "01JB2B0S000000000000000001",
+        "actor": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg",
+        "signature": "valid",
+        "copies": [
+          1
+        ],
+        "disposition": "contested"
+      },
+      "sha256:b66be7ee9eaa5a91cdf61388f6d39219e6d3e51dd74bf32d0243f87f6d0a9a5f": {
+        "event_id": "01JB2C0S000000000000000001",
+        "actor": "key:ed25519:djkpq14lBzVyxsY6JhvFs3Wltm8c_ibK_jaIVALWljI",
+        "signature": "unsigned",
+        "copies": [
+          2
+        ],
+        "disposition": "contested"
+      },
+      "sha256:677b5cc2452123edcf78da7ef092b59142023352d65e0e6a7b86823da1c06942": {
+        "event_id": "01JB2D0S000000000000000001",
+        "actor": "key:ed25519:ZuHftmV_-W4JSlbbpqBW7aV4dqAZNF-rFt9yaYZfOCM",
+        "signature": "invalid",
+        "copies": [
+          3
+        ],
+        "disposition": "invalid"
+      }
+    },
+    "streams": {
+      "01JB2S0000000000000000000S": {
+        "authority": "contested",
+        "step": 3,
+        "first_author": null,
+        "member_test": null,
+        "order": [],
+        "gaps": [],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [],
+        "forks": [],
+        "candidates": [
+          {
+            "author": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg",
+            "member_test": "authenticated",
+            "dispositions": {
+              "sha256:069ee86a7224109460f3956457a1b19800b33a808b8d340c2bb479b4079a69e7": "foreign",
+              "sha256:677b5cc2452123edcf78da7ef092b59142023352d65e0e6a7b86823da1c06942": "invalid",
+              "sha256:b66be7ee9eaa5a91cdf61388f6d39219e6d3e51dd74bf32d0243f87f6d0a9a5f": "unattested",
+              "sha256:f1d6637cd648afc1b84e024fca7e5a38e00f703bfa56514637527dcf94fff89d": "member"
+            },
+            "order": [
+              "01JB2B0S000000000000000001"
+            ],
+            "gaps": [],
+            "local_findings": [],
+            "successions": [],
+            "forks": []
+          },
+          {
+            "author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+            "member_test": "authenticated",
+            "dispositions": {
+              "sha256:069ee86a7224109460f3956457a1b19800b33a808b8d340c2bb479b4079a69e7": "member",
+              "sha256:677b5cc2452123edcf78da7ef092b59142023352d65e0e6a7b86823da1c06942": "invalid",
+              "sha256:b66be7ee9eaa5a91cdf61388f6d39219e6d3e51dd74bf32d0243f87f6d0a9a5f": "unattested",
+              "sha256:f1d6637cd648afc1b84e024fca7e5a38e00f703bfa56514637527dcf94fff89d": "foreign"
+            },
+            "order": [
+              "01JB2A0S000000000000000001"
+            ],
+            "gaps": [],
+            "local_findings": [],
+            "successions": [],
+            "forks": []
+          }
+        ]
+      }
+    },
+    "id_collisions": []
+  }
+}

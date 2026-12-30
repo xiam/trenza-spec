@@ -1,0 +1,46 @@
+{
+  "id": "standalone-defaults-position-and-partial-context",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "An agent's event with a position and a partial context: producer_seq 1 is the first event of a standalone stream (no stream.start), stream_epoch is absent so it is 1, and every context member is optional (TRZ-ENV-024, TRZ-ENV-025, TRZ-ENV-028).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0DEFA0175P05C0NTEXT0",
+    "type": "progress",
+    "actor": {
+      "kind": "agent",
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "context": {
+      "harness": "claude"
+    },
+    "stream_id": "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+    "producer_seq": 1,
+    "payload": {
+      "fraction": 0.5
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "unsigned",
+    "type_class": "format",
+    "carriage": "accept",
+    "effective": {
+      "schema_minor": 0,
+      "actor_kind": "agent",
+      "position": [
+        "01JB1A0S7R3E4A5M6N7P8Q9R0S",
+        1,
+        1
+      ],
+      "content_type": "application/json",
+      "priority": 4,
+      "body": "payload"
+    }
+  }
+}

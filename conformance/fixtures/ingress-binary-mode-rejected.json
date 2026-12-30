@@ -1,0 +1,43 @@
+{
+  "id": "ingress-binary-mode-rejected",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "HTTP binary content mode (attributes in ce-* headers, the data as the body) is deferred to a v1.x extension: the request is refused 415 unsupported_content_mode before any parsing, nothing is committed, and the 415 tells an SDK that defaults to binary mode to switch to structured mode (PROTOCOL.md 15.3).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/json",
+    "headers": {
+      "ce-specversion": "1.0",
+      "ce-id": "gl-pipeline-4f21c9",
+      "ce-source": "https://hooks.example.test/hooks/gitlab",
+      "ce-type": "com.gitlab.pipeline.success",
+      "ce-time": "2026-09-07T09:14:02.120Z"
+    },
+    "body": {
+      "project": "example/event-store",
+      "pipeline_id": 1284
+    }
+  },
+  "response": {
+    "status": 415,
+    "body": {
+      "error": "unsupported_content_mode"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "stream-start-malformed-store-label-phase-b-tombstone",
+  "category": "stream-identity",
+  "description": "store_label is payload, so a malformed store_label is a permanent Phase B rejection, not a Phase A parse failure (PROTOCOL.md 9; docs/models/outbox-replay.md). On an already-registered stream, the next-epoch opener (4, 1) with an unparseable store_label ('bad label') is tombstoned like any other permanent Phase B rejection: the epoch opens at the tombstone (last_epoch 3 -> 4, last_seq -> 1), the registered store_label ('default') and capabilities stay in force, and data resumes at (4, 2).",
+  "expected": "reject",
+  "reject_reason": "store_label_invalid",
+  "grammar_reject": true,
+  "admission_phase": "B",
+  "permanent": true,
+  "registry_before": {
+    "key": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "store_label": "default"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "state": "live",
+    "last_epoch": 3,
+    "last_seq": 17
+  },
+  "registry_after": {
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "store_label": "default",
+    "last_epoch": 4,
+    "last_seq": 1,
+    "tombstone": "rejected",
+    "next_data_position": {
+      "stream_epoch": 4,
+      "producer_seq": 2
+    }
+  },
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TC4",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "stream.start",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 4,
+    "producer_seq": 1,
+    "producer_time": "2026-09-05T09:05:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "store_label": "bad label",
+      "protocol_capabilities": [
+        "v1"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "base64url-signature-current-key"
+    }
+  }
+}

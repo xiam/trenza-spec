@@ -1,0 +1,27 @@
+{
+  "id": "standalone-key-form-unsigned",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "PROTOCOL.md Appendix B.1 without sig. The result of level (b) is unsigned, which is not a failure of the format (TRZ-ENV-055); the key-form actor is a claim (TRZ-ENV-044).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+    "type": "message",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "content_type": "text/plain",
+    "payload": "Nightly backup finished."
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "unsigned",
+    "type_class": "format",
+    "carriage": "accept"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "envelope-on-behalf-of-unknown-field",
+  "category": "envelope",
+  "description": "on_behalf_of is a closed object {kind, id}: an extra member (here `role`) is malformed. Extensions go under `ext`, never inside the delegation axis (PROTOCOL.md 4.3).",
+  "expected": "reject",
+  "grammar_reject": true,
+  "reject_reason": "unknown_on_behalf_of_field",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V1Z",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "presence",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCBKM4P6R8S0V2W4X3"
+    },
+    "stream_id": "01JADZSTRMDKM4P6R8S0V2W4XW",
+    "stream_epoch": 1,
+    "producer_seq": 3,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STBKM4P6R8S0V2W4XS",
+      "service": "device-hub"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "state": "online"
+    },
+    "on_behalf_of": {
+      "kind": "device",
+      "id": "01JADZDVCEAKM4P6R8S0V2W4X4",
+      "role": "sensor"
+    }
+  }
+}

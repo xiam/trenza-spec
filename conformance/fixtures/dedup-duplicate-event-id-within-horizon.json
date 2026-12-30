@@ -1,0 +1,10 @@
+{
+  "id": "dedup-duplicate-event-id-within-horizon",
+  "category": "deduplication",
+  "description": "A second event carrying an event_id already in the acceptance index, within the replay horizon, is a duplicate and must not be accepted twice (SPECS.md 10.2, 10.3).",
+  "expected": "dedup-noop",
+  "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TDD",
+  "age_days": 3,
+  "replay_horizon_days": 30,
+  "in_acceptance_index": true
+}

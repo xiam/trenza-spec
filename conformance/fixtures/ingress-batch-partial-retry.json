@@ -1,0 +1,163 @@
+{
+  "id": "ingress-batch-partial-retry",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "accept",
+  "description": "A source that retries a superset of a previous batch is idempotent class by class: [A, B, C] after [A, B] answers replayed, replayed, admitted with the original event_ids for A and B, and 201 because a class was newly admitted (PROTOCOL.md 15.3, batches).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "outbox_capacity": 8,
+  "prior": [
+    {
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "id": "gl-pipeline-a001",
+      "admitted_digest": "sha256:3daea24d20db426880fefc4ffd677aaaeaacf778e63b7ce473bffbe55994979a",
+      "event_id": "01JADZEVTBAT01K4P6R8S0V2W4",
+      "queued_at": "2026-09-07T09:14:02.480Z"
+    },
+    {
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "id": "gl-pipeline-b002",
+      "admitted_digest": "sha256:5250dbe30ed33faafddee27e90393fc1de6ec1a9caafc7cb6082f3391ab1fe52",
+      "event_id": "01JADZEVTBAT02K4P6R8S0V2W4",
+      "queued_at": "2026-09-07T09:14:02.480Z"
+    }
+  ],
+  "request": {
+    "content_type": "application/cloudevents-batch+json",
+    "body": [
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-a001",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1284",
+        "time": "2026-09-07T09:14:02.120Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1284,
+          "ref": "main",
+          "status": "success"
+        }
+      },
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-b002",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1285",
+        "time": "2026-09-07T09:15:41.900Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1285,
+          "ref": "main",
+          "status": "success"
+        }
+      },
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-c003",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1286",
+        "time": "2026-09-07T09:17:03.010Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1286,
+          "ref": "release-1.2",
+          "status": "success"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "count": 3,
+      "results": [
+        {
+          "index": 0,
+          "status": "replayed",
+          "event_id": "01JADZEVTBAT01K4P6R8S0V2W4"
+        },
+        {
+          "index": 1,
+          "status": "replayed",
+          "event_id": "01JADZEVTBAT02K4P6R8S0V2W4"
+        },
+        {
+          "index": 2,
+          "status": "admitted",
+          "event_id": "01JADZEVTBAT03K4P6R8S0V2W4"
+        }
+      ]
+    }
+  },
+  "admitted": [
+    {
+      "event_id": "01JADZEVTBAT03K4P6R8S0V2W4",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "external.fact",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+      },
+      "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-09-07T09:17:03.010Z",
+      "subject": "example/event-store#1286",
+      "context": {
+        "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+        "service": "gitlab-bridge",
+        "service_version": "2026.09",
+        "source_policy": "gitlab-hooks",
+        "time_source": "source",
+        "external_type": "com.gitlab.pipeline.success",
+        "data_content_type": "application/json"
+      },
+      "routing": {
+        "scope": "domain"
+      },
+      "content_type": "application/cloudevents+json",
+      "payload": {
+        "specversion": "1.0",
+        "id": "gl-pipeline-c003",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1286",
+        "time": "2026-09-07T09:17:03.010Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1286,
+          "ref": "release-1.2",
+          "status": "success"
+        }
+      },
+      "on_behalf_of": {
+        "kind": "service",
+        "id": "https://hooks.example.test/hooks/gitlab"
+      }
+    }
+  ]
+}

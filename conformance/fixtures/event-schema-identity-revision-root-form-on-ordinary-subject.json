@@ -1,0 +1,53 @@
+{
+  "id": "event-schema-identity-revision-root-form-on-ordinary-subject",
+  "category": "event-schema",
+  "description": "An ORDINARY subject's self rotation carrying the root-only members grace_until and an inner sig: the root-rotation form is bound to the domain authority principal, so on any other subject it is root_rotation_form_invalid however well the members are formed (PROTOCOL.md §17.2.3).",
+  "expected": "reject",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TA3",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "identity.revision",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-09-04T18:22:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "key_epoch": 2,
+      "new_key": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "authority": "self",
+      "grace_until": "2026-10-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "FA1gt5yRIww_P3hO7GN4o7FXx-wMRD5fBKl4jHTye0VXp5aY2fNvkrYOp58AX2kOJJ6aKgFLAY1qlpk0lXUwAw"
+      }
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "base64url-signature-current-key"
+    }
+  },
+  "reject_reason": "root_rotation_form_invalid",
+  "grammar_reject": true
+}

@@ -1,0 +1,67 @@
+{
+  "id": "identity-revision-replicated-retirement-applied-with-cursor",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A retirement accepted at home (origin_seq 41) is applied at another domain: the remote pin becomes retired with the frozen epoch, no current key, and every stream retired, in the same transaction that advances the cursor to 41 — effect and cursor are never visible separately (§14.6, §17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "remote": {
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "cursor": 40,
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "revocation",
+      "key_epoch": 3,
+      "publisher": "root",
+      "retire": true,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "retired",
+        "key_epoch": 3,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "retired"
+      }
+    },
+    {
+      "kind": "apply",
+      "operation": "revocation",
+      "key_epoch": 3,
+      "origin_seq": 41,
+      "retire": true,
+      "outcome": {
+        "phase": "apply",
+        "result": "applied",
+        "sequence_consumed": false
+      },
+      "after": {
+        "state": "retired",
+        "key_epoch": 3,
+        "key": null,
+        "streams": "retired",
+        "cursor": 41
+      }
+    }
+  ]
+}

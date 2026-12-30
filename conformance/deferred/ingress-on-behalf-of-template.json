@@ -1,0 +1,89 @@
+{
+  "id": "ingress-on-behalf-of-template",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "accept",
+  "description": "A hub relays many physical devices, so its policy derives a per-party principal URI from the event's attributes instead of using the source alone: the template '{source}/sensors/{deviceid}' makes on_behalf_of {kind: device, id: <source>/sensors/d-17}. The hub is still the accountable signing service, and kind agent is never delegated (deferred: PROTOCOL.md 20.1, on_behalf_of templates; v1 has no normative text for it).",
+  "policy": {
+    "name": "door-hub-templated",
+    "kind": "device",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hub.example.test",
+        "path_prefix": "/devices"
+      }
+    ],
+    "base_uri": "https://hub.example.test/devices/",
+    "type_map": {
+      "com.example.door.unlock": "external.intent"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "max_event_bytes": 4096,
+    "on_behalf_of_template": "{source}/sensors/{deviceid}"
+  },
+  "outbox_capacity": 4,
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "door-7c19",
+      "source": "https://hub.example.test/devices/front-door",
+      "type": "com.example.door.opened",
+      "subject": "front-door",
+      "deviceid": "d-17"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "event_id": "01JADZEVTHB03K4P6R8S0V2W4X",
+      "status": "admitted",
+      "queued_at": "2026-09-07T09:20:44.310Z"
+    }
+  },
+  "admitted": [
+    {
+      "event_id": "01JADZEVTHB03K4P6R8S0V2W4X",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "external.fact",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZSRVCHBK4P6R8S0V2W4X7"
+      },
+      "stream_id": "01JADZSTRMHBK4P6R8S0V2W4X7",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-09-07T09:20:44.310Z",
+      "subject": "front-door",
+      "context": {
+        "host_id": "01JADZH0STHBK4P6R8S0V2W4X7",
+        "service": "device-hub",
+        "service_version": "2026.09",
+        "source_policy": "door-hub-templated",
+        "time_source": "bridge",
+        "external_type": "com.example.door.opened"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "application/cloudevents+json",
+      "payload": {
+        "specversion": "1.0",
+        "id": "door-7c19",
+        "source": "https://hub.example.test/devices/front-door",
+        "type": "com.example.door.opened",
+        "subject": "front-door",
+        "deviceid": "d-17"
+      },
+      "on_behalf_of": {
+        "kind": "device",
+        "id": "https://hub.example.test/devices/front-door/sensors/d-17"
+      }
+    }
+  ]
+}

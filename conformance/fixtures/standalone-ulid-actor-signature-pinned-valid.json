@@ -1,0 +1,40 @@
+{
+  "id": "standalone-ulid-actor-signature-pinned-valid",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "The same event, read by a reader that holds the principal's pinned key from elsewhere (pinned_keys): the signature is valid.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0V1D7A2C4E6G8J0M2P4R",
+    "type": "summary",
+    "actor": {
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "payload": {
+      "text": "three runs succeeded"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "xI1M83vHy83-RgwtWvbSfIFbuf_BSZRuS6MsK9YDRCq8rzfGgov6_xrkTalB9I2xf25NDZK9UXf_Kl8De3vyAA"
+    }
+  },
+  "pinned_keys": {
+    "01JADZAGENTAKM4P6R8S0V2W4X": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "valid",
+    "type_class": "format",
+    "carriage": "accept"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "standalone-check-version-suffix-v1",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "accept",
+  "description": "com.example.wf:trail.accept.v1 with its namespace declared: the version suffix fails with version_suffix_invalid (TRZ-FAM-237), a check of minor 3 (the checker's minor).",
+  "writer_context": {
+    "namespaces": [
+      "com.example.wf"
+    ]
+  },
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2AWS000000000000000000",
+    "type": "com.example.wf:trail.accept.v1",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "8mgaIhAIPllhPKkR_QnQHrrmsJ9TpAWHcNeORTBueazqBTWJjmvqWUtIHpScibGKE_wzxgz0z_Qjh5uwb5vzDA"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:04eee1115e86673229cf8d210d538c2bf8bf9432d2c60f842d0eba2138e0dc68",
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "version_suffix",
+            "subject": null,
+            "verdict": "fail",
+            "code": "version_suffix_invalid"
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "namespace",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          }
+        ]
+      }
+    ],
+    "cores": {
+      "sha256:04eee1115e86673229cf8d210d538c2bf8bf9432d2c60f842d0eba2138e0dc68": {
+        "event_id": "01JB2AWS000000000000000000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": null
+      }
+    },
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "namespaces",
+        "subject": null,
+        "verdict": "pass",
+        "code": null
+      },
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

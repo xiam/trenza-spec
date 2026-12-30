@@ -1,0 +1,58 @@
+{
+  "id": "event-schema-authority-attestation-both-forms",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "An authority.attestation carrying revoked: true AND the attestation members. Like identity.revision, it performs exactly one operation: a record that both attests and revokes has no defined effect (PROTOCOL.md 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "attestation_form_invalid",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZEVATTX00000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "authority.attestation",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 14,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "revoked": true,
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "58Xtpl-AfsejogHZVOqe86UhZ1tp4xY7H6cGhmw0x3Ov2j-m_JgPtOT3Fd_pEePXyosczGs1tUSWTNHY6pl6DQ"
+      }
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "-6TRrtt4xTC6QPZ7qwlxS3i8Kbc9Og-wqOtVMmwR1qrK-oeZ0bmqiXM0geQiDuGV8J8dEr2paKCq5239ZzipCw"
+    }
+  }
+}

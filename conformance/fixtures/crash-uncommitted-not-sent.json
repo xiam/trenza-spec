@@ -1,0 +1,9 @@
+{
+  "id": "crash-uncommitted-not-sent",
+  "category": "crash-recovery",
+  "description": "An event that was 'sent' without first being durably committed to the outbox violates commit-before-send and must be rejected/impossible (SPECS.md 8.2, CommitBeforeAccept).",
+  "expected": "reject",
+  "reject_reason": "sent_before_commit",
+  "committed": false,
+  "sent": true
+}

@@ -1,0 +1,131 @@
+{
+  "id": "export-retention-relayed-origin-through-third-domain",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "A relayed export. hub-x relays dom-c; its trim names hub-x's own export positions 5..6 and dom-c's global coordinates 70..71, signed by hub-x's attested key. The receiver verifies it against its pinning of hub-x, accepts the hole and advances dom-c's cursor; dom-c's next record finalizes (REFERENCE.md §14.2, §14.6 rules C and A).",
+  "expected": "transition-valid",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "dom-c": 69
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "hub-x",
+      "exporter_broker_id": "01JB000000000000000000000C",
+      "authority": {
+        "domain": "hub-x",
+        "authority_keys": [
+          "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 4
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "hub-x",
+        "exporter_broker_id": "01JB000000000000000000000C",
+        "export_stream": "trenza_fed_nb2welly",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT0000000000000000000043",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000C",
+          "domain": "hub-x",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+            "public_key": "Tn5I-12tcEY6CwsHm2PMocbTMSn0hQkxl0QtpXqqwuk"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q",
+            "digest": "sha256:e7eb30d0a3c6a3b8d1f059b4be2b57eb51be14f3e63deaa9dc7085c0b688e286"
+          }
+        },
+        "body": {
+          "export_from": 5,
+          "export_to": 6,
+          "positions": [
+            {
+              "export_seq": 5,
+              "origin_domain": "dom-c",
+              "origin_seq": 70
+            },
+            {
+              "export_seq": 6,
+              "origin_domain": "dom-c",
+              "origin_seq": 71
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+          "digest": "sha256:af4853525577fb63af931aef4d82e08b77137ad9d9785c2e3a89d83764f4feee"
+        }
+      },
+      "outcome": {
+        "result": "stored"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 7,
+      "origin_domain": "dom-c",
+      "origin_seq": 72,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      },
+      "after": {
+        "hole": [
+          5,
+          6
+        ],
+        "control_ids": [
+          "01JT0000000000000000000043"
+        ]
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT0000000000000000000043"
+      ],
+      "operator": "ops@agg",
+      "note": "dom-c 70..71 expired at hub-x",
+      "outcome": {
+        "result": "accepted",
+        "advanced": {
+          "dom-c": 71
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 7,
+      "origin_domain": "dom-c",
+      "origin_seq": 72,
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 7
+      },
+      "after": {
+        "cursors": {
+          "dom-c": 72
+        },
+        "export_checkpoint": 7
+      }
+    }
+  ]
+}

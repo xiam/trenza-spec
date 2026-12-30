@@ -1,0 +1,238 @@
+{
+  "id": "standalone-stream-succession-ulid-actor",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "conflict-detected",
+  "description": "A's events 1 and 5, and three positioned key.succession events by ULID actors that name A as from and B as to: at 2 signed with the key that the reader holds for the actor (valid), at 3 by the same actor unsigned, at 4 by another ULID actor signed with no held key (unverifiable). Minor 3: a ULID actor takes no effect (TRZ-ENV-108): the event at 2 is refused-succession (row 7), the events at 3 and 4 are unattested (row 9); the author stays A; gaps 2-4.",
+  "pinned_keys": {
+    "01JB2Q0000000000000000000Q": {
+      "alg": "ed25519",
+      "key_id": "93JH1tCX-BgecLp4K9JuP3eIAYOm4r8fGRd6yQ9_jng",
+      "public_key": "ZuHftmV_-W4JSlbbpqBW7aV4dqAZNF-rFt9yaYZfOCM"
+    }
+  },
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000001",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "step": 1,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "49eZc-P_lBD3ggRmNEVg2CO3WpPGUZfJa8tvhXreaQB2ewV9dHDw2ptKDH2FrwBLOJ-PE8f7mnYFJ1oWjw15Cg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2DWS000000000000000002",
+      "type": "key.succession",
+      "actor": {
+        "id": "01JB2Q0000000000000000000Q"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 2,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "to": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "93JH1tCX-BgecLp4K9JuP3eIAYOm4r8fGRd6yQ9_jng",
+        "value": "XgJ-VZ0CGpjOkZrX_lsQPqzHXt9CMHLEmPjZ7sYNvVUt0MLQ_yaGQFOqdcqC3Kq_0a0wBhTmSOgcn-3k4A22BA"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2DWS000000000000000003",
+      "type": "key.succession",
+      "actor": {
+        "id": "01JB2Q0000000000000000000Q"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 3,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "to": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2DYS000000000000000004",
+      "type": "key.succession",
+      "actor": {
+        "id": "01JB2R0000000000000000000R"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 4,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "to": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "93JH1tCX-BgecLp4K9JuP3eIAYOm4r8fGRd6yQ9_jng",
+        "value": "Hl9deNFOx8eP6jYIIAFvJnSpB5W8f75KHOwqbf7n0jl7c9l7jC3DM-Ogcdwh33xAL3t2Qf25rIb55bVXeOt3DA"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2A0S000000000000000005",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 5,
+      "payload": {
+        "step": 5,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "NcGQrt3Z7uMQpNWhDPoI0dy1EKwfNWMWCrXjHFCVfUBQ4T-JF2B45valK65ESKpjLUGBaghMZLyXlVWLcDPnCQ"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB2S0000000000000000000S": [
+        "01JB2A0S000000000000000001",
+        "01JB2DWS000000000000000002",
+        "01JB2DWS000000000000000003",
+        "01JB2DYS000000000000000004",
+        "01JB2A0S000000000000000005"
+      ]
+    },
+    "gaps": [],
+    "conflicts": [
+      {
+        "kind": "actor",
+        "stream_id": "01JB2S0000000000000000000S"
+      }
+    ]
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:069ee86a7224109460f3956457a1b19800b33a808b8d340c2bb479b4079a69e7"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:b454c4e61aa8eff0169cddf599b7df8a07eb99acf4a3edd586a37cb396d26f56"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unsigned",
+        "core": "sha256:74116d9a4ee763a5b2220883fe4f39efe812840149c647eff756ff90f189eb29"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "unverifiable",
+        "core": "sha256:58947f2eb3720b79d6b666e23f8350fde0474938b5bb1d6d7810b0080fad89bc"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:260e9c7efba9fbe39f3e7efae6532623431ea50874d28d33bff5dbae7c49f52e"
+      }
+    ],
+    "cores": {
+      "sha256:069ee86a7224109460f3956457a1b19800b33a808b8d340c2bb479b4079a69e7": {
+        "event_id": "01JB2A0S000000000000000001",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      },
+      "sha256:b454c4e61aa8eff0169cddf599b7df8a07eb99acf4a3edd586a37cb396d26f56": {
+        "event_id": "01JB2DWS000000000000000002",
+        "actor": "01JB2Q0000000000000000000Q",
+        "signature": "valid",
+        "copies": [
+          1
+        ],
+        "disposition": "refused-succession"
+      },
+      "sha256:74116d9a4ee763a5b2220883fe4f39efe812840149c647eff756ff90f189eb29": {
+        "event_id": "01JB2DWS000000000000000003",
+        "actor": "01JB2Q0000000000000000000Q",
+        "signature": "unsigned",
+        "copies": [
+          2
+        ],
+        "disposition": "unattested"
+      },
+      "sha256:58947f2eb3720b79d6b666e23f8350fde0474938b5bb1d6d7810b0080fad89bc": {
+        "event_id": "01JB2DYS000000000000000004",
+        "actor": "01JB2R0000000000000000000R",
+        "signature": "unverifiable",
+        "copies": [
+          3
+        ],
+        "disposition": "unattested"
+      },
+      "sha256:260e9c7efba9fbe39f3e7efae6532623431ea50874d28d33bff5dbae7c49f52e": {
+        "event_id": "01JB2A0S000000000000000005",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          4
+        ],
+        "disposition": "member"
+      }
+    },
+    "streams": {
+      "01JB2S0000000000000000000S": {
+        "authority": "authenticated",
+        "step": 2,
+        "first_author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "member_test": "authenticated",
+        "order": [
+          "01JB2A0S000000000000000001",
+          "01JB2A0S000000000000000005"
+        ],
+        "gaps": [
+          {
+            "stream_epoch": 1,
+            "missing": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": []
+  }
+}

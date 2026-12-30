@@ -1,0 +1,120 @@
+{
+  "id": "enrollment-status-challenge-after-attestation-expiry-rejected",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "reject",
+  "description": "A standalone recovery poll whose EnrollStatusChallenge is issued five seconds after the valid_until of the attestation it presents. A status challenge is a CHALLENGE, so it carries the bootstrap trio and is gated like every other one: the client's own checks all pass - the challenge is within skew, the attestation chains to the anchor and its window still contains the client's receipt instant, and the fresh status names it - and what fails is the BROKER's authority at the challenge's own broker_time. Issuing a challenge is a broker-side action like committing, so it is refused with authority_invalid and the challenge has no effect: no nonce_b becomes redeemable, nothing is consumed, and the record is left exactly where it stood. The client reaches the same verdict from the wire alone, because the instant and the attestation it must be weighed against are both in the message (PROTOCOL.md 17.2.1, check order; 17.2.3, authority from the wire).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:12.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "loopback",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "candidate": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollStatusRequest",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "6UZkUScQpU5TosRSae6ARA"
+      }
+    },
+    {
+      "name": "EnrollStatusChallenge",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "6UZkUScQpU5TosRSae6ARA",
+        "nonce_b": "pm1UxDs-RRFK09oSMRLoeA",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "broker_time": "2026-09-07T12:00:12.000Z",
+        "broker_attestation": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+          },
+          "domain": "LEAF-A",
+          "not_before": "2026-09-01T00:00:00.000Z",
+          "valid_until": "2026-09-07T12:00:09.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "zXG81lcAP0G7yT5mCCIOrmShVJGSvB_g3doN2JUF1Dlke5QvbBsa51Eycc2UFiJU6GzKxKSNX0npbWH7PQ15Dw"
+          }
+        },
+        "attestation_status": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "attestation_digest": "r-JHt9s2sjzuoiQEvZrNYBakLuM-2MLF4692tpih3wc",
+          "root_epoch": 1,
+          "revoked": false,
+          "issued_at": "2026-09-07T09:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "YcaKNbIkz_Y43LGejso7x_VKmSea5jZjoQO7kbl4D6ziHZgHeWJcyNGFami7Obfz2DX43Odwg1R2CVtFmnafBQ"
+          }
+        },
+        "root_chain": [],
+        "expires_at": "2026-09-07T12:05:12.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "Kvr0zQA-tIGa_IY_IHPBjjFV_jT3JPQfqdvUVQF3XnEqbqh5UE343BfdOchn_vgCvsPkHg_aYrXTsWsu8wtcAw"
+        }
+      }
+    }
+  ],
+  "reject_reason": "authority_invalid",
+  "client_abort": true,
+  "states": [
+    "challenged",
+    "proof_received",
+    "committing",
+    "committed"
+  ],
+  "pin_before": {
+    "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+    "key_epoch": 1,
+    "key": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    },
+    "actor_kind": "agent",
+    "delegation": [
+      "service"
+    ]
+  },
+  "credentials_before": [
+    {
+      "credential_id": "01JADZCRDA0000000000000000",
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "state": "active"
+    }
+  ],
+  "credentials_after": [
+    {
+      "credential_id": "01JADZCRDA0000000000000000",
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "state": "active"
+    }
+  ]
+}

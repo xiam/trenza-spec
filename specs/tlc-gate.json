@@ -1,0 +1,402 @@
+{
+  "schema": "trenza-tlc-gate/v1",
+  "configs": {
+    "Acknowledgement": {
+      "outcome": "pass",
+      "required_actions": [
+        "AckSource",
+        "BrokerAccept",
+        "Commit",
+        "Compact",
+        "Complete",
+        "Deliver",
+        "LearnLocal",
+        "LearnUpstream",
+        "Process",
+        "UpstreamAccept"
+      ]
+    },
+    "DeliveryResponder.deep": {
+      "outcome": "pass",
+      "required_actions": [
+        "AckNak",
+        "AckReplayed",
+        "AckStale",
+        "AckTerminal",
+        "AdmitFresh",
+        "AdmitReplay",
+        "ControlEvent",
+        "DeadlineFor",
+        "EmitterCrash",
+        "FetchEmptyAnswer",
+        "FetchExpiredRefusal",
+        "FetchHeldOnly",
+        "FetchReplay",
+        "FetchSelect",
+        "FetchWrongEndpointRefusal",
+        "MarkEmitted",
+        "RetireFetchRecord",
+        "SubmitEvent",
+        "SweepExhaustedFor",
+        "SweepExpiredFor"
+      ],
+      "not_required": {
+        "AdmitReuse": "documented unreachable by construction (NoEventIdReuse): a mutation witness, not a fired action"
+      }
+    },
+    "DeliveryResponderLiveness": {
+      "outcome": "pass",
+      "required_actions": [
+        "AckNak",
+        "AckTerminal",
+        "AdmitFresh",
+        "DeadlineFor",
+        "FetchEmptyAnswer",
+        "FetchHeldOnly",
+        "FetchSelect",
+        "MarkEmitted",
+        "RetireFetchRecord",
+        "SubmitEvent",
+        "SweepExhaustedFor",
+        "SweepExpiredFor"
+      ],
+      "not_required": {
+        "AdmitReuse": "documented unreachable by construction (NoEventIdReuse): a mutation witness, not a fired action"
+      }
+    },
+    "Enrollment": {
+      "outcome": "pass",
+      "required_actions": [
+        "Append",
+        "Attest",
+        "Crash",
+        "EnrollClaim",
+        "Finalize",
+        "Genesis",
+        "MemberChange",
+        "Rebuild",
+        "Reserve",
+        "RevokeAttestation"
+      ]
+    },
+    "EnrollmentLedger": {
+      "outcome": "pass",
+      "required_actions": [
+        "CoreAppend",
+        "CoreAttest",
+        "CoreEnrollClaim",
+        "CoreFinalize",
+        "CoreGenesis",
+        "CoreMemberChange",
+        "CoreReserve",
+        "CoreRevokeAttestation",
+        "RevisionBadForm",
+        "RevisionReject",
+        "SweepExpire"
+      ],
+      "not_required": {
+        "CoreCrash": "the crash windows are the core's (Enrollment.cfg); this configuration runs MaxCrash = 0 so the refusal ledger fits CI",
+        "CoreRebuild": "same: no crash, no barrier"
+      }
+    },
+    "EnrollmentRecord.deep": {
+      "outcome": "pass",
+      "required_actions": [
+        "ActivateCred",
+        "AuthorityInvalid",
+        "Challenge",
+        "CoreRestore",
+        "CoreRetire",
+        "CoreSuspend",
+        "Crash",
+        "DecideAt",
+        "EnrollCommitAt",
+        "ExpireCommittedAt",
+        "FailKeyAt",
+        "FailTokenAt",
+        "ForeignClaim",
+        "ForeignRelease",
+        "ForeignReserve",
+        "GenesisAdmitFreshAt",
+        "GenesisAdmitReplayAt",
+        "LocalFinalizeAt",
+        "OtherRow",
+        "PendAt",
+        "Proof",
+        "ProofReplayed",
+        "ProofSessionMismatch",
+        "RedriveAt",
+        "Restart",
+        "RetiredFailAt",
+        "Sweep"
+      ]
+    },
+    "EnrollmentRecordChannel.deep": {
+      "outcome": "pass",
+      "required_actions": [
+        "ActivateCred",
+        "AuthorityInvalid",
+        "Challenge",
+        "CoreRestore",
+        "CoreRetire",
+        "CoreSuspend",
+        "CredChallenge",
+        "CredChallengeFenced",
+        "CredFenced",
+        "CredReissue",
+        "CredReplayed",
+        "CredRetry",
+        "CredRetryFenced",
+        "CredSessionMismatch",
+        "DecideAt",
+        "EnrollCommitAt",
+        "ExpireCommittedAt",
+        "ExpireHostCred",
+        "GenesisAdmitFreshAt",
+        "HostEnroll",
+        "HostFenced",
+        "LocalFinalizeAt",
+        "PendAt",
+        "Proof",
+        "ProofReplayed",
+        "ProofSessionMismatch",
+        "RetiredFailAt",
+        "StatusAnswer",
+        "StatusChallengeAt",
+        "StatusChallengeFenced",
+        "StatusDeliverAt",
+        "StatusFenced",
+        "StatusReplayed",
+        "StatusSessionMismatch",
+        "Sweep"
+      ],
+      "not_required": {
+        "FailTokenAt": "one record: a token loser needs two records (EnrollmentRecord.deep.cfg)",
+        "FailKeyAt": "one record and no foreign claims: the key-namespace losers are EnrollmentRecord.deep.cfg's",
+        "GenesisAdmitReplayAt": "no crash in this configuration: the crash windows are EnrollmentRecord.deep.cfg's",
+        "RedriveAt": "no crash in this configuration: the crash windows are EnrollmentRecord.deep.cfg's"
+      }
+    },
+    "EnrollmentRecordLiveness": {
+      "outcome": "pass",
+      "required_actions": [
+        "Challenge",
+        "CoreRestore",
+        "CoreRetire",
+        "CoreSuspend",
+        "Crash",
+        "DecideAt",
+        "EnrollCommitAt",
+        "ExpireCommittedAt",
+        "GenesisAdmitFreshAt",
+        "GenesisAdmitReplayAt",
+        "LocalFinalizeAt",
+        "PendAt",
+        "Proof",
+        "RedriveAt",
+        "Restart",
+        "RetiredFailAt",
+        "StatusAnswer",
+        "StatusChallengeAt",
+        "StatusChallengeFenced",
+        "StatusDeliverAt",
+        "StatusFenced"
+      ],
+      "not_required": {
+        "FailTokenAt": "one record: a token loser needs two records",
+        "FailKeyAt": "one record, no foreign claims"
+      }
+    },
+    "EnrollmentRemote": {
+      "outcome": "pass",
+      "required_actions": [
+        "Apply",
+        "Collide",
+        "Defer",
+        "EmitHonest",
+        "LocalClaim",
+        "LocalDiscard",
+        "LocalFinalize",
+        "Resolve"
+      ],
+      "not_required": {
+        "EmitDivergent": "an honest source (MaxDivergent = 0); the divergent record is EnrollmentRemoteDivergent.cfg"
+      }
+    },
+    "EnrollmentRemoteDivergent": {
+      "outcome": "pass",
+      "required_actions": [
+        "Apply",
+        "Collide",
+        "Defer",
+        "EmitDivergent",
+        "EmitHonest",
+        "LocalClaim",
+        "LocalDiscard",
+        "LocalFinalize",
+        "Resolve"
+      ]
+    },
+    "EnrollmentRemoteLiveness": {
+      "outcome": "pass",
+      "required_actions": [
+        "Apply",
+        "Collide",
+        "Defer",
+        "EmitHonest",
+        "LocalClaim",
+        "LocalDiscard",
+        "LocalFinalize",
+        "Resolve"
+      ]
+    },
+    "ExportRetention.deep": {
+      "outcome": "pass",
+      "required_actions": [
+        "AcceptGap",
+        "Age",
+        "DeleteOne",
+        "EmitControl",
+        "Expire",
+        "Export",
+        "Finalize",
+        "Land",
+        "Mark",
+        "RePair",
+        "ReadProgress",
+        "Recreate",
+        "StoreControl",
+        "Sweep"
+      ]
+    },
+    "FederationReplication": {
+      "outcome": "pass",
+      "required_actions": [
+        "AcceptCandidate",
+        "DropCorrupt",
+        "DropGap",
+        "DropLoop",
+        "DropUnpinnedOrigin",
+        "ExportCrash",
+        "ExportPublishDedup",
+        "ExportPublishNew",
+        "ExportSubmit",
+        "LeafProduce",
+        "LocalAccept",
+        "MarkExported",
+        "ReadBody"
+      ]
+    },
+    "Ingress.deep": {
+      "outcome": "pass",
+      "required_actions": [
+        "Admit",
+        "Answer",
+        "BrokerAccept",
+        "BrokerDedup",
+        "Compact",
+        "Crash",
+        "Drop",
+        "Expire",
+        "ObserveAck",
+        "Publish",
+        "Purge",
+        "Quarantine",
+        "RejectConflict",
+        "RejectInvalid",
+        "Release",
+        "ReplayOnly"
+      ]
+    },
+    "IngressRejectedPurge": {
+      "outcome": "pass",
+      "required_actions": [
+        "Admit",
+        "Answer",
+        "BrokerAccept",
+        "Compact",
+        "Drop",
+        "Expire",
+        "ObserveAck",
+        "Publish",
+        "Purge",
+        "PurgeRejected",
+        "Quarantine",
+        "RejectPublish",
+        "Release",
+        "ReplayOnly",
+        "Tick"
+      ]
+    },
+    "IngressTwoPurges": {
+      "outcome": "pass",
+      "required_actions": [
+        "Admit",
+        "Drop",
+        "Expire",
+        "Purge",
+        "Quarantine",
+        "Release"
+      ]
+    },
+    "OutboxDrainer": {
+      "outcome": "pass",
+      "required_actions": [
+        "AcquireLock",
+        "BrokerAccept",
+        "BrokerReject",
+        "Compact",
+        "Drop",
+        "HolderDeath",
+        "OpenEpoch",
+        "PhaseAFail",
+        "Publish",
+        "Purge",
+        "PurgeHistory",
+        "Rebaseline",
+        "RecordOutcome",
+        "Release",
+        "ReleaseLock",
+        "Replicate",
+        "Resequence",
+        "ResequenceDrop",
+        "TransientOutcome",
+        "TryLockFails"
+      ]
+    },
+    "OutboxReplay.deep": {
+      "outcome": "pass",
+      "required_actions": [
+        "AgeOut",
+        "BrokerCrash",
+        "ClientMint",
+        "ClientReopen",
+        "CommitAdversarial",
+        "CommitData",
+        "CommitStart",
+        "ContenderStart",
+        "CredentialOnlyReopen",
+        "DropOn",
+        "Expire",
+        "IndexCommit",
+        "RebuildIndex",
+        "RegistryRead",
+        "RejectFirstRegistration",
+        "RejectPermanent",
+        "RejectTransient",
+        "ReplayDrop",
+        "Reserve",
+        "Retire",
+        "Send",
+        "StoreLoss",
+        "StreamAccept"
+      ]
+    },
+    "Smoke": {
+      "outcome": "pass",
+      "required_actions": [
+        "Next"
+      ]
+    }
+  }
+}

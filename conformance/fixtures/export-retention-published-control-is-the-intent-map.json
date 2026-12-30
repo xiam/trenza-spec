@@ -1,0 +1,129 @@
+{
+  "id": "export-retention-published-control-is-the-intent-map",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "The control the export emitter publishes for an intent is the signed fed-control/v1 trim: the exporter's domain, broker id, export stream and incarnation, the intent's control_id, and one entry per deleted export position naming its origin domain and origin_seq (REFERENCE.md §14.6 rule C).",
+  "expected": "transition-valid",
+  "exporter": {
+    "domain": "leaf-a",
+    "broker_id": "01JB000000000000000000000B",
+    "broker_key": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+    "attestation": {
+      "broker_id": "01JB000000000000000000000B",
+      "domain": "leaf-a",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+        "public_key": "b9M6DHjwTm1nWnPXJLtFEtzucZGf8bAMPuNCJRvqNB8"
+      },
+      "not_before": "2026-10-01T00:00:00Z",
+      "valid_until": "2027-10-01T00:00:00Z",
+      "sig": {
+        "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+        "digest": "sha256:ffbd0b14eda7dad6cf08da9c355fad2c8d34811ce74387cfa386bd32021f6177"
+      }
+    },
+    "incarnation": "01JE000000000000000000000N",
+    "now": 1000,
+    "records": [
+      {
+        "export_seq": 1,
+        "event_id": "01JV00000000006Q31RN8W101H",
+        "origin_domain": "leaf-a",
+        "origin_seq": 7,
+        "kind": "body",
+        "export_state": "exported",
+        "class_expiry": 100
+      },
+      {
+        "export_seq": 2,
+        "event_id": "01JV0000000000EPMEC6HYZYTM",
+        "origin_domain": "leaf-b",
+        "origin_seq": 40,
+        "kind": "body",
+        "export_state": "exported",
+        "class_expiry": 100
+      }
+    ],
+    "peers": {
+      "agg": {
+        "pairing_id": "01JP000000000000000000000Z",
+        "authority": {
+          "domain": "agg",
+          "authority_keys": [
+            "KaYZHXmBeZDRgULGmY_AImoUFdnLsgaR7OBM1NVuBoQ"
+          ],
+          "known": []
+        },
+        "ack_floor": 2,
+        "active": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "sweep",
+      "outcome": {
+        "intents": [
+          {
+            "control_id": "01JT0000000000000000000037",
+            "export_from": 1,
+            "export_to": 2
+          }
+        ]
+      }
+    },
+    {
+      "kind": "publish",
+      "control_id": "01JT0000000000000000000037",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT0000000000000000000037",
+        "issued_at": "2026-10-09T00:16:40Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000B",
+          "domain": "leaf-a",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+            "public_key": "b9M6DHjwTm1nWnPXJLtFEtzucZGf8bAMPuNCJRvqNB8"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+            "digest": "sha256:ffbd0b14eda7dad6cf08da9c355fad2c8d34811ce74387cfa386bd32021f6177"
+          }
+        },
+        "body": {
+          "export_from": 1,
+          "export_to": 2,
+          "positions": [
+            {
+              "export_seq": 1,
+              "origin_domain": "leaf-a",
+              "origin_seq": 7
+            },
+            {
+              "export_seq": 2,
+              "origin_domain": "leaf-b",
+              "origin_seq": 40
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+          "digest": "sha256:2594d95597d5467d558e7c6d52775ca86367f7310eba283e7a96fa2d116d91d8"
+        }
+      },
+      "outcome": {
+        "result": "published"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "federation-replay-duplicate-path-deduped",
+  "category": "federated-replay",
+  "description": "The same origin event sourced via two federation paths is accepted once; deterministic dedup keyed by event_id collapses the second arrival (SPECS.md 14.4).",
+  "expected": "dedup-noop",
+  "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TFD",
+  "arrived_via": ["path-direct", "path-via-peer"]
+}

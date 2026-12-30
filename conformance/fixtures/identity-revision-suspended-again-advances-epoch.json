@@ -1,0 +1,40 @@
+{
+  "id": "identity-revision-suspended-again-advances-epoch",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A further authority revocation of a suspended subject is legal and advances the suspended epoch (§17.2).",
+  "expected": "accept",
+  "subject": {
+    "kind": "ordinary",
+    "state": "suspended",
+    "key_epoch": 3,
+    "key": null,
+    "credential": null,
+    "history_keys": [
+      "k1",
+      "k2"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "revocation",
+      "key_epoch": 4,
+      "publisher": "root",
+      "retire": false,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "suspended",
+        "key_epoch": 4,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "live"
+      }
+    }
+  ]
+}

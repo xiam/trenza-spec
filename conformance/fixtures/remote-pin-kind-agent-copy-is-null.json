@@ -1,0 +1,57 @@
+{
+  "id": "remote-pin-kind-agent-copy-is-null",
+  "category": "federated-replay",
+  "shape": "remote-pin-copy",
+  "description": "Remote genesis of an agent subject at agg. The genesis identity.revision is published by leaf-a's broker as itself, so its envelope actor.kind is service — the broker's kind, never the subject's — and the closed payload carries no kind. The copy's pin_store.actor_kind is SQL NULL (displayed `unknown`) after the genesis, a rotation, a revocation and a restart (REFERENCE.md §9.3, §14.2; PROTOCOL.md §3.1).",
+  "expected": "transition-valid",
+  "this_domain": "agg",
+  "steps": [
+    {
+      "kind": "genesis",
+      "home_domain": "leaf-a",
+      "actor_id": "01JA0000000000000000000027",
+      "envelope_actor_kind": "service",
+      "outcome": {
+        "result": "applied"
+      },
+      "after": {
+        "actor_kind": null,
+        "display_kind": "unknown",
+        "key_epoch": 1
+      }
+    },
+    {
+      "kind": "rotation",
+      "outcome": {
+        "result": "applied"
+      },
+      "after": {
+        "actor_kind": null,
+        "key_epoch": 2,
+        "state": "pinned"
+      }
+    },
+    {
+      "kind": "revocation",
+      "retire": false,
+      "outcome": {
+        "result": "applied"
+      },
+      "after": {
+        "actor_kind": null,
+        "key_epoch": 3,
+        "state": "suspended"
+      }
+    },
+    {
+      "kind": "restart",
+      "outcome": {
+        "result": "recovered"
+      },
+      "after": {
+        "actor_kind": null,
+        "display_kind": "unknown"
+      }
+    }
+  ]
+}

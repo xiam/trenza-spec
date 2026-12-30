@@ -1,0 +1,65 @@
+{
+  "id": "ingress-batch-outbox-full-whole",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "retry-later",
+  "description": "Backpressure is evaluated for the WHOLE batch over its new classes: with one free outbox slot and two new classes the bridge answers 503 outbox_full and commits nothing, rather than admitting a prefix it could not report truthfully in one response (PROTOCOL.md 12.3, 15.3).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "outbox_capacity": 1,
+  "request": {
+    "content_type": "application/cloudevents-batch+json",
+    "body": [
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-a001",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1284",
+        "time": "2026-09-07T09:14:02.120Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1284,
+          "ref": "main",
+          "status": "success"
+        }
+      },
+      {
+        "specversion": "1.0",
+        "id": "gl-pipeline-b002",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1285",
+        "time": "2026-09-07T09:15:41.900Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1285,
+          "ref": "main",
+          "status": "success"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 503,
+    "body": {
+      "error": "outbox_full"
+    }
+  }
+}

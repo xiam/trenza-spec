@@ -1,0 +1,59 @@
+{
+  "id": "ingress-relative-then-absolute-exact-retry",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "dedup-noop",
+  "description": "A relative source is resolved against the policy's base URI before any other use, and the resolved absolute URI replaces the received one in the stored envelope: a source first sent absolute and then retried as the relative reference 'pipelines/1284' produces the same dedup key and the same digest, so it is an exact retry (deferred: PROTOCOL.md 20.1, relative-source resolution; v1 has no normative text for it).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "base_uri": "https://hooks.example.test/hooks/gitlab/",
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "prior": [
+    {
+      "source": "https://hooks.example.test/hooks/gitlab/pipelines/1284",
+      "id": "gl-pipeline-90fd",
+      "admitted_digest": "sha256:6cbeda87a4aa305743a261ecf7284b1bfa026964847bcfd5e239ba811bc50502",
+      "event_id": "01JADZEVTG03K4P6R8S0V2W4X7",
+      "queued_at": "2026-09-07T09:14:02.480Z"
+    }
+  ],
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-90fd",
+      "source": "pipelines/1284",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "event_id": "01JADZEVTG03K4P6R8S0V2W4X7",
+      "status": "replayed",
+      "queued_at": "2026-09-07T09:14:02.480Z"
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "id": "enrollment-refusal-precedence-matrix",
+  "category": "enrollment",
+  "shape": "enrollment-refusal-matrix",
+  "expected": "reject",
+  "description": "The normative check order of PROTOCOL.md 17.2.1 and what each refusal writes, as a table the validator recomputes. The code of a multiply-invalid message is the first check in `order` that it fails; the effect follows from the code alone. authority_invalid - the broker's own authority at the action's instant - is the first broker-side check, judged before the proof signature, the session binding, the challenge expiry and the replay check, and it WRITES NOTHING: no nonce consumed, no record moved, no token accounted, whatever else is wrong. The control rows show the next checks: a bad signature or an expired challenge fails the record and spends the nonce (the proof was received), a foreign session or a replay writes nothing, and ANY refusal of a message under an already-spent nonce leaves the settled record alone. Each witness is a real signed transcript that earns the row's verdict.",
+  "order": [
+    "message_malformed",
+    "clock_skew",
+    "broker_unanchored",
+    "attestation_stale",
+    "attestation_revoked",
+    "authority_invalid",
+    "proof_invalid",
+    "session_mismatch",
+    "challenge_expired",
+    "proof_replayed"
+  ],
+  "rows": [
+    {
+      "defects": [
+        "authority_invalid"
+      ],
+      "before": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "reject_reason": "authority_invalid",
+      "after": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "witness": "enrollment-direct-commit-after-attestation-expiry-rejected"
+    },
+    {
+      "defects": [
+        "authority_invalid",
+        "proof_invalid"
+      ],
+      "before": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "reject_reason": "authority_invalid",
+      "after": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "witness": "enrollment-authority-expired-and-signature-invalid-rejected"
+    },
+    {
+      "defects": [
+        "authority_invalid",
+        "session_mismatch"
+      ],
+      "before": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "reject_reason": "authority_invalid",
+      "after": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "witness": "enrollment-authority-expired-and-foreign-session-rejected"
+    },
+    {
+      "defects": [
+        "authority_invalid",
+        "challenge_expired"
+      ],
+      "before": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "reject_reason": "authority_invalid",
+      "after": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "witness": "enrollment-authority-expired-and-challenge-expired-rejected"
+    },
+    {
+      "defects": [
+        "authority_invalid",
+        "proof_replayed"
+      ],
+      "before": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "reject_reason": "authority_invalid",
+      "after": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "witness": "enrollment-authority-expired-and-replayed-proof-rejected"
+    },
+    {
+      "defects": [
+        "authority_invalid",
+        "proof_invalid",
+        "session_mismatch",
+        "challenge_expired"
+      ],
+      "before": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "reject_reason": "authority_invalid",
+      "after": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      }
+    },
+    {
+      "defects": [
+        "proof_invalid"
+      ],
+      "before": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "reject_reason": "proof_invalid",
+      "after": {
+        "record": "failed",
+        "nonce_b": "spent"
+      },
+      "witness": "host-enrollment-kind-mismatch"
+    },
+    {
+      "defects": [
+        "session_mismatch"
+      ],
+      "before": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "reject_reason": "session_mismatch",
+      "after": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "witness": "enrollment-proof-on-other-connection-rejected"
+    },
+    {
+      "defects": [
+        "challenge_expired"
+      ],
+      "before": {
+        "record": "challenged",
+        "nonce_b": "unspent"
+      },
+      "reject_reason": "challenge_expired",
+      "after": {
+        "record": "failed",
+        "nonce_b": "spent"
+      },
+      "witness": "enrollment-proof-processed-after-challenge-expiry-rejected"
+    },
+    {
+      "defects": [
+        "proof_replayed"
+      ],
+      "before": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "reject_reason": "proof_replayed",
+      "after": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "witness": "enrollment-replayed-proof-rejected"
+    },
+    {
+      "defects": [
+        "session_mismatch",
+        "proof_replayed"
+      ],
+      "before": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "reject_reason": "session_mismatch",
+      "after": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "witness": "enrollment-replayed-proof-after-restart-session-mismatch"
+    },
+    {
+      "defects": [
+        "challenge_expired",
+        "proof_replayed"
+      ],
+      "before": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "reject_reason": "challenge_expired",
+      "after": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "witness": "enrollment-replay-after-challenge-window-challenge-expired-rejected"
+    },
+    {
+      "defects": [
+        "proof_invalid",
+        "proof_replayed"
+      ],
+      "before": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "reject_reason": "proof_invalid",
+      "after": {
+        "record": "committed",
+        "nonce_b": "spent"
+      },
+      "witness": "enrollment-replay-with-invalid-signature-proof-invalid-rejected"
+    }
+  ]
+}

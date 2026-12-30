@@ -1,0 +1,71 @@
+{
+  "id": "standalone-carriage-inner-ack-refused",
+  "category": "standalone",
+  "shape": "standalone-carriage",
+  "expected": "reject",
+  "description": "A valid ack as the inner event: inner_event_exchange_only (row 4, TRZ-FAM-227).",
+  "reject_reason": "inner_event_exchange_only",
+  "input": {
+    "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 2,
+    "type": "standalone.event",
+    "actor": {
+      "kind": "service",
+      "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+    },
+    "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-12-02T21:20:00.000Z",
+    "routing": {
+      "scope": "group",
+      "target": {
+        "kind": "group",
+        "id": "ops"
+      }
+    },
+    "content_type": "application/json",
+    "context": {
+      "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+      "service": "backup-relay"
+    },
+    "payload": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TA1",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "ack",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 1,
+      "producer_seq": 3,
+      "producer_time": "2026-09-04T18:20:06.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "codex",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "direct",
+        "target": {
+          "kind": "actor",
+          "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+        }
+      },
+      "causation_id": "01JADZ8Q2K7B9V6X0M3F5R8T2C",
+      "content_type": "application/json",
+      "payload": {
+        "acked_event_id": "01JADZ8Q2K7B9V6X0M3F5R8T2C",
+        "state": "processed"
+      }
+    }
+  },
+  "outcome": {
+    "inner_signature": "unsigned"
+  }
+}
