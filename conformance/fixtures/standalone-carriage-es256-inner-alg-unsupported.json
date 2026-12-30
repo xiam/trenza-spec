@@ -1,0 +1,58 @@
+{
+  "id": "standalone-carriage-es256-inner-alg-unsupported",
+  "category": "standalone",
+  "shape": "standalone-carriage",
+  "expected": "reject",
+  "description": "A broker that verifies ed25519 only: the es256 inner key-form signature is refused at row 6 with inner_alg_unsupported, a permanent Phase B refusal, never the Phase A code alg_unsupported (TRZ-FAM-230, TRZ-FAM-233).",
+  "reject_reason": "inner_alg_unsupported",
+  "broker_supported_algs": [
+    "ed25519"
+  ],
+  "input": {
+    "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 2,
+    "type": "standalone.event",
+    "actor": {
+      "kind": "service",
+      "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+    },
+    "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-12-02T21:20:00.000Z",
+    "routing": {
+      "scope": "group",
+      "target": {
+        "kind": "group",
+        "id": "ops"
+      }
+    },
+    "content_type": "application/json",
+    "context": {
+      "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+      "service": "backup-relay"
+    },
+    "payload": {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB1A0E5256K3Y4F0RM5V7W9X",
+      "type": "status",
+      "actor": {
+        "id": "key:es256:ApxG3aIgiuJSqsWHZwXGLSIlHwYrr2FxO0JKJkisYKlU"
+      },
+      "payload": {
+        "text": "door sensor online"
+      },
+      "sig": {
+        "alg": "es256",
+        "key_id": "Z1W1MWfduTSNWKIhAz5sqRM0M8DvG-VBKKBTX-eNhCQ",
+        "value": "e2GSwa4sxUu-Hm2oPfZ1Xq5T4uvLaTelkJXnxgsBjoBh8SG17wolmDjBpixl-BnYoTI7tj9zjzghvNtA68zTDw"
+      }
+    }
+  },
+  "outcome": {
+    "inner_signature": "valid"
+  }
+}

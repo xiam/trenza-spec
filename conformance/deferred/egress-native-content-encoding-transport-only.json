@@ -1,0 +1,48 @@
+{
+  "id": "egress-native-content-encoding-transport-only",
+  "category": "bridge",
+  "shape": "bridge-egress",
+  "expected": "accept",
+  "description": "content_encoding is transport-level and never reaches CloudEvents: it applies to the transported JSON body as a whole and never changes which 11.3 row applies, so the STORED payload is already the logical JSON value. The projection carries it as data under its content_type and emits no encoding attribute - a CloudEvents consumer never learns how the Trenza hop was compressed (PROTOCOL.md 11.3 for the native payload) (deferred: PROTOCOL.md 20.1, egress projection; v1 has no normative text for it).",
+  "event": {
+    "event_id": "01JADZEVTNAT05K4P6R8S0V2W4",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMAK4P6R8S0V2W4X7Q",
+    "stream_epoch": 1,
+    "producer_seq": 7,
+    "producer_time": "2026-09-07T10:05:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAK4P6R8S0V2W4X7Q",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMDK4P6R8S0V2W4X7Q"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "text": "pipeline 1284 is green",
+      "lines": 512
+    },
+    "content_encoding": "gzip"
+  },
+  "cloudevent": {
+    "specversion": "1.0",
+    "id": "01JADZEVTNAT05K4P6R8S0V2W4",
+    "source": "trenza://actor/01JADZAGENTAK4P6R8S0V2W4X7",
+    "type": "io.trenza.message",
+    "time": "2026-09-07T10:05:00.000Z",
+    "datacontenttype": "application/json",
+    "data": {
+      "text": "pipeline 1284 is green",
+      "lines": 512
+    }
+  }
+}

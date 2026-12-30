@@ -1,0 +1,127 @@
+{
+  "id": "export-retention-equal-activation-learned-after-storage",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "A tie learned after storage withdraws the evidence: the trim explains the hole, then the receiver learns a different attestation of the same broker with the same not_before; the broker has no effective attestation, the stop falls back to export_gap_pending and accept-gap is refused (REFERENCE.md §14.6 rules S, H and A).",
+  "expected": "reject",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "leaf-a": 3
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01JB000000000000000000000B",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 3
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT0000000000000000000067",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000B",
+          "domain": "leaf-a",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+            "public_key": "b9M6DHjwTm1nWnPXJLtFEtzucZGf8bAMPuNCJRvqNB8"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+            "digest": "sha256:ffbd0b14eda7dad6cf08da9c355fad2c8d34811ce74387cfa386bd32021f6177"
+          }
+        },
+        "body": {
+          "export_from": 4,
+          "export_to": 4,
+          "positions": [
+            {
+              "export_seq": 4,
+              "origin_domain": "leaf-a",
+              "origin_seq": 4
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+          "digest": "sha256:7ac0bf9709abfcd2b05e222545e9041dcffc86e0489cec5bc62b04c0db82da55"
+        }
+      },
+      "outcome": {
+        "result": "stored"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 5,
+      "origin_domain": "leaf-a",
+      "origin_seq": 5,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      }
+    },
+    {
+      "kind": "authority",
+      "artifact": {
+        "broker_id": "01JB000000000000000000000B",
+        "domain": "leaf-a",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "QcNDlaNRKC9yoxNqgMR3X9szir0D2Axr5kZ_TolW6Qs",
+          "public_key": "k_tJTsfFmRl6aUgmfHy7x2rXribN_VbRQSLbUDMIgcg"
+        },
+        "not_before": "2026-10-01T00:00:00Z",
+        "valid_until": "2027-10-01T00:00:00Z",
+        "sig": {
+          "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+          "digest": "sha256:9823b867b104a0e34d7aa23b5d758d4e5c92aded9532e59c1b839c3e43206f05"
+        }
+      },
+      "outcome": {
+        "result": "learned"
+      },
+      "after": {
+        "stopped_reason": "export_gap_pending"
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT0000000000000000000067"
+      ],
+      "operator": "ops@agg",
+      "note": "tie",
+      "outcome": {
+        "result": "refused",
+        "reason": "gap_not_explained"
+      },
+      "after": {
+        "export_checkpoint": 3,
+        "audit_rows": 0
+      }
+    }
+  ]
+}

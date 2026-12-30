@@ -1,0 +1,188 @@
+{
+  "id": "search-payload-not-indexed-encrypted",
+  "category": "search-projection",
+  "shape": "search-projection",
+  "description": "An end-to-end encrypted event is indexed by its non-encrypted envelope metadata only (PROTOCOL.md 13.4, 17.4): its subject finds it, and neither its opaque payload nor the plaintext it seals does, before or after a rebuild.",
+  "expected": "transition-valid",
+  "domain": "hub-a",
+  "encrypted": [
+    "01JADZ8Q2K7B9V6X0M3F5R8T9B"
+  ],
+  "payload_witness": {
+    "01JADZ8Q2K7B9V6X0M3F5R8T9B": "quartz"
+  },
+  "sources": {
+    "log": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T9B",
+        "schema": "trenza.event",
+        "schema_major": 1,
+        "schema_minor": 0,
+        "type": "message",
+        "actor": {
+          "kind": "agent",
+          "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+        },
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "stream_epoch": 1,
+        "producer_seq": 2,
+        "producer_time": "2026-09-04T10:01:00.000Z",
+        "context": {
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "harness": "claude",
+          "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+        },
+        "routing": {
+          "scope": "host"
+        },
+        "content_type": "application/octet-stream",
+        "payload": "4pyTtV9vN2xH0Q1m8cJrZ0sKj3bWqL7aXe5dUyF6gTc",
+        "origin_domain": "hub-a",
+        "origin_seq": 702,
+        "broker_time": "2026-09-04T10:01:00.000Z",
+        "core_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "subject": "sealed-report"
+      }
+    ],
+    "acceptance_index": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T9B",
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "stream_epoch": 1,
+        "producer_seq": 2,
+        "core_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "result": "accepted",
+        "broker_time": "2026-09-04T10:01:00.000Z",
+        "origin_seq": 702
+      }
+    ],
+    "stream_reservations": [
+      {
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+      },
+      {
+        "stream_id": "01JADZSTRMBKM4P6R8S0V2W4XR",
+        "actor_id": "01JADZAGENTBKM4P6R8S0V2W4Y",
+        "host_id": "01JADZH0STBKM4P6R8S0V2W4XS"
+      }
+    ],
+    "federated_records": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T9B",
+        "origin_domain": "hub-a",
+        "recv_seq": 10
+      }
+    ]
+  },
+  "steps": [
+    {
+      "do": "feed",
+      "expect": {
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T9B",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+            },
+            "origin_domain": "hub-a",
+            "origin_seq": 702,
+            "broker_time": "2026-09-04T10:01:00.000Z",
+            "producer_time": "2026-09-04T10:01:00.000Z",
+            "core_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "type": "message",
+            "content_type": "application/octet-stream",
+            "subject": "sealed-report",
+            "recv_seq": 10,
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "harness": "claude"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "q": "sealed-report"
+      },
+      "expect": {
+        "found": [
+          "01JADZ8Q2K7B9V6X0M3F5R8T9B"
+        ]
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "q": "quartz"
+      },
+      "expect": {
+        "found": []
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "q": "4pyTtV9vN2xH0Q1m8cJrZ0sKj3bWqL7aXe5dUyF6gTc"
+      },
+      "expect": {
+        "found": []
+      }
+    },
+    {
+      "do": "rebuild",
+      "expect": {
+        "equals_live": true,
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8T9B",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+            },
+            "origin_domain": "hub-a",
+            "origin_seq": 702,
+            "broker_time": "2026-09-04T10:01:00.000Z",
+            "producer_time": "2026-09-04T10:01:00.000Z",
+            "core_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "type": "message",
+            "content_type": "application/octet-stream",
+            "subject": "sealed-report",
+            "recv_seq": 10,
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "harness": "claude"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "q": "quartz"
+      },
+      "expect": {
+        "found": []
+      }
+    }
+  ]
+}

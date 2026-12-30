@@ -1,0 +1,37 @@
+{
+  "id": "identity-revision-rotation-to-applied-remote-key",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "The subject rotates to a key that an APPLIED remote pin copy in this domain holds (f7, a federated principal's): the namespace of the key rule is every history a domain holds, applied remote copies included, so the rotation is key_already_enrolled (§17.2, §14.6).",
+  "expected": "reject",
+  "reject_reason": "key_already_enrolled",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ],
+    "other_keys": [
+      "f7"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "f7",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "key_already_enrolled",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

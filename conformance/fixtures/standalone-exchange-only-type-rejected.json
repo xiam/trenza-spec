@@ -1,0 +1,31 @@
+{
+  "id": "standalone-exchange-only-type-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "A minimal presence event: presence is exchange-only, so a standalone writer never writes it (TRZ-FAM-194). It is not a full event either. A carrier of it is refused with inner_event_exchange_only.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "presence",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    },
+    "payload": {
+      "state": "online"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "exchange-only",
+    "carriage": "inner_event_exchange_only"
+  },
+  "violates": [
+    "TRZ-FAM-194"
+  ]
+}

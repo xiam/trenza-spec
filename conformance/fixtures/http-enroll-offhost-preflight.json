@@ -1,0 +1,91 @@
+{
+  "id": "http-enroll-offhost-preflight",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "The off-host trace: the client opens TLS to the broker, sends the secret-free preflight POST /enroll/v1/hello with no Authorization header, and verifies the EnrollHelloResult against its anchor and the certificate key. Only then does the enrollment secret cross the connection, on the request and the proof of the same connection (HTTP-BINDING.md 9.1, 9.4, 9.6).",
+  "requirements": [
+    "TRZ-HTTP-063",
+    "TRZ-HTTP-065",
+    "TRZ-HTTP-069",
+    "TRZ-HTTP-071",
+    "TRZ-HTTP-074",
+    "TRZ-HTTP-075",
+    "TRZ-HTTP-089",
+    "TRZ-HTTP-095",
+    "TRZ-BIND-022"
+  ],
+  "transcript": "enrollment-offhost-preflight-happy-path",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "enroll-secret": {
+      "kind": "enrollment-secret",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/hello",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollHello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollHelloResult"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:enroll-secret}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:enroll-secret}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollResult"
+      }
+    }
+  ]
+}

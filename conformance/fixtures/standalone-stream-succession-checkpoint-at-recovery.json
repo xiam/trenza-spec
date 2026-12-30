@@ -1,0 +1,136 @@
+{
+  "id": "standalone-stream-succession-checkpoint-at-recovery",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "accept",
+  "description": "A checkpoint {author: A, position: (1, 3), commitment: key_id(B)} and the events 3 and 4 of the example of PROTOCOL.md Appendix B.4. Minor 3: step 1, authenticated, first author null (TRZ-ENV-084); the recovery at 3 is admissible against the incoming state (A, key_id(B)) that the anchor states (TRZ-ENV-110), so B is the effective author of 3 and the author of 4; members 3 and 4.",
+  "anchors": {
+    "01JB1A0S7T9V1W3X5Y7Z9A1B3C": {
+      "author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+      "position": {
+        "stream_epoch": 1,
+        "producer_seq": 3
+      },
+      "commitment": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI"
+    }
+  },
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 3,
+      "event_id": "01JB1A3E2P3W4S5T6V7W8X9Y0Z",
+      "type": "key.succession",
+      "actor": {
+        "id": "key:ed25519:dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "stream_id": "01JB1A0S7T9V1W3X5Y7Z9A1B3C",
+      "producer_seq": 3,
+      "producer_time": "2026-12-08T11:40:00.000Z",
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "to": "key:ed25519:dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "value": "zV4D87XfKH30ASm7yandKHUk5wL6GUjzT6o23Sw7RqrRU5g7Q5B3bH-0uo6DQh0Eh_z03-FIFgjWaAMfp5lXAQ"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 3,
+      "event_id": "01JB1A4F3Q4X5T6V7W8X9Y0Z1A",
+      "type": "message",
+      "actor": {
+        "id": "key:ed25519:dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "stream_id": "01JB1A0S7T9V1W3X5Y7Z9A1B3C",
+      "producer_seq": 4,
+      "producer_time": "2026-12-08T11:40:02.000Z",
+      "content_type": "text/plain",
+      "payload": "Build 41 finished.",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "value": "m8i4oVKKblDG3MtMFIk02Ezf5i0zdoQF8lKpHt5Hv-Z9gLcbWJpyRA28sBCcT6e5pM5MgDE6pKifThDMPb8DCg"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB1A0S7T9V1W3X5Y7Z9A1B3C": [
+        "01JB1A3E2P3W4S5T6V7W8X9Y0Z",
+        "01JB1A4F3Q4X5T6V7W8X9Y0Z1A"
+      ]
+    },
+    "gaps": [],
+    "conflicts": []
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:442406499d3c30c33b5a1ead935bd253864ef2d6039ea011d23fa7c04be63af1"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:cb50e0385b608b990ede91bd7f64e8852c3d18dc17250d0cd30446ae69b4b624"
+      }
+    ],
+    "cores": {
+      "sha256:442406499d3c30c33b5a1ead935bd253864ef2d6039ea011d23fa7c04be63af1": {
+        "event_id": "01JB1A3E2P3W4S5T6V7W8X9Y0Z",
+        "actor": "key:ed25519:dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      },
+      "sha256:cb50e0385b608b990ede91bd7f64e8852c3d18dc17250d0cd30446ae69b4b624": {
+        "event_id": "01JB1A4F3Q4X5T6V7W8X9Y0Z1A",
+        "actor": "key:ed25519:dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ",
+        "signature": "valid",
+        "copies": [
+          1
+        ],
+        "disposition": "member"
+      }
+    },
+    "streams": {
+      "01JB1A0S7T9V1W3X5Y7Z9A1B3C": {
+        "authority": "authenticated",
+        "step": 1,
+        "first_author": null,
+        "member_test": "authenticated",
+        "order": [
+          "01JB1A3E2P3W4S5T6V7W8X9Y0Z",
+          "01JB1A4F3Q4X5T6V7W8X9Y0Z1A"
+        ],
+        "gaps": [],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [
+          {
+            "core": "sha256:442406499d3c30c33b5a1ead935bd253864ef2d6039ea011d23fa7c04be63af1",
+            "event_id": "01JB1A3E2P3W4S5T6V7W8X9Y0Z",
+            "stream_epoch": 1,
+            "producer_seq": 3,
+            "form": "recovery",
+            "author": "key:ed25519:dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ",
+            "commitment": null
+          }
+        ],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": []
+  }
+}

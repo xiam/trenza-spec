@@ -1,0 +1,221 @@
+{
+  "id": "enrollment-direct-commit-after-attestation-expiry-rejected",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "reject",
+  "description": "A direct token enrollment - no approval, no decision - whose challenge is issued well inside the broker's attestation and whose proof reaches the broker after it has lapsed. For a direct enrollment, processing the proof IS the commit, so the instant that governs is the proof entry's own: the client's window check at client_time still passes and the broker's authority at the commit does not. Committing an identity is a broker-side action like any other, so the exchange is refused with authority_invalid before the token is even accounted. The refusal writes nothing, and that includes the proof itself: authority_invalid is the first broker-side check, before the signature, so the proof is never received - no nonce is consumed, no actor.id is allocated, no credential is issued, and the record ends where it stood, challenged. The client starts over with a fresh challenge that presents the renewal (PROTOCOL.md 17.2.1, check order and what a refusal writes; 17.2.3).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "loopback",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "candidate": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollToken",
+      "body": {
+        "v": 1,
+        "token_id": "01JADZTKNA0000000000000000",
+        "issuer": {
+          "alg": "ed25519",
+          "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+          "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+        },
+        "audience": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "allowed_kinds": [
+          "agent"
+        ],
+        "max_uses": 1,
+        "expires_at": "2026-10-01T00:00:00.000Z",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "binding": {
+          "alg": "ed25519",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+          "value": "AZJ973HKJjL9PpnwaUx8urRVpH_T02mFC1vyQY3APhs_x242FZtHYqZ-ez0un7eJDXlhYLU4VWFcoGB5iZAzAw"
+        }
+      }
+    },
+    {
+      "name": "EnrollRequest",
+      "body": {
+        "actor_kind": "agent",
+        "key": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "nonce_c": "Rt-ZY-dKamm5xgTKG_Msog",
+        "requested_at": "2026-09-07T12:00:00.000Z",
+        "token": {
+          "v": 1,
+          "token_id": "01JADZTKNA0000000000000000",
+          "issuer": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+          },
+          "audience": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "allowed_kinds": [
+            "agent"
+          ],
+          "max_uses": 1,
+          "expires_at": "2026-10-01T00:00:00.000Z",
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "binding": {
+            "alg": "ed25519",
+            "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+          },
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "AZJ973HKJjL9PpnwaUx8urRVpH_T02mFC1vyQY3APhs_x242FZtHYqZ-ez0un7eJDXlhYLU4VWFcoGB5iZAzAw"
+          }
+        }
+      }
+    },
+    {
+      "name": "EnrollChallenge",
+      "body": {
+        "enrollment_id": "01JADZENRA0000000000000000",
+        "nonce_c": "Rt-ZY-dKamm5xgTKG_Msog",
+        "nonce_b": "3GulHX7vDkeLzy2pS0tttg",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "broker_time": "2026-09-07T12:00:05.000Z",
+        "broker_attestation": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+          },
+          "domain": "LEAF-A",
+          "not_before": "2026-09-01T00:00:00.000Z",
+          "valid_until": "2026-09-07T12:00:09.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "zXG81lcAP0G7yT5mCCIOrmShVJGSvB_g3doN2JUF1Dlke5QvbBsa51Eycc2UFiJU6GzKxKSNX0npbWH7PQ15Dw"
+          }
+        },
+        "attestation_status": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "attestation_digest": "r-JHt9s2sjzuoiQEvZrNYBakLuM-2MLF4692tpih3wc",
+          "root_epoch": 1,
+          "revoked": false,
+          "issued_at": "2026-09-07T09:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "YcaKNbIkz_Y43LGejso7x_VKmSea5jZjoQO7kbl4D6ziHZgHeWJcyNGFami7Obfz2DX43Odwg1R2CVtFmnafBQ"
+          }
+        },
+        "root_chain": [],
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "policy": {
+          "allowed_algs": [
+            "ed25519",
+            "es256"
+          ],
+          "token_required": false,
+          "approval_required": false
+        },
+        "expires_at": "2026-09-07T12:05:00.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "US2zW5JUvo-HJNTw2iRPmRVXIhgkOyMNXOlYjYhp4RLdX4Me6pGGN3EkFkmMS4IfvUoOJsbUun04VWi1sj0fDQ"
+        }
+      }
+    },
+    {
+      "name": "EnrollProof",
+      "body": {
+        "enrollment_id": "01JADZENRA0000000000000000",
+        "nonce_c": "Rt-ZY-dKamm5xgTKG_Msog",
+        "nonce_b": "3GulHX7vDkeLzy2pS0tttg",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "actor_kind": "agent",
+        "key": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "expires_at": "2026-09-07T12:05:00.000Z",
+        "token": {
+          "v": 1,
+          "token_id": "01JADZTKNA0000000000000000",
+          "issuer": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+          },
+          "audience": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "allowed_kinds": [
+            "agent"
+          ],
+          "max_uses": 1,
+          "expires_at": "2026-10-01T00:00:00.000Z",
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "binding": {
+            "alg": "ed25519",
+            "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+          },
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "AZJ973HKJjL9PpnwaUx8urRVpH_T02mFC1vyQY3APhs_x242FZtHYqZ-ez0un7eJDXlhYLU4VWFcoGB5iZAzAw"
+          }
+        },
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "value": "xUJFuUUn0NHtkriAta8hoRvXS3M5KBXuKKqqOBO_hLLmldlTfII3ofC9uTnOva3fZZfR5aubMqcfBusaSIWVAA"
+        }
+      },
+      "at": "2026-09-07T12:00:12.000Z"
+    }
+  ],
+  "reject_reason": "authority_invalid",
+  "states": [
+    "challenged"
+  ],
+  "token_uses_before": {
+    "01JADZTKNA0000000000000000": 0
+  },
+  "credentials_before": [],
+  "credentials_after": [],
+  "refusal": {
+    "defects": [
+      "authority_invalid"
+    ],
+    "before": {
+      "record": "challenged",
+      "nonce_b": "unspent"
+    },
+    "after": {
+      "record": "challenged",
+      "nonce_b": "unspent"
+    }
+  }
+}

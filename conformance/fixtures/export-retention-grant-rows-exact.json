@@ -1,0 +1,105 @@
+{
+  "id": "export-retention-grant-rows-exact",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "The §17.6 grant rows of the export control plane, instantiated with tok() for exporter leaf-a, its peers agg and agg-2 and its source leaf-b: only the finalizer/export emitter publishes the control subject; only the retention sweep deletes from the export stream; a peer's user publishes its own ack subject and nothing else; and the receiving finalizer publishes progress to its exporter's ack subject for this domain (REFERENCE.md §17.6; REFERENCE.md §14.6 rule G).",
+  "expected": "reject",
+  "this_domain": "leaf-a",
+  "peers": [
+    "agg",
+    "agg-2"
+  ],
+  "sources": [
+    "leaf-b"
+  ],
+  "steps": [
+    {
+      "kind": "permission",
+      "role": "finalizer_emitter",
+      "subject": "_trenza.fdl.nrswczrnme.ctl",
+      "outcome": {
+        "result": "allowed"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "retention_sweep",
+      "subject": "$JS.API.STREAM.MSG.DELETE.trenza_fed_nrswczrnme",
+      "outcome": {
+        "result": "allowed"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "peer:agg",
+      "subject": "_trenza.fdl.nrswczrnme.ack.mftwo",
+      "outcome": {
+        "result": "allowed"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "finalizer_emitter",
+      "subject": "_trenza.fdl.nrswczrnmi.ack.nrswczrnme",
+      "outcome": {
+        "result": "allowed"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "retention_sweep",
+      "subject": "$JS.API.DIRECT.GET.trenza_fedack_mftwoljs",
+      "outcome": {
+        "result": "allowed"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "retention_sweep",
+      "subject": "_trenza.fdl.nrswczrnme.ctl",
+      "outcome": {
+        "result": "refused"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "peer:agg",
+      "subject": "_trenza.fdl.nrswczrnme.ctl",
+      "outcome": {
+        "result": "refused"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "peer:agg",
+      "subject": "_trenza.fdl.nrswczrnme.ack.mftwoljs",
+      "outcome": {
+        "result": "refused"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "peer:agg",
+      "subject": "$JS.API.STREAM.MSG.DELETE.trenza_fed_nrswczrnme",
+      "outcome": {
+        "result": "refused"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "finalizer_emitter",
+      "subject": "$JS.API.STREAM.MSG.DELETE.trenza_fed_nrswczrnme",
+      "outcome": {
+        "result": "refused"
+      }
+    },
+    {
+      "kind": "permission",
+      "role": "finalizer_emitter",
+      "subject": "_trenza.fdl.nrswczrnme.ack.mftwo",
+      "outcome": {
+        "result": "refused"
+      }
+    }
+  ]
+}

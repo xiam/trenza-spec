@@ -1,0 +1,68 @@
+{
+  "id": "http-enroll-offhost-unpreflighted-connection-rejected",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "reject",
+  "description": "The preflight binds only its own connection. The client completes the preflight on c1, then sends an EnrollRequest with a valid enrollment secret on a new connection c2. The broker answers 403 session_mismatch before it examines the credential (HTTP-BINDING.md 9.1, 9.6 step 2).",
+  "requirements": [
+    "TRZ-HTTP-070",
+    "TRZ-HTTP-074",
+    "TRZ-HTTP-094",
+    "TRZ-HTTP-095"
+  ],
+  "transcript": "enrollment-offhost-request-on-unpreflighted-connection-rejected",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "enroll-secret": {
+      "kind": "enrollment-secret",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/hello",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollHello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollHelloResult"
+      }
+    },
+    {
+      "request": {
+        "conn": "c2",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:enroll-secret}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "session_mismatch"
+        }
+      }
+    }
+  ]
+}

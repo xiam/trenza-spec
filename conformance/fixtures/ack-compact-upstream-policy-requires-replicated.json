@@ -1,0 +1,8 @@
+{
+  "id": "ack-compact-upstream-policy-requires-replicated",
+  "category": "acknowledgement",
+  "description": "Under upstream durability policy, compaction at persisted_local (before replicated_upstream) is illegal (SPECS.md 7.1).",
+  "expected": "transition-invalid",
+  "policy": "upstream",
+  "producer_state_at_compaction": "persisted_local"
+}

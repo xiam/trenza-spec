@@ -1,0 +1,104 @@
+{
+  "id": "standalone-check-application-type-full-context",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "accept",
+  "description": "com.example.wf:trail.accept with namespaces and defines_types declared: every verdict passes.",
+  "writer_context": {
+    "namespaces": [
+      "com.example.wf"
+    ],
+    "defines_types": [
+      "com.example.wf:trail.accept"
+    ]
+  },
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2AWS000000000000000000",
+    "type": "com.example.wf:trail.accept",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "nr0EVsw5-7WrYPnGqvcrjsALUpibvU2e9HgICIR_fxhx55hzqmXS_FJWTxWc2akrRRj1qa-qD-TUqe_f5uvDBA"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:e2dec2c3f467f8c38ec5b54ec785a2c2b3d5b1298bc35213ecc53d264afd29c8",
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "version_suffix",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "namespace",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          }
+        ]
+      }
+    ],
+    "cores": {
+      "sha256:e2dec2c3f467f8c38ec5b54ec785a2c2b3d5b1298bc35213ecc53d264afd29c8": {
+        "event_id": "01JB2AWS000000000000000000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": null
+      }
+    },
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "namespaces",
+        "subject": null,
+        "verdict": "pass",
+        "code": null
+      },
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "pass",
+        "code": null
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

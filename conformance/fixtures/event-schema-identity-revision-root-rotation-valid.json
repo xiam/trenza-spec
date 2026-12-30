@@ -1,0 +1,75 @@
+{
+  "id": "event-schema-identity-revision-root-rotation-valid",
+  "category": "event-schema",
+  "expected": "accept",
+  "description": "The root rotation on the wire: an identity.revision on the domain authority principal, signed by the CURRENT root, whose payload is the portable root-rotation artifact - the one revision that carries grace_until and an inner sig, so a challenge's root_chain can lift it verbatim and a client holding the old anchor can upgrade (PROTOCOL.md 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "authority_actor_id": "01JADZATHRTY00000000000000",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "attestations": [
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "bukRdHDOfnCZjeDjey2RJFERjkZMig4sj45-TISYLgwJvRH5auYqhZ7hGxnZpRyjYVrhGoMFr4MvgtpjuN8xDQ"
+      }
+    }
+  ],
+  "input": {
+    "event_id": "01JADZEVREVRT0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "identity.revision",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 8,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "actor_id": "01JADZATHRTY00000000000000",
+      "key_epoch": 2,
+      "authority": "self",
+      "new_key": {
+        "alg": "ed25519",
+        "key_id": "38mvwEkONy-tIvT9RFOIv0KY5_7OecYzJcTzeT8_zkI",
+        "public_key": "vjtPldHYddcd0vrPbF5NpXwaLHnerZ4fxcO1wd5UwCI"
+      },
+      "grace_until": "2026-10-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "FA1gt5yRIww_P3hO7GN4o7FXx-wMRD5fBKl4jHTye0VXp5aY2fNvkrYOp58AX2kOJJ6aKgFLAY1qlpk0lXUwAw"
+      }
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "uRbyRMQdR5ZV27e-u-hhsE6xBZW7XWTs41Z73JstWwvyQk-8fMRy-E3qdGOVHt9e7PHbAKUhUlC4RkOTKGcXAQ"
+    }
+  }
+}

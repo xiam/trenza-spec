@@ -1,0 +1,23 @@
+{
+ "id": "federation-unpinned-refusal-is-not-a-gap",
+ "category": "federated-replay",
+ "description": "Refusing an unpinned origin does not advance the source cursor and is not a gap: the next contiguous record from the pinned source is finalized normally, and origin_seq contiguity is judged per origin, not per delivery from a partner (REFERENCE.md 14.2).",
+ "expected": "reject",
+ "aggregator_domain": "AGG",
+ "pinned_origin_domains": [
+  "LEAF-A"
+ ],
+ "event_origin_domain": "PEER",
+ "event_domain_path": [
+  "PEER",
+  "LEAF-A"
+ ],
+ "forwarded_by": "LEAF-A",
+ "cursor_before": {
+  "LEAF-A": 7
+ },
+ "cursor_after": {
+  "LEAF-A": 7
+ },
+ "reason": "origin_unpinned"
+}

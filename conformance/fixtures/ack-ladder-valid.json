@@ -1,0 +1,7 @@
+{
+  "id": "ack-ladder-valid",
+  "category": "acknowledgement",
+  "description": "A valid ack progression queued_client -> persisted_local -> delivered -> processed is accepted (SPECS.md 7).",
+  "expected": "transition-valid",
+  "sequence": ["queued_client", "persisted_local", "delivered", "processed"]
+}

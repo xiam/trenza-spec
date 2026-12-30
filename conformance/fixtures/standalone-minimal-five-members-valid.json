@@ -1,0 +1,33 @@
+{
+  "id": "standalone-minimal-five-members-valid",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "The smallest standalone event: schema, schema_major, event_id, type and actor.id only (PROTOCOL.md 4.8, TRZ-ENV-022). The type is an application type, which defines no body, so the body is empty. A reader assumes schema_minor 0, no kind, no position, application/json and priority 4. The full-event rules refuse it, the standalone rules accept it, so it is well-formed and read as a standalone event.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "com.example:door_opened",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "unsigned",
+    "type_class": "application",
+    "carriage": "accept",
+    "effective": {
+      "schema_minor": 0,
+      "actor_kind": null,
+      "position": null,
+      "content_type": "application/json",
+      "priority": 4,
+      "body": "empty"
+    }
+  }
+}

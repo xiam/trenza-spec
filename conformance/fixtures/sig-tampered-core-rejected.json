@@ -1,0 +1,55 @@
+{
+  "id": "sig-tampered-core-rejected",
+  "category": "signature",
+  "expected": "reject",
+  "reject_reason": "producer_signature_invalid",
+  "tampered_field": "payload",
+  "description": "Changing a producer-core field (payload) after signing makes the real Ed25519 producer signature fail to verify (PROTOCOL.md 4.7).",
+  "public_key": {
+    "alg": "ed25519",
+    "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+    "value": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+  },
+  "signed_core_excludes": [
+    "broker_sig",
+    "broker_time",
+    "core_digest",
+    "fed_path",
+    "origin_broker_id",
+    "origin_domain",
+    "origin_seq",
+    "recv_seq",
+    "sig"
+  ],
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TS1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 5,
+    "producer_time": "2026-09-04T18:23:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "subject": "urn:trenza:host:db-01",
+    "content_type": "text/plain",
+    "payload": "TAMPERED",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "wyNikmj5O2QaPs8UdopoMgTJl8GebRyJXCc1VenKQIAX0ZfKJMxjtOO3Pbr4KVmASadxCXcXJylBswkNu1UdBA"
+    }
+  }
+}

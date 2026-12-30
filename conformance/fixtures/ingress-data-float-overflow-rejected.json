@@ -1,0 +1,33 @@
+{
+  "id": "ingress-data-float-overflow-rejected",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "1e400 is outside binary64 and a JSON parser turns it into an infinity in silence - which JSON cannot express and RFC 8785 cannot serialize. Rule 0 rejects it with 400 malformed_cloudevent (PROTOCOL.md 15.3 rule 0).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body_text": "{\"specversion\": \"1.0\", \"id\": \"gl-pipeline-inf1\", \"source\": \"https://hooks.example.test/hooks/gitlab\", \"type\": \"com.gitlab.pipeline.success\", \"data\": {\"ratio\": 1e400}}"
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "malformed_cloudevent"
+    }
+  }
+}

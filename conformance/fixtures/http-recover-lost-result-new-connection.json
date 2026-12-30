@@ -1,0 +1,140 @@
+{
+  "id": "http-recover-lost-result-new-connection",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "A committed proof whose response is lost, then recovery on a new connection. Off-host, the EnrollProof on c1 commits the enrollment, but the EnrollResult never arrives and the connection closes. The client does not re-send the proof and does not start a new enrollment: it opens c2, runs a fresh secret-free preflight, and recovers through a status exchange with a fresh nonce_s for the original enrollment_id. The status response carries the stored result (HTTP-BINDING.md 9.7; PROTOCOL.md 22.3 BR8).",
+  "requirements": [
+    "TRZ-HTTP-074",
+    "TRZ-HTTP-096",
+    "TRZ-HTTP-098",
+    "TRZ-HTTP-099",
+    "TRZ-BIND-023",
+    "TRZ-BIND-025"
+  ],
+  "transcript": "enrollment-offhost-fresh-preflight-on-second-connection-accepted",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "enroll-secret": {
+      "kind": "enrollment-secret",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/hello",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollHello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollHelloResult"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:enroll-secret}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:enroll-secret}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "lost": "connection-closed"
+    },
+    {
+      "request": {
+        "conn": "c2",
+        "method": "POST",
+        "path": "/enroll/v1/hello",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollHello"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollHelloResult"
+      }
+    },
+    {
+      "request": {
+        "conn": "c2",
+        "method": "POST",
+        "path": "/enroll/v1/status_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:enroll-secret}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollStatusRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollStatusChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c2",
+        "method": "POST",
+        "path": "/enroll/v1/status",
+        "headers": {
+          "Authorization": "Bearer {{credential:enroll-secret}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollStatus"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollStatusResponse"
+      }
+    }
+  ]
+}

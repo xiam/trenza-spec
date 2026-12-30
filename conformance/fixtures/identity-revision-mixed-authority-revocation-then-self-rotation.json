@@ -1,0 +1,53 @@
+{
+  "id": "identity-revision-mixed-authority-revocation-then-self-rotation",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "An authority revocation wins epoch 3 (the subject is suspended, credentials revoked); the subject's late self rotation at epoch 3 is refused at the transport, consuming no sequence — unlike a rotation-vs-rotation loser (§17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "revocation",
+      "key_epoch": 3,
+      "publisher": "root",
+      "retire": false,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "suspended",
+        "key_epoch": 3,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "k3",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "principal_suspended",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

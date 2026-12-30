@@ -1,0 +1,76 @@
+{
+  "id": "standalone-check-key-succession-payload-broken-writer-minor-2",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "reject",
+  "description": "A signed key.succession whose payload has only from, and writer schema_minor 2. The reader of minor 3 finds it malformed (TRZ-FAM-240, level (a)). The writer verdicts use the catalog of minor 2, which has no key.succession: the payload schema does not apply, so the standalone rules pass, and membership fails with reserved_type_name.",
+  "writer_context": {
+    "schema_minor": 2
+  },
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2AZS000000000000000001",
+    "type": "key.succession",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "stream_id": "01JB2S0000000000000000000S",
+    "producer_seq": 1,
+    "payload": {
+      "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "vkJozMnDXRiKSw2GAL1nww9X0jZUGI8lwyzHGWIgs8QwE6hb71aKOsd7nWrM7NQkSf6YwKH_1vRL70_ikE9LAw"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": false,
+        "read_as": null,
+        "signature": null,
+        "core": null,
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "fail",
+            "code": "reserved_type_name"
+          }
+        ]
+      }
+    ],
+    "cores": {},
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

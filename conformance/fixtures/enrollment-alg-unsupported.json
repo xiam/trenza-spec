@@ -1,0 +1,127 @@
+{
+  "id": "enrollment-alg-unsupported",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "reject",
+  "description": "The candidate offers an es256 principal key to a domain whose policy.allowed_algs is [ed25519]. es256 is optional for principal keys and negotiated at enrollment; ed25519 is the mandatory-to-implement algorithm and verifies everywhere by construction (PROTOCOL.md 17.2.1, 17.2.4).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "loopback",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "candidate": {
+      "alg": "es256",
+      "key_id": "g_8Uh8M_zkQHx4a9q2LhAqIpedScjI5fefv7YkcG-7E",
+      "public_key": "AsEuuPrscg4Oike_2DBUPqeWcog_Og53xf--r7LYXAh4"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollRequest",
+      "body": {
+        "actor_kind": "agent",
+        "key": {
+          "alg": "es256",
+          "key_id": "g_8Uh8M_zkQHx4a9q2LhAqIpedScjI5fefv7YkcG-7E",
+          "public_key": "AsEuuPrscg4Oike_2DBUPqeWcog_Og53xf--r7LYXAh4"
+        },
+        "nonce_c": "1KaM6pXt6nRxAOufuR-OwA",
+        "requested_at": "2026-09-07T12:00:00.000Z"
+      }
+    },
+    {
+      "name": "EnrollChallenge",
+      "body": {
+        "enrollment_id": "01JADZENRA0000000000000000",
+        "nonce_c": "1KaM6pXt6nRxAOufuR-OwA",
+        "nonce_b": "2YUUS3FlG1ltwnaG6SDnsQ",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "broker_time": "2026-09-07T12:00:05.000Z",
+        "broker_attestation": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+          },
+          "domain": "LEAF-A",
+          "not_before": "2026-09-01T00:00:00.000Z",
+          "valid_until": "2026-12-01T00:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "bukRdHDOfnCZjeDjey2RJFERjkZMig4sj45-TISYLgwJvRH5auYqhZ7hGxnZpRyjYVrhGoMFr4MvgtpjuN8xDQ"
+          }
+        },
+        "attestation_status": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "attestation_digest": "bQcluF2CHKw_E7PC1a8Deoqn1gBfppIoWBp2Ob9zs6c",
+          "root_epoch": 1,
+          "revoked": false,
+          "issued_at": "2026-09-07T09:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "vQSZOt1R3-aiGXM2r7RSfJIBa7reH-WU-bZgjsSXH0D_KOjW9LUbsy7Rz-zSIiciL_JVToC4LDBQp_lIUhhGCA"
+          }
+        },
+        "root_chain": [],
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "policy": {
+          "allowed_algs": [
+            "ed25519"
+          ],
+          "token_required": false,
+          "approval_required": false
+        },
+        "expires_at": "2026-09-07T12:05:00.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "WvTln8-_5Nykxc-7zFiyjDH8v2G8wt4duZ6AjRU8-9PpV5KZxQq_OX_TmZPvJvpMssDn9wf_yVNS-6dRDVePBA"
+        }
+      }
+    },
+    {
+      "name": "EnrollProof",
+      "body": {
+        "enrollment_id": "01JADZENRA0000000000000000",
+        "nonce_c": "1KaM6pXt6nRxAOufuR-OwA",
+        "nonce_b": "2YUUS3FlG1ltwnaG6SDnsQ",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "actor_kind": "agent",
+        "key": {
+          "alg": "es256",
+          "key_id": "g_8Uh8M_zkQHx4a9q2LhAqIpedScjI5fefv7YkcG-7E",
+          "public_key": "AsEuuPrscg4Oike_2DBUPqeWcog_Og53xf--r7LYXAh4"
+        },
+        "expires_at": "2026-09-07T12:05:00.000Z",
+        "sig": {
+          "alg": "es256",
+          "key_id": "g_8Uh8M_zkQHx4a9q2LhAqIpedScjI5fefv7YkcG-7E",
+          "value": "uC4RB-YGkTThF1DkjCLslQuaqh0js8H3Z98ENMRl52YqX7JFOi5-PboZsf420EaxCVtPK9sME7z5wC-LhnBy7Q"
+        }
+      }
+    }
+  ],
+  "reject_reason": "alg_unsupported",
+  "states": [
+    "challenged",
+    "proof_received",
+    "failed"
+  ],
+  "credentials_before": [],
+  "credentials_after": []
+}

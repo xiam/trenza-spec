@@ -1,0 +1,68 @@
+{
+  "id": "http-reissue-v11-refusal-is-final",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "reject",
+  "description": "A refusal on a v1.1 path is final: the broker answers the v1.1 CredentialProof of a suspended subject 403 principal_suspended, and the client does not repeat the exchange on /enroll/v1 (HTTP-BINDING.md 9.2, 9.5; PROTOCOL.md 17.2.2).",
+  "requirements": [
+    "TRZ-HTTP-079",
+    "TRZ-HTTP-092"
+  ],
+  "transcript": "credential-reissue-v11-refusal-is-final-no-fallback",
+  "broker": {
+    "generations": [
+      "v1",
+      "v1.1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1.1/credential_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "CredentialChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1.1/credential_proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialProof"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "principal_suspended"
+        }
+      }
+    }
+  ]
+}

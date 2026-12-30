@@ -1,0 +1,258 @@
+{
+  "id": "enrollment-mid-exchange-rekey-accepted",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "accept",
+  "description": "The identical wire with the answer signed by B. A rekey carries an exchange when every action is signed by the key effective at IT: the first poll is issued, answered and its result pinned under A; the second poll's challenge presents B and is signed by B; the answer that follows B's activation is signed by B. The pair isolates the binding - only the response's signer differs between the two transcripts - so an implementation cannot pass both by accepting any attested key, and the rule refuses a superseded key without refusing a legitimate rekey (PROTOCOL.md 17.2.1, relational checks; 17.2.3).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:11.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "loopback",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "broker_next": {
+      "alg": "ed25519",
+      "key_id": "LvGb7xxrSRr4iAkk9fSMvxWNve6oGr_ZRTJG7PxlwtQ",
+      "public_key": "Q6ro673tuWlBXQILASERgCJyKld3WMX6iNzZ2KIRZTM"
+    },
+    "candidate": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollStatusRequest",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "baPfnEXf8Qa_y4-N9xiP4g"
+      }
+    },
+    {
+      "name": "EnrollStatusChallenge",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "baPfnEXf8Qa_y4-N9xiP4g",
+        "nonce_b": "387DNIlWSmW1xqL-hAmFyw",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "broker_time": "2026-09-07T12:00:11.000Z",
+        "broker_attestation": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+          },
+          "domain": "LEAF-A",
+          "not_before": "2026-09-01T00:00:00.000Z",
+          "valid_until": "2026-12-01T00:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "bukRdHDOfnCZjeDjey2RJFERjkZMig4sj45-TISYLgwJvRH5auYqhZ7hGxnZpRyjYVrhGoMFr4MvgtpjuN8xDQ"
+          }
+        },
+        "attestation_status": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "attestation_digest": "bQcluF2CHKw_E7PC1a8Deoqn1gBfppIoWBp2Ob9zs6c",
+          "root_epoch": 1,
+          "revoked": false,
+          "issued_at": "2026-09-07T09:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "vQSZOt1R3-aiGXM2r7RSfJIBa7reH-WU-bZgjsSXH0D_KOjW9LUbsy7Rz-zSIiciL_JVToC4LDBQp_lIUhhGCA"
+          }
+        },
+        "root_chain": [],
+        "expires_at": "2026-09-07T12:05:11.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "D-2D4Ek8p6JItlRf7XnjUrbfymPnSfw42UUtk3MZx-hZmBYy5oEZ0PPG1yZfV-D9QVV3SFFnUgI4YSVVZduqCg"
+        }
+      }
+    },
+    {
+      "name": "EnrollStatus",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "baPfnEXf8Qa_y4-N9xiP4g",
+        "nonce_b": "387DNIlWSmW1xqL-hAmFyw",
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "value": "0zitnG9X9iqwo5G2GNkNiQGHcjXbnOVll7r_6pKHljmQdSqevmaRSbgmFcGCdw5-t5odToE8wZ7jlZiZMwb3Bg"
+        }
+      }
+    },
+    {
+      "name": "EnrollStatusResponse",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "baPfnEXf8Qa_y4-N9xiP4g",
+        "state": "committed",
+        "broker_time": "2026-09-07T12:00:11.000Z",
+        "result": {
+          "enrollment_id": "01JADZENRC0000000000000000",
+          "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+          "key_epoch": 1,
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "credential_id": "01JADZCRDA0000000000000000",
+          "transport_credential": "SS16aIaI3hDpuPnoWpYSbx2ufrPHCXbQu9XCTUHL4pc",
+          "pinned_at": "2026-09-07T12:00:05.000Z",
+          "broker_sig": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "value": "NInwN-jopAl4W-XD43Z_lAZMihkmqxqkImTQUdNyE7DWBxOgjAXIf1RdH-ot7IRxrN8QhkvpWF_TQ0xY7_K3BA"
+          }
+        },
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "sqvOhYDVIilNA8liQ7vSB-urF0ezAYBbw9pS0OSpJuLLi6ylMJoF12nI66Y91S2LE4wUf_5uPUey8Fb5j7ARBQ"
+        }
+      }
+    },
+    {
+      "name": "EnrollStatusRequest",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "_sBu0b8xj-JYlNV3R4PbEQ"
+      }
+    },
+    {
+      "name": "EnrollStatusChallenge",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "_sBu0b8xj-JYlNV3R4PbEQ",
+        "nonce_b": "LlKlFp9QvYcrK3EdTtFe1g",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "broker_time": "2026-09-07T12:00:13.000Z",
+        "broker_attestation": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "LvGb7xxrSRr4iAkk9fSMvxWNve6oGr_ZRTJG7PxlwtQ",
+            "public_key": "Q6ro673tuWlBXQILASERgCJyKld3WMX6iNzZ2KIRZTM"
+          },
+          "domain": "LEAF-A",
+          "not_before": "2026-09-07T12:00:12.000Z",
+          "valid_until": "2026-12-01T00:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "E9ErnOyvLifEkgHEg7phkMYV_p3aJDYVOEBR_rgsOTNDZuCRjQZ5cvQGUgBaWhLkmn9tBZcSbb3JZ1E_Xgy-Bw"
+          }
+        },
+        "attestation_status": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "attestation_digest": "rsYSOIlRk6tlSAevmafJT1Bqh-g6OCxnaRhcUGBpsYs",
+          "root_epoch": 1,
+          "revoked": false,
+          "issued_at": "2026-09-07T09:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+            "value": "694rRdrQF--3b5-DGJ7x5XKgWSp6b5O4u1nSj63O4q7ida33UZkSmJ3z9xLJRFFpbVU0LGTDgFUnwPsAxxEAAg"
+          }
+        },
+        "root_chain": [],
+        "expires_at": "2026-09-07T12:05:13.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LvGb7xxrSRr4iAkk9fSMvxWNve6oGr_ZRTJG7PxlwtQ",
+          "value": "iOKxUogLG58auC96GG2xWEsq8xcphRxYmqJtpHJDYaKyVZT8n6z_k2Age_Yj0VsROQ-l2pUNY-Bu-9cpwpivDw"
+        }
+      },
+      "received_at": "2026-09-07T12:00:14.000Z"
+    },
+    {
+      "name": "EnrollStatus",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "_sBu0b8xj-JYlNV3R4PbEQ",
+        "nonce_b": "LlKlFp9QvYcrK3EdTtFe1g",
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "value": "fTN-NlVAjKcSiOFxJka8lk0PsEt2pLhiYpvntr5DqOH08ZdYUI2nRUSXsWnZBzP3V6wSjKA_kKO6rjQ8G-cmCw"
+        }
+      }
+    },
+    {
+      "name": "EnrollStatusResponse",
+      "body": {
+        "enrollment_id": "01JADZENRC0000000000000000",
+        "nonce_s": "_sBu0b8xj-JYlNV3R4PbEQ",
+        "state": "committed",
+        "broker_time": "2026-09-07T12:00:14.000Z",
+        "result": {
+          "enrollment_id": "01JADZENRC0000000000000000",
+          "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+          "key_epoch": 1,
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "credential_id": "01JADZCRDA0000000000000000",
+          "transport_credential": "SS16aIaI3hDpuPnoWpYSbx2ufrPHCXbQu9XCTUHL4pc",
+          "pinned_at": "2026-09-07T12:00:05.000Z",
+          "broker_sig": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "value": "NInwN-jopAl4W-XD43Z_lAZMihkmqxqkImTQUdNyE7DWBxOgjAXIf1RdH-ot7IRxrN8QhkvpWF_TQ0xY7_K3BA"
+          }
+        },
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LvGb7xxrSRr4iAkk9fSMvxWNve6oGr_ZRTJG7PxlwtQ",
+          "value": "GOtB6yvIdiN00TI8vQDjla-Oa3sVUHmX9dt62gpYIoksjKytpYxWqzJ9TDlSH9imL-s50GCk4pXGu0_YuoUUCA"
+        }
+      }
+    }
+  ],
+  "states": [
+    "challenged",
+    "proof_received",
+    "committing",
+    "committed"
+  ],
+  "pin_before": {
+    "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+    "key_epoch": 1,
+    "key": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    },
+    "actor_kind": "agent",
+    "delegation": [
+      "service"
+    ]
+  },
+  "credentials_before": [
+    {
+      "credential_id": "01JADZCRDA0000000000000000",
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "state": "active"
+    }
+  ],
+  "credentials_after": [
+    {
+      "credential_id": "01JADZCRDA0000000000000000",
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "state": "active"
+    }
+  ]
+}

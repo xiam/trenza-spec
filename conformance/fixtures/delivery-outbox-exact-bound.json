@@ -1,0 +1,130 @@
+{
+  "id": "delivery-outbox-exact-bound",
+  "category": "acknowledgement",
+  "shape": "delivery-trace",
+  "expected": "transition-valid",
+  "description": "The bound is over the projected signed-envelope bytes of the un-emitted rows, accounted for every new row of the deciding transaction at once (REFERENCE.md 7.4, 12.1). With 600 of 1000 bytes in use, a two-receipt batch projected at 400 bytes fills the outbox EXACTLY and is accepted; the next receipt, one byte over, is refused.",
+  "rows": [
+    {
+      "event": "msg-1",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    {
+      "event": "msg-2",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    {
+      "event": "msg-3",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      }
+    }
+  ],
+  "bound_bytes": 1000,
+  "next_producer_seq": 10,
+  "outbox_before": [
+    {
+      "producer_seq": 8,
+      "bytes": 250
+    },
+    {
+      "producer_seq": 9,
+      "bytes": 350
+    }
+  ],
+  "steps": [
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-1",
+      "batch": [
+        "msg-1",
+        "msg-2"
+      ],
+      "projected_bytes": {
+        "msg-1": 150,
+        "msg-2": 250
+      },
+      "outcome": "answered",
+      "receipts": [
+        {
+          "event": "msg-1",
+          "state": "delivered",
+          "producer_seq": 10,
+          "bytes": 150,
+          "recipient": {
+            "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+          }
+        },
+        {
+          "event": "msg-2",
+          "state": "delivered",
+          "producer_seq": 11,
+          "bytes": 250,
+          "recipient": {
+            "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+          }
+        }
+      ],
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "msg-2": "delivered",
+          "msg-3": "entitled"
+        },
+        "next_producer_seq": 12,
+        "unemitted": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "outbox_bytes": 1000,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    },
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-2",
+      "batch": [
+        "msg-3"
+      ],
+      "projected_bytes": {
+        "msg-3": 1
+      },
+      "outcome": "outbox_full",
+      "refusal": {
+        "size": 1000,
+        "bound": 1000,
+        "oldest_producer_seq": 8
+      },
+      "receipts": [],
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "msg-2": "delivered",
+          "msg-3": "entitled"
+        },
+        "next_producer_seq": 12,
+        "unemitted": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "outbox_bytes": 1000,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    }
+  ]
+}

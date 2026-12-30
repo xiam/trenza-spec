@@ -1,0 +1,42 @@
+{
+  "id": "standalone-reader-full-message-passes-both",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "A full message without annotations passes both rule sets; a reader reads it as a standalone event, and a carrier may carry it.",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TS1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 5,
+    "producer_time": "2026-09-04T18:23:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "subject": "urn:trenza:host:db-01",
+    "content_type": "text/plain",
+    "payload": "hi"
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "pass",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "unsigned",
+    "type_class": "format",
+    "carriage": "accept"
+  }
+}

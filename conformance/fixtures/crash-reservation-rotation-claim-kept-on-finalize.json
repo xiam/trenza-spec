@@ -1,0 +1,76 @@
+{
+  "id": "crash-reservation-rotation-claim-kept-on-finalize",
+  "category": "crash-recovery",
+  "shape": "reservation-recovery",
+  "expected": "transition-valid",
+  "description": "A reserved identity.revision rotation to key k3: the reservation transaction CLAIMED k3 in key_ownership (source reserved) before the append, the record landed, and the broker crashed before finalizing. The restart barrier finalizes from the row — the accepted tombstone at 1207, the cursor at (3, 8), the rotation's own recipient row (the subject) at watermark 41 — and changes key_ownership by exactly one row: the claim on k3 (source reserved) becomes the pin (source pinned), k1 and k2 untouched. Between the reservation and the restart an enrollment presented k3 as its candidate and was refused key_already_enrolled against the claim, so no second owner could arise in the window (REFERENCE.md 9.2 step 6-7, 9.3 key_ownership; PROTOCOL.md 17.2 a key belongs to one principal for all time). The pin projection of the same barrier (state, epoch, key) is the identity-revision-rotation-redriven-after-crash trace.",
+  "reservation": {
+    "event_id": "01JADZEVT0RESERVE000000004",
+    "stream_epoch": 3,
+    "producer_seq": 8,
+    "forecast_origin_seq": 1207,
+    "recipients": [
+      {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    ],
+    "entitled_at_watermark": 41,
+    "claimed_key": "k3"
+  },
+  "cursor_before": {
+    "stream_epoch": 3,
+    "producer_seq": 7
+  },
+  "key_ownership_before": [
+    {
+      "key": "k1",
+      "source": "pinned"
+    },
+    {
+      "key": "k2",
+      "source": "pinned"
+    },
+    {
+      "key": "k3",
+      "source": "reserved"
+    }
+  ],
+  "log_has_record": true,
+  "membership_at_restart": [
+    {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    }
+  ],
+  "after": {
+    "finalized": true,
+    "reservation_present": false,
+    "tombstone": {
+      "result": "accepted",
+      "origin_seq": 1207
+    },
+    "registry_cursor": {
+      "stream_epoch": 3,
+      "producer_seq": 8
+    },
+    "key_ownership": [
+      {
+        "key": "k1",
+        "source": "pinned"
+      },
+      {
+        "key": "k2",
+        "source": "pinned"
+      },
+      {
+        "key": "k3",
+        "source": "pinned"
+      }
+    ],
+    "entitlement_rows": [
+      {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "entitled_at_watermark": 41
+      }
+    ]
+  }
+}

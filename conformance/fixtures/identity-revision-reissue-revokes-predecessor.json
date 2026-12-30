@@ -1,0 +1,47 @@
+{
+  "id": "identity-revision-reissue-revokes-predecessor",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A re-issuance mints c2 and revokes c1 in the same transaction: a publish over c1 is credential_revoked, one over c2 is accepted (§17.2, §17.2.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "reissue",
+      "credential": "c2",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "credential_revoked",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c2",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

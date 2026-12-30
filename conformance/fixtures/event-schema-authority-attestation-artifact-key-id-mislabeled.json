@@ -1,0 +1,57 @@
+{
+  "id": "event-schema-authority-attestation-artifact-key-id-mislabeled",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "An authority.attestation whose payload signature verifies against the domain authority key but whose inner sig.key_id names another key. The rule reaches INNER artifact signatures too: a container names the key it was made with, so an artifact that mislabels its signer cannot be resolved by key_id in the log and out of band in a challenge and give the same answer (PROTOCOL.md 4.3, 17.2.4; event-schemas.md Authority family).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "key_id_mismatch",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZEVATTKM0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "authority.attestation",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 13,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+        "value": "bukRdHDOfnCZjeDjey2RJFERjkZMig4sj45-TISYLgwJvRH5auYqhZ7hGxnZpRyjYVrhGoMFr4MvgtpjuN8xDQ"
+      }
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "Yk7P3dsy-j0BKjK53UgXytaXetUgZqF-IeiaUDuKQndCHhhVHsbG11s_gfI9dz-7SF8AYdZtmrHOSOj92XeyBQ"
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "id": "export-retention-progress-forged-or-misdirected",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "Progress authority. A progress whose digest no longer covers its members (altered after signing), one signed by a key other than the peer's pinned pairing key, and one whose receiver_domain is not the peer of the ack subject it arrived on are each rejected (control_unauthorized) (REFERENCE.md §14.6, §17.6; REFERENCE.md §14.6 rule P).",
+  "expected": "reject",
+  "exporter": {
+    "domain": "leaf-a",
+    "broker_id": "01JB000000000000000000000B",
+    "broker_key": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+    "attestation": {
+      "broker_id": "01JB000000000000000000000B",
+      "domain": "leaf-a",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+        "public_key": "b9M6DHjwTm1nWnPXJLtFEtzucZGf8bAMPuNCJRvqNB8"
+      },
+      "not_before": "2026-10-01T00:00:00Z",
+      "valid_until": "2027-10-01T00:00:00Z",
+      "sig": {
+        "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+        "digest": "sha256:ffbd0b14eda7dad6cf08da9c355fad2c8d34811ce74387cfa386bd32021f6177"
+      }
+    },
+    "incarnation": "01JE000000000000000000000N",
+    "now": 1000,
+    "records": [
+      {
+        "export_seq": 1,
+        "event_id": "01JV0000000000136VXQHX83JQ",
+        "origin_domain": "leaf-a",
+        "origin_seq": 1,
+        "kind": "body",
+        "export_state": "exported",
+        "class_expiry": 100
+      },
+      {
+        "export_seq": 2,
+        "event_id": "01JV00000000009WEPN113NB9M",
+        "origin_domain": "leaf-a",
+        "origin_seq": 2,
+        "kind": "body",
+        "export_state": "exported",
+        "class_expiry": 100
+      },
+      {
+        "export_seq": 3,
+        "event_id": "01JV0000000000M5CVS86RP47M",
+        "origin_domain": "leaf-a",
+        "origin_seq": 3,
+        "kind": "body",
+        "export_state": "exported",
+        "class_expiry": 100
+      }
+    ],
+    "peers": {
+      "agg": {
+        "pairing_id": "01JP000000000000000000000Z",
+        "authority": {
+          "domain": "agg",
+          "authority_keys": [
+            "KaYZHXmBeZDRgULGmY_AImoUFdnLsgaR7OBM1NVuBoQ"
+          ],
+          "known": []
+        },
+        "ack_floor": 1,
+        "active": true
+      },
+      "agg-2": {
+        "pairing_id": "01JP0000000000000000000010",
+        "authority": {
+          "domain": "agg-2",
+          "authority_keys": [
+            "j2KuKRIdRugffKQ3_WsN5kmELjXxRVfjyV387953BSY"
+          ],
+          "known": []
+        },
+        "ack_floor": 1,
+        "active": true
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "progress",
+      "subject_peer": "agg",
+      "control": {
+        "v": 1,
+        "kind": "progress",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JG00000000000000000000Z9",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000D",
+          "domain": "agg",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "092NlnRZz3nCJQIdeJqAwxEPwR0rxDPE1VEDLlUCD8s",
+            "public_key": "7VAFauQKEERSmHrX4Kw_YTLFfRJXfoSOMtveM_nWGb4"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "KaYZHXmBeZDRgULGmY_AImoUFdnLsgaR7OBM1NVuBoQ",
+            "digest": "sha256:2b2417cb264e56af395b456645d1e310ccc4620432f5696e8a554569f605ab67"
+          }
+        },
+        "body": {
+          "receiver_domain": "agg",
+          "receiver_broker_id": "01JB000000000000000000000D",
+          "pairing_id": "01JP000000000000000000000Z",
+          "export_seq_floor": 2,
+          "src_seq": 3,
+          "finalized_at": "2026-10-09T12:41:00Z"
+        },
+        "sig": {
+          "key_id": "092NlnRZz3nCJQIdeJqAwxEPwR0rxDPE1VEDLlUCD8s",
+          "digest": "sha256:2d70a6218d6d26109b44b3bdd9bb4ac0d51d4c3d2eda55556cd72ec5518232de"
+        }
+      },
+      "outcome": {
+        "result": "rejected",
+        "reason": "control_unauthorized"
+      }
+    },
+    {
+      "kind": "progress",
+      "subject_peer": "agg",
+      "control": {
+        "v": 1,
+        "kind": "progress",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JG00000000000000000000Z9",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000E",
+          "domain": "agg-2",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "4azqM7hKUGqWKY9GIuFaO2M1xdHeIR9HyiTSgmDVzOA",
+            "public_key": "a3cEZXkCfxIUBtROLnW6zihgRpLNbhY3slGwqNr5G1g"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "j2KuKRIdRugffKQ3_WsN5kmELjXxRVfjyV387953BSY",
+            "digest": "sha256:8c915fffa2631080e45f4c4bb1d1b1424efb3baecaad4e1dcebd461c26f260fa"
+          }
+        },
+        "body": {
+          "receiver_domain": "agg",
+          "receiver_broker_id": "01JB000000000000000000000D",
+          "pairing_id": "01JP000000000000000000000Z",
+          "export_seq_floor": 3,
+          "src_seq": 3,
+          "finalized_at": "2026-10-09T12:41:00Z"
+        },
+        "sig": {
+          "key_id": "4azqM7hKUGqWKY9GIuFaO2M1xdHeIR9HyiTSgmDVzOA",
+          "digest": "sha256:8ff50a7564b5d8bac117c57879602bb75a4cecc473e27126dcc5179a1657f961"
+        }
+      },
+      "outcome": {
+        "result": "rejected",
+        "reason": "control_unauthorized"
+      }
+    },
+    {
+      "kind": "progress",
+      "subject_peer": "agg-2",
+      "control": {
+        "v": 1,
+        "kind": "progress",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JG00000000000000000000Z9",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000D",
+          "domain": "agg",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "092NlnRZz3nCJQIdeJqAwxEPwR0rxDPE1VEDLlUCD8s",
+            "public_key": "7VAFauQKEERSmHrX4Kw_YTLFfRJXfoSOMtveM_nWGb4"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "KaYZHXmBeZDRgULGmY_AImoUFdnLsgaR7OBM1NVuBoQ",
+            "digest": "sha256:2b2417cb264e56af395b456645d1e310ccc4620432f5696e8a554569f605ab67"
+          }
+        },
+        "body": {
+          "receiver_domain": "agg",
+          "receiver_broker_id": "01JB000000000000000000000D",
+          "pairing_id": "01JP000000000000000000000Z",
+          "export_seq_floor": 3,
+          "src_seq": 3,
+          "finalized_at": "2026-10-09T12:41:00Z"
+        },
+        "sig": {
+          "key_id": "092NlnRZz3nCJQIdeJqAwxEPwR0rxDPE1VEDLlUCD8s",
+          "digest": "sha256:2d70a6218d6d26109b44b3bdd9bb4ac0d51d4c3d2eda55556cd72ec5518232de"
+        }
+      },
+      "outcome": {
+        "result": "rejected",
+        "reason": "control_unauthorized"
+      },
+      "after": {
+        "ack_floors": {
+          "agg": 1,
+          "agg-2": 1
+        }
+      }
+    }
+  ]
+}

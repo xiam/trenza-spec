@@ -1,0 +1,550 @@
+{
+ "schema": "trenza-tlc-probes/v1",
+ "module": "Ingress",
+ "mutations": [
+  {
+   "id": "M01",
+   "config": "Ingress",
+   "desc": "`Admit`: write the outbox row but skip the mapping write (non-atomic commit)",
+   "kind": "invariant",
+   "violated": "OutboxImpliesMapping",
+   "edits": [
+    {
+     "old": "        /\\ mapping' = [k \\in Keys |-> IF k \\in NewClasses(b) THEN NewMap(b, k) ELSE mapping[k]]",
+     "new": "        /\\ mapping' = mapping"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "config": "Ingress",
+   "desc": "classification: drop the `ExistingConflict` digest guard (a conflicting retry is answered as an exact retry)",
+   "kind": "invariant",
+   "violated": "ResponsesCanonical",
+   "edits": [
+    {
+     "old": "        /\\ TheDigest(b, k) # mapping[k].digest",
+     "new": "        /\\ FALSE"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "config": "Ingress",
+   "desc": "`Admit`: emit one outbox row per member of a class instead of coalescing to one",
+   "kind": "invariant",
+   "violated": "KeyMapsAtMostOneOutbox",
+   "edits": [
+    {
+     "old": "        /\\ outbox' = outbox \\cup { NewRow(b, k) : k \\in NewClasses(b) }",
+     "new": "        /\\ outbox' = outbox \\cup { [NewRow(b, b[i].key) EXCEPT !.eid = nextPos + i - 1,\n                                                              !.seq = nextPos + i - 1,\n                                                              !.root = nextPos + i - 1]\n                                   : i \\in { j \\in DOMAIN b : b[j].key \\in NewClasses(b) } }"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "config": "Ingress",
+   "desc": "`CanAdmit`: drop `~HasInvalid(b)` (an invalid member is admitted)",
+   "kind": "invariant",
+   "violated": "OnlyValidAdmitted",
+   "edits": [
+    {
+     "old": "CanAdmit(b) ==\n    /\\ ~HasInvalid(b)\n",
+     "new": "CanAdmit(b) ==\n"
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "config": "Ingress",
+   "desc": "`ReplayTriple`: answer a retry with the clock value of its own arrival instead of the stored `qat` (evidence recomputed)",
+   "kind": "invariant",
+   "violated": "ResponsesCanonical",
+   "edits": [
+    {
+     "old": "eid |-> mapping[k].eid, qat |-> mapping[k].qat]",
+     "new": "eid |-> mapping[k].eid, qat |-> clock + 1]"
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "config": "Ingress",
+   "desc": "`Expire`: drop the no-live-row guard (a row expires while its event is still live)",
+   "kind": "invariant",
+   "violated": "ExpireOnlyWhenSettled",
+   "edits": [
+    {
+     "old": "          /\\ Settled(k)",
+     "new": "          /\\ TRUE"
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "config": "Ingress",
+   "desc": "`Settled`: look only at the drainable outbox, not at quarantine (a quarantined row's mapping expires under it)",
+   "kind": "invariant",
+   "violated": "ExpireOnlyWhenSettled",
+   "edits": [
+    {
+     "old": "Settled(k) == \\A p \\in LiveRows : p.eid \\notin Chain(mapping[k].eid)",
+     "new": "Settled(k) == \\A p \\in outbox : p.eid \\notin Chain(mapping[k].eid)"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "config": "Ingress",
+   "desc": "`Settled`: stop the chain walk at the admitted row, not following `released_as` to a release replacement (the mapping expires while the replacement is live)",
+   "kind": "invariant",
+   "violated": "ExpireOnlyWhenSettled",
+   "edits": [
+    {
+     "old": "Settled(k) == \\A p \\in LiveRows : p.eid \\notin Chain(mapping[k].eid)",
+     "new": "Settled(k) == \\A p \\in LiveRows : p.eid # mapping[k].eid"
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "config": "Ingress",
+   "desc": "`EidOf`: a re-admission after expiry reuses the expired `event_id`",
+   "kind": "invariant",
+   "violated": "EidIdentifiesOneKey",
+   "edits": [
+    {
+     "old": "EidOf(b, k) == PosOf(b, k)",
+     "new": "EidOf(b, k) == IF \\E h \\in expired : h.key = k THEN (CHOOSE h \\in expired : h.key = k).eid ELSE PosOf(b, k)"
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "config": "Ingress",
+   "desc": "`BrokerAccept`: drop the `acc[e] = 0` dedup guard (a re-published, already-accepted event is accepted a second time)",
+   "kind": "invariant",
+   "violated": "AtMostOneAccept",
+   "edits": [
+    {
+     "old": "          /\\ acc[e] = 0\n          /\\ acc' = [acc EXCEPT ![e] = @ + 1]",
+     "new": "          /\\ acc' = [acc EXCEPT ![e] = @ + 1]"
+    }
+   ]
+  },
+  {
+   "id": "M11",
+   "config": "Ingress",
+   "desc": "`PosOf`: allocate `nextPos + Rank - 1` (the first data event takes the opener's sequence 1)",
+   "kind": "invariant",
+   "violated": "FirstDataSeqIsTwo",
+   "edits": [
+    {
+     "old": "PosOf(b, k) == nextPos + Rank(b, k)",
+     "new": "PosOf(b, k) == nextPos + Rank(b, k) - 1"
+    }
+   ]
+  },
+  {
+   "id": "M12",
+   "config": "Ingress",
+   "desc": "`Release`: commit the replacement without its disposition record (the link is lost — equivalently, a crash between the two writes)",
+   "kind": "invariant",
+   "violated": "ReleaseLinked",
+   "edits": [
+    {
+     "old": "          /\\ disp' = disp \\cup {[kind |-> \"release\", key |-> p.key, root |-> p.root, held |-> p.eid,\n                                 repl |-> nextPos, at |-> wall]}",
+     "new": "          /\\ disp' = disp"
+    }
+   ]
+  },
+  {
+   "id": "M13",
+   "config": "Ingress",
+   "desc": "`Drop`: retire the held row without its disposition record",
+   "kind": "invariant",
+   "violated": "NoSilentLoss",
+   "edits": [
+    {
+     "old": "          /\\ disp' = disp \\cup {[kind |-> \"drop\", key |-> p.key, root |-> p.root, held |-> p.eid,\n                                 repl |-> NoRepl, at |-> wall]}",
+     "new": "          /\\ disp' = disp"
+    }
+   ]
+  },
+  {
+   "id": "M14",
+   "config": "Ingress",
+   "desc": "`Release`: keep the held row live beside its replacement",
+   "kind": "invariant",
+   "violated": "KeyMapsAtMostOneOutbox",
+   "edits": [
+    {
+     "old": "          /\\ quar' = quar \\ {p}\n          /\\ outbox' = outbox \\cup {ReplRow(p)}",
+     "new": "          /\\ quar' = quar\n          /\\ outbox' = outbox \\cup {ReplRow(p)}"
+    }
+   ]
+  },
+  {
+   "id": "M15",
+   "config": "Ingress",
+   "desc": "`Release`: re-point the mapping row at the replacement (the replayed `event_id` changes)",
+   "kind": "property",
+   "violated": "CanonicalStable",
+   "edits": [
+    {
+     "old": "          /\\ outbox' = outbox \\cup {ReplRow(p)}\n",
+     "new": "          /\\ outbox' = outbox \\cup {ReplRow(p)}\n          /\\ mapping' = [mapping EXCEPT ![p.key].eid = nextPos]\n"
+    },
+    {
+     "old": "    /\\ UNCHANGED <<audit, purges, mapping, expired, pending, answered, wire, ackWire, acc, acked, clock,",
+     "new": "    /\\ UNCHANGED <<audit, purges, expired, pending, answered, wire, ackWire, acc, acked, clock,"
+    }
+   ]
+  },
+  {
+   "id": "M16",
+   "config": "Ingress",
+   "desc": "`Purge`: drop the eligibility guard (a history row is purged while its mapping lives)",
+   "kind": "invariant",
+   "violated": "HistoryOutlivesMapping",
+   "edits": [
+    {
+     "old": "          /\\ \\A d \\in S : PurgeEligible(d)\n",
+     "new": "          /\\ TRUE\n"
+    }
+   ]
+  },
+  {
+   "id": "M17",
+   "config": "Ingress",
+   "desc": "`Purge`: drop the eligibility guard; the purged release record cuts the chain the expiry check walks, so the mapping expires under a live replacement",
+   "kind": "invariant",
+   "violated": "ExpireOnlyWhenSettled",
+   "edits": [
+    {
+     "old": "          /\\ \\A d \\in S : PurgeEligible(d)\n",
+     "new": "          /\\ TRUE\n"
+    }
+   ]
+  },
+  {
+   "id": "M18",
+   "config": "Ingress",
+   "desc": "`Purge`: remove the history rows without appending the purge-audit record",
+   "kind": "invariant",
+   "violated": "NoSilentLoss",
+   "edits": [
+    {
+     "old": "          /\\ audit' = audit \\cup S\n",
+     "new": "          /\\ audit' = audit\n"
+    }
+   ]
+  },
+  {
+   "id": "M19",
+   "config": "IngressTwoPurges",
+   "desc": "`Purge`: overwrite the purge audit with the latest invocation's rows instead of appending them (an earlier purge's evidence is lost)",
+   "kind": "property",
+   "violated": "AuditIsAppendOnly",
+   "edits": [
+    {
+     "old": "          /\\ audit' = audit \\cup S\n",
+     "new": "          /\\ audit' = S\n"
+    }
+   ]
+  },
+  {
+   "id": "M20",
+   "config": "IngressRejectedPurge",
+   "desc": "Ignore the rejected purge as a time floor.",
+   "kind": "invariant",
+   "violated": "ExpiryRespectsDurableFacts",
+   "edits": [
+    {
+     "old": "\\A a \\in rejectedAudit : a.eid \\in chain => a.at + Horizon <= wall",
+     "new": "TRUE"
+    }
+   ]
+  },
+  {
+   "id": "M21",
+   "config": "IngressRejectedPurge",
+   "desc": "Consult the purge audit for the original event only.",
+   "kind": "invariant",
+   "violated": "ExpiryRespectsDurableFacts",
+   "edits": [
+    {
+     "old": "\\A a \\in rejectedAudit : a.eid \\in chain => a.at + Horizon <= wall",
+     "new": "\\A a \\in rejectedAudit : a.eid = mapping[k].eid => a.at + Horizon <= wall"
+    }
+   ]
+  },
+  {
+   "id": "M22",
+   "config": "IngressRejectedPurge",
+   "desc": "Write a zero timestamp in the rejected purge audit.",
+   "kind": "property",
+   "violated": "RejectedPurgeCommitsItsAudit",
+   "edits": [
+    {
+     "old": "[eid |-> p.eid, at |-> wall] : p \\in S",
+     "new": "[eid |-> p.eid, at |-> 0] : p \\in S"
+    }
+   ]
+  }
+ ],
+ "reachability": [
+  {
+   "id": "R01",
+   "config": "Ingress",
+   "scenario": "the first external data event is allocated `producer_seq` 2 (the opener holds 1)",
+   "predicate": "\\E r \\in AllAdm : r.seq = 2",
+   "fixtures": [
+    "ingress-structured-admitted"
+   ]
+  },
+  {
+   "id": "R02",
+   "config": "Ingress",
+   "scenario": "a second, separate admission takes `producer_seq` 3",
+   "predicate": "\\E r1, r2 \\in AllAdm : r1.seq = 2 /\\ r2.seq = 3 /\\ r1.qat < r2.qat",
+   "fixtures": [
+    "ingress-arrivals-dense-across-commits"
+   ]
+  },
+  {
+   "id": "R03",
+   "config": "Ingress",
+   "scenario": "a two-member batch of distinct keys admitted in one transaction, with `producer_seq` 2 and 3 (`Rank` gives the first-appearance order)",
+   "predicate": "\\E r1, r2 \\in AllAdm : r1.seq = 2 /\\ r2.seq = 3 /\\ r1.qat = r2.qat",
+   "fixtures": [
+    "ingress-batch-admitted-in-order"
+   ]
+  },
+  {
+   "id": "R04",
+   "config": "Ingress",
+   "scenario": "committed and not yet answered (crash point 2 state): rows present, the 2xx pending, nothing answered",
+   "predicate": "outbox # {} /\\ pending # {} /\\ answered = {}",
+   "fixtures": [
+    "ingress-crash-after-commit-before-2xx"
+   ]
+  },
+  {
+   "id": "R05",
+   "config": "Ingress",
+   "scenario": "the source observes the 2xx",
+   "predicate": "answered # {}",
+   "fixtures": [
+    "ingress-structured-admitted"
+   ]
+  },
+  {
+   "id": "R06",
+   "config": "Ingress",
+   "scenario": "after a crash, a pending 2xx is older than the arrival clock (one such path is crash point 2 recovery)",
+   "predicate": "crashes = 1 /\\ \\E t \\in pending : t.qat < clock",
+   "fixtures": [
+    "ingress-crash-after-commit-before-2xx"
+   ]
+  },
+  {
+   "id": "R07",
+   "config": "Ingress",
+   "scenario": "a whole-batch rejection from `Init` (invalid member or intra-batch conflict) commits nothing",
+   "predicate": "clock = 1 /\\ AllAdm = {}",
+   "fixtures": [
+    "ingress-batch-invalid-member-rejected-whole",
+    "ingress-batch-unequal-duplicate-rejected"
+   ]
+  },
+  {
+   "id": "R08",
+   "config": "Ingress",
+   "scenario": "after one admission and one no-write arrival there is still one admission",
+   "predicate": "clock = 2 /\\ probes = 1 /\\ Cardinality(AllAdm) = 1",
+   "fixtures": [
+    "ingress-source-id-conflict",
+    "ingress-exact-retry-replayed"
+   ]
+  },
+  {
+   "id": "R09",
+   "config": "Ingress",
+   "scenario": "`persisted_local`: the event at sequence 2 is durably accepted by the broker",
+   "predicate": "acc[2] = 1",
+   "fixtures": []
+  },
+  {
+   "id": "R10",
+   "config": "Ingress",
+   "scenario": "crash point 4 state: an event durably accepted, its acknowledgement in flight, not yet observed",
+   "predicate": "\\E e \\in ackWire : acc[e] = 1 /\\ ~acked[e]",
+   "fixtures": []
+  },
+  {
+   "id": "R11",
+   "config": "Ingress",
+   "scenario": "the bridge observes the acknowledgement and learns `persisted_local`",
+   "predicate": "\\E e \\in Eids : acked[e]",
+   "fixtures": []
+  },
+  {
+   "id": "R12",
+   "config": "Ingress",
+   "scenario": "crash point 4 (i) state: a publish in flight that the broker has not accepted",
+   "predicate": "\\E e \\in wire : acc[e] = 0",
+   "fixtures": []
+  },
+  {
+   "id": "R13",
+   "config": "Ingress",
+   "scenario": "crash point 4 (ii): an already-accepted event re-published after its acknowledgement was lost (the `BrokerDedup` precondition)",
+   "predicate": "\\E e \\in wire : acc[e] = 1",
+   "fixtures": [
+    "crash-replay-idempotent"
+   ]
+  },
+  {
+   "id": "R14",
+   "config": "Ingress",
+   "scenario": "an acknowledged event has no live row, and a pending 2xx for it is older than the arrival clock",
+   "predicate": "\\E t \\in pending : acked[t.eid] /\\ t.qat < clock /\\ ~(\\E p \\in LiveRows : p.key = t.key)",
+   "fixtures": [
+    "ingress-exact-retry-after-compaction"
+   ]
+  },
+  {
+   "id": "R15",
+   "config": "Ingress",
+   "scenario": "expiry after compaction, then a same-key re-admission with a new `event_id`",
+   "predicate": "\\E h \\in expired : acked[h.eid] /\\ mapping[h.key] # NONE",
+   "fixtures": []
+  },
+  {
+   "id": "R16",
+   "config": "Ingress",
+   "scenario": "a quarantined row keeps its mapping: a same-key exact retry classifies as a replay",
+   "predicate": "\\E p \\in quar : CanReplay(<<[key |-> p.key, digest |-> mapping[p.key].digest]>>)",
+   "fixtures": [
+    "ingress-recovery-drop-reference-trace"
+   ]
+  },
+  {
+   "id": "R17",
+   "config": "Ingress",
+   "scenario": "an event the broker had accepted (acknowledgement lost) is quarantined",
+   "predicate": "\\E p \\in quar : acc[p.eid] = 1",
+   "fixtures": []
+  },
+  {
+   "id": "R18",
+   "config": "Ingress",
+   "scenario": "after an audited drop the mapping is live, and a same-key exact retry classifies as a replay",
+   "predicate": "\\E d \\in disp : d.kind = \"drop\" /\\ mapping[d.key] # NONE /\\ CanReplay(<<[key |-> d.key, digest |-> mapping[d.key].digest]>>)",
+   "fixtures": [
+    "ingress-recovery-drop-reference-trace"
+   ]
+  },
+  {
+   "id": "R19",
+   "config": "Ingress",
+   "scenario": "reference trace: quarantine, audited drop, actual expiry, then a same-key fresh admission with a new `event_id`",
+   "predicate": "\\E h \\in expired, d \\in disp : d.kind = \"drop\" /\\ d.root = h.eid /\\ mapping[h.key] # NONE",
+   "fixtures": [
+    "ingress-recovery-drop-reference-trace"
+   ]
+  },
+  {
+   "id": "R20",
+   "config": "Ingress",
+   "scenario": "after a release the replacement is live, the mapping still names the original, and a same-key exact retry classifies as a replay",
+   "predicate": "\\E d \\in Releases : (\\E p \\in outbox : p.eid = d.repl) /\\ mapping[d.key].eid = d.held /\\ CanReplay(<<[key |-> d.key, digest |-> mapping[d.key].digest]>>)",
+   "fixtures": [
+    "ingress-recovery-release-fact-source-time",
+    "ingress-recovery-release-intent-bridge-time"
+   ]
+  },
+  {
+   "id": "R21",
+   "config": "Ingress",
+   "scenario": "the release replacement is durably accepted and acknowledged",
+   "predicate": "\\E d \\in Releases : acked[d.repl]",
+   "fixtures": [
+    "ingress-recovery-release-fact-source-time"
+   ]
+  },
+  {
+   "id": "R22",
+   "config": "Ingress",
+   "scenario": "release, replacement compacted, actual expiry, then a same-key fresh admission with a new `event_id`",
+   "predicate": "\\E h \\in expired, d \\in Releases : d.root = h.eid /\\ mapping[h.key] # NONE",
+   "fixtures": [
+    "ingress-recovery-release-fact-source-time"
+   ]
+  },
+  {
+   "id": "R23",
+   "config": "Ingress",
+   "scenario": "an audited drop, actual expiry, then a history purge: the dropped row leaves the store and the purge audit carries its disposition",
+   "predicate": "\\E a \\in audit : a.kind = \"drop\" /\\ \\E h \\in expired : h.eid = a.root",
+   "fixtures": [
+    "ingress-recovery-history-purge-after-expiry"
+   ]
+  },
+  {
+   "id": "R24",
+   "config": "Ingress",
+   "scenario": "release, replacement compacted, actual expiry, then a history purge of the release record: the link survives in the purge audit",
+   "predicate": "\\E a \\in audit : a.kind = \"release\" /\\ \\E h \\in expired : h.eid = a.root",
+   "fixtures": [
+    "ingress-recovery-history-purge-release-chain"
+   ]
+  },
+  {
+   "id": "R25",
+   "config": "Ingress",
+   "scenario": "a history row is retained while its mapping lives, although its own chain is settled: the purge is refused until the actual expiry",
+   "predicate": "\\E d \\in disp : d.kind = \"drop\" /\\ mapping[d.key] # NONE /\\ mapping[d.key].eid = d.root /\\ ~PurgeEligible(d)",
+   "fixtures": [
+    "ingress-recovery-history-purge-refused-before-expiry"
+   ]
+  },
+  {
+   "id": "R26",
+   "config": "IngressTwoPurges",
+   "scenario": "two separate history purges (`IngressTwoPurges.cfg`): the audit holds the dispositions of both",
+   "predicate": "purges = 2 /\\ Cardinality(audit) = 2",
+   "fixtures": [
+    "ingress-recovery-history-purge-two-invocations"
+   ]
+  },
+  {
+   "id": "R27",
+   "config": "IngressRejectedPurge",
+   "scenario": "Only the purged original holds the retry key inside its renewed horizon.",
+   "predicate": "\\E k \\in Mapped, a \\in rejectedAudit : a.eid = mapping[k].eid /\\ mapping[k].qat + Horizon <= wall /\\ a.at < wall /\\ wall < a.at + Horizon /\\ Settled(k) /\\ ~HorizonPassed(k) /\\ CanReplay(<<[key |-> k, digest |-> mapping[k].digest]>>)",
+   "fixtures": [
+    "ingress-recovery-rejected-purge-original"
+   ]
+  },
+  {
+   "id": "R28",
+   "config": "IngressRejectedPurge",
+   "scenario": "Only the purged terminal successor holds the retry key: admission and all disposition times have matured.",
+   "predicate": "\\E k \\in Mapped, a \\in rejectedAudit : a.eid # mapping[k].eid /\\ a.eid \\in Chain(mapping[k].eid) /\\ mapping[k].qat + Horizon <= wall /\\ (\\A d \\in disp : d.at + Horizon <= wall) /\\ a.at < wall /\\ wall < a.at + Horizon /\\ Settled(k) /\\ ~HorizonPassed(k) /\\ CanReplay(<<[key |-> k, digest |-> mapping[k].digest]>>)",
+   "fixtures": [
+    "ingress-recovery-rejected-purge-successor"
+   ]
+  },
+  {
+   "id": "R29",
+   "config": "IngressRejectedPurge",
+   "scenario": "The second release successor is purged, the original mapping expires, both predecessors are history-purged and the key is admitted afresh.",
+   "predicate": "\\E h \\in expired, d1, d2 \\in audit : d1.held = h.eid /\\ d1.repl = d2.held /\\ d2.repl \\in PurgedEids /\\ mapping[h.key] # NONE /\\ mapping[h.key].eid # h.eid",
+   "fixtures": [
+    "ingress-recovery-rejected-purge-two-hop"
+   ]
+  }
+ ]
+}

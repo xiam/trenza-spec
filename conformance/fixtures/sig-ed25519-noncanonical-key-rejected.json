@@ -1,0 +1,59 @@
+{
+  "id": "sig-ed25519-noncanonical-key-rejected",
+  "category": "signature",
+  "expected": "reject",
+  "profile": "ed25519",
+  "description": "An ed25519 public key encoding y = p is not reduced (y < p is required): it is a second spelling of y = 0, so accepting it would give one point two key_ids (PROTOCOL.md 17.2.4).",
+  "key_record": {
+    "alg": "ed25519",
+    "key_id": "uIRau-or-sfJZZlpqPhRs-vjTCwoRqTE6QagVSS-KdI",
+    "public_key": "7f_______________________________________38"
+  },
+  "supported_algs": [
+    "ed25519",
+    "es256"
+  ],
+  "reject_reason": "key_not_canonical",
+  "signed_core_excludes": [
+    "broker_sig",
+    "broker_time",
+    "core_digest",
+    "fed_path",
+    "origin_broker_id",
+    "origin_domain",
+    "origin_seq",
+    "recv_seq",
+    "sig"
+  ],
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TS1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 5,
+    "producer_time": "2026-09-04T18:23:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "subject": "urn:trenza:host:db-01",
+    "content_type": "text/plain",
+    "payload": "hi",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "uIRau-or-sfJZZlpqPhRs-vjTCwoRqTE6QagVSS-KdI",
+      "value": "wyNikmj5O2QaPs8UdopoMgTJl8GebRyJXCc1VenKQIAX0ZfKJMxjtOO3Pbr4KVmASadxCXcXJylBswkNu1UdBA"
+    }
+  }
+}

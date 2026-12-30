@@ -1,0 +1,47 @@
+{
+  "id": "ingress-content-type-trailing-newline-rejected",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "The Content-Type header is matched as RECEIVED: a control character is never stripped away into an acceptable value, so a trailing line feed makes the request 415 unsupported_content_mode. Otherwise the bridge would accept a header no conformant HTTP client sent (PROTOCOL.md 15.3, content modes and rule 2).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/cloudevents+json\n",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-4f21c9",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    }
+  },
+  "response": {
+    "status": 415,
+    "body": {
+      "error": "unsupported_content_mode"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "http-submit-event-id-reuse",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "reject",
+  "description": "The acceptance index holds the event_id with a different core (the payload differs). The candidate is a reused event_id, not a replay: 409 event_id_reuse, Phase A, nothing recorded; the client mints a new event_id (HTTP-BINDING.md 6.3; PROTOCOL.md 22.4).",
+  "requirements": [
+    "TRZ-HTTP-049",
+    "TRZ-BIND-007",
+    "TRZ-RPL-006"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "content_encodings": [
+      "identity"
+    ],
+    "log_last_origin_seq": 4210
+  },
+  "credentials": {
+    "a-active": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "active",
+      "principal_state": "pinned",
+      "key_record": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      }
+    }
+  },
+  "registry": [
+    {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "store_label": "default",
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "last_epoch": 3,
+      "last_seq": 18
+    }
+  ],
+  "acceptance_index": [
+    {
+      "envelope": "original",
+      "result": "accepted",
+      "origin_seq": 4199,
+      "broker_time": "2026-12-02T17:51:02.004Z"
+    }
+  ],
+  "envelopes": {
+    "original": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V20",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 18,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "text/markdown",
+      "payload": "hello"
+    },
+    "altered": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V20",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 18,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "text/markdown",
+      "payload": "hello, edited"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-active}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "altered"
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "event_id_reuse",
+          "phase": "A",
+          "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V20"
+        }
+      }
+    }
+  ]
+}

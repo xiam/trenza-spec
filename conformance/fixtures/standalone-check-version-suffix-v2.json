@@ -1,0 +1,101 @@
+{
+  "id": "standalone-check-version-suffix-v2",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "accept",
+  "description": "com.example:sensor.v2 with its namespace declared: every verdict passes; base name com.example:sensor, version 2 (TRZ-FAM-236).",
+  "writer_context": {
+    "namespaces": [
+      "com.example"
+    ]
+  },
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2AWS000000000000000000",
+    "type": "com.example:sensor.v2",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "ZPdSWk7oVus1OPPN_PRWd7YZXHFikSii15IhWaHe4NH6j2MSA6HyZycyY9NxEZe9Su0AKEIWWnHloCosFAI1Cg"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:e94a118a380ea9a9812392522e8e527c4b6091924fafe26bda5e78c9da8272fa",
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "version_suffix",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "namespace",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          }
+        ]
+      }
+    ],
+    "cores": {
+      "sha256:e94a118a380ea9a9812392522e8e527c4b6091924fafe26bda5e78c9da8272fa": {
+        "event_id": "01JB2AWS000000000000000000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": null
+      }
+    },
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "namespaces",
+        "subject": null,
+        "verdict": "pass",
+        "code": null
+      },
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

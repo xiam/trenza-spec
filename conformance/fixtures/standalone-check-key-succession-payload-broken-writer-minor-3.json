@@ -1,0 +1,76 @@
+{
+  "id": "standalone-check-key-succession-payload-broken-writer-minor-3",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "reject",
+  "description": "The same bytes and writer schema_minor 3: the same reader result; the writer's standalone rules fail with TRZ-FAM-240, and membership passes.",
+  "writer_context": {
+    "schema_minor": 3
+  },
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2AZS000000000000000001",
+    "type": "key.succession",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "stream_id": "01JB2S0000000000000000000S",
+    "producer_seq": 1,
+    "payload": {
+      "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "vkJozMnDXRiKSw2GAL1nww9X0jZUGI8lwyzHGWIgs8QwE6hb71aKOsd7nWrM7NQkSf6YwKH_1vRL70_ikE9LAw"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": false,
+        "read_as": null,
+        "signature": null,
+        "core": null,
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": "TRZ-FAM-240",
+            "verdict": "fail",
+            "code": "TRZ-FAM-240"
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          }
+        ]
+      }
+    ],
+    "cores": {},
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

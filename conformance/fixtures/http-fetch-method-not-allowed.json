@@ -1,0 +1,54 @@
+{
+  "id": "http-fetch-method-not-allowed",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "reject",
+  "description": "The delivery resources take POST only: GET on /v1/fetch is 405 with Allow: POST (HTTP-BINDING.md 3.3, 8.1).",
+  "requirements": [
+    "TRZ-HTTP-016",
+    "TRZ-HTTP-104"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "delivery": {
+      "now": "2026-12-02T18:10:00.000Z",
+      "ack_wait_seconds": 30,
+      "max_deliver": 5,
+      "fetch_retry_horizon_seconds": 600,
+      "replay_horizon_seconds": 86400,
+      "max_clock_skew_seconds": 60
+    }
+  },
+  "credentials": {
+    "r-h1": {
+      "actor_id": "01JADZRCPTAKM4P6R8S0V2W4XA",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "active",
+      "principal_state": "pinned"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/trenza/v1/fetch",
+        "headers": {
+          "Authorization": "Bearer {{credential:r-h1}}"
+        }
+      },
+      "response": {
+        "status": 405,
+        "headers": {
+          "Allow": "POST"
+        }
+      }
+    }
+  ]
+}

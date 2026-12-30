@@ -1,0 +1,8 @@
+{
+  "id": "cursor-contiguous-scan",
+  "category": "cursor-gap",
+  "description": "A scan whose requested range is fully within retained/indexed history returns a contiguous result with an opaque continuation cursor (SPECS.md 13.3).",
+  "expected": "accept",
+  "requested_range": {"from_broker_seq": 1000, "to_broker_seq": 1010},
+  "available_from_broker_seq": 900
+}

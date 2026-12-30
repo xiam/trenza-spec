@@ -1,0 +1,28 @@
+{
+  "id": "standalone-actor-id-not-ulid-nor-key-form-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "actor.id key:ed25519:AAAA: the embedded public key is not a 32-byte ed25519 key, so the id is neither a ULID nor a key-form id (TRZ-ENV-041).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "com.example:door_opened",
+    "actor": {
+      "id": "key:ed25519:AAAA"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "application",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-ENV-041"
+  ]
+}

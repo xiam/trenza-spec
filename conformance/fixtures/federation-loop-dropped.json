@@ -1,0 +1,9 @@
+{
+  "id": "federation-loop-dropped",
+  "category": "federated-replay",
+  "description": "An event whose domain-path already includes the aggregator's own domain is dropped by the loop-prevention check and never re-sourced (SPECS.md 14.4).",
+  "expected": "drop-loop",
+  "aggregator_domain": "AGG",
+  "event_domain_path": ["LEAF-A", "AGG", "PEER"],
+  "reason": "aggregator_domain_in_path"
+}

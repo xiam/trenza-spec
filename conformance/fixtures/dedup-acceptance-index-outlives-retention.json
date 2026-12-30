@@ -1,0 +1,12 @@
+{
+  "id": "dedup-acceptance-index-outlives-retention",
+  "category": "deduplication",
+  "description": "With replay horizon (30d) > event retention (20d), a replay of an event whose body has aged out of the stream is still deduplicated by the acceptance-index id tombstone, which is authoritative for the full horizon (SPECS.md 10.3).",
+  "expected": "dedup-noop",
+  "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TTB",
+  "age_days": 25,
+  "event_retention_days": 20,
+  "replay_horizon_days": 30,
+  "body_in_stream": false,
+  "id_tombstone_present": true
+}

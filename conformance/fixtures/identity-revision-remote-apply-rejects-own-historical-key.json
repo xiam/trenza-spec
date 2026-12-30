@@ -1,0 +1,17 @@
+{
+  "id": "identity-revision-remote-apply-rejects-own-historical-key",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "expected": "reject",
+  "reject_reason": "key_collision",
+  "description": "The home is pinned at k4 (epoch 4, history k1 k2 k3); its copy at the remote is behind, at k2 (epoch 2, history k1) - a proper prefix. The copy applies the home's next record, the rotation to k3 (epoch 3, origin_seq 41). The next record on the source claims a rotation BACK to k2 at epoch 4 - a key the copy's own pin_history already holds and one the home never made (its epoch-4 record is k4). The finalizer keeps the copy's own key history across applies and refuses the record key_collision, stopping the source with the cursor unadvanced (41): a key is never pinned twice, not even by its own principal - an honest home refuses such a rotation key_already_enrolled at Phase B, so the record is a divergence of the source - and the unique pin_history / key_ownership inserts refuse it the same way; the diagnostic names the subject itself as the owner, and the same operator resolution applies (REFERENCE.md 9.3, 14.2; PROTOCOL.md 17.2 a key belongs to one principal for all time, 14.6). The runtime obligation the reference states, modelled as a decision so the corpus covers it.",
+  "subject": {"kind": "ordinary", "state": "pinned", "key_epoch": 4, "key": "k4", "credential": "c1", "history_keys": ["k1", "k2", "k3"]},
+  "remote": {"state": "pinned", "key_epoch": 2, "key": "k2", "cursor": 40, "history_keys": ["k1"]},
+  "steps": [
+    {"kind": "apply", "operation": "rotation", "key_epoch": 3, "origin_seq": 41, "key": "k3",
+     "outcome": {"phase": "apply", "result": "applied", "sequence_consumed": false},
+     "after": {"state": "pinned", "key_epoch": 3, "key": "k3", "streams": "live", "cursor": 41}},
+    {"kind": "apply", "operation": "rotation", "key_epoch": 4, "origin_seq": 42, "key": "k2",
+     "outcome": {"phase": "apply", "result": "reject", "reject_reason": "key_collision", "sequence_consumed": false}}
+  ]
+}

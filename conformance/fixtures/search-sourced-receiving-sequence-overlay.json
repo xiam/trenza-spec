@@ -1,0 +1,353 @@
+{
+  "id": "search-sourced-receiving-sequence-overlay",
+  "category": "search-projection",
+  "shape": "search-projection",
+  "description": "A sourced body is immutable and may carry its upstream's own recv_seq annotation (here 900); the projection's recv_seq is THIS domain's dense acceptance order, overlaid from the event's finalizer row (here 41) in the retained-envelope row and in the body-less row alike, and the stored bytes are never rewritten. The value survives the feed, the demotion and a rebuild; a local retained row carries it too (REFERENCE.md 9.3, 13.2, 14.2).",
+  "expected": "transition-valid",
+  "domain": "hub-a",
+  "sources": {
+    "log": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAA",
+        "schema": "trenza.event",
+        "schema_major": 1,
+        "schema_minor": 0,
+        "type": "message",
+        "actor": {
+          "kind": "agent",
+          "id": "01JADZAGENTRKM4P6R8S0V2W4Z"
+        },
+        "stream_id": "01JADZSTRMCKM4P6R8S0V2W4XS",
+        "stream_epoch": 1,
+        "producer_seq": 2,
+        "producer_time": "2026-09-05T10:00:00.000Z",
+        "context": {
+          "host_id": "01JADZH0STRKM4P6R8S0V2W4XT",
+          "harness": "claude",
+          "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+        },
+        "routing": {
+          "scope": "host"
+        },
+        "content_type": "text/plain",
+        "payload": "status ok",
+        "origin_domain": "leaf-b",
+        "origin_seq": 9,
+        "broker_time": "2026-09-05T10:00:00.000Z",
+        "core_digest": "sha256:0909090909090909090909090909090909090909090909090909090909090909",
+        "recv_seq": 900,
+        "subject": "upstream-annotated"
+      },
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAB",
+        "schema": "trenza.event",
+        "schema_major": 1,
+        "schema_minor": 0,
+        "type": "message",
+        "actor": {
+          "kind": "agent",
+          "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+        },
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "stream_epoch": 1,
+        "producer_seq": 2,
+        "producer_time": "2026-09-05T10:01:00.000Z",
+        "context": {
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "harness": "claude",
+          "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+        },
+        "routing": {
+          "scope": "host"
+        },
+        "content_type": "text/plain",
+        "payload": "status ok",
+        "origin_domain": "hub-a",
+        "origin_seq": 801,
+        "broker_time": "2026-09-05T10:01:00.000Z",
+        "core_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+        "subject": "local-neighbour"
+      }
+    ],
+    "acceptance_index": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAA",
+        "stream_id": "01JADZSTRMCKM4P6R8S0V2W4XS",
+        "stream_epoch": 1,
+        "producer_seq": 2,
+        "core_digest": "sha256:0909090909090909090909090909090909090909090909090909090909090909",
+        "result": "accepted",
+        "broker_time": "2026-09-05T10:00:00.000Z",
+        "origin_seq": 9
+      },
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAB",
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "stream_epoch": 1,
+        "producer_seq": 2,
+        "core_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+        "result": "accepted",
+        "broker_time": "2026-09-05T10:01:00.000Z",
+        "origin_seq": 801
+      }
+    ],
+    "stream_reservations": [
+      {
+        "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR"
+      },
+      {
+        "stream_id": "01JADZSTRMBKM4P6R8S0V2W4XR",
+        "actor_id": "01JADZAGENTBKM4P6R8S0V2W4Y",
+        "host_id": "01JADZH0STBKM4P6R8S0V2W4XS"
+      }
+    ],
+    "federated_records": [
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAA",
+        "origin_domain": "leaf-b",
+        "recv_seq": 41
+      },
+      {
+        "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAB",
+        "origin_domain": "hub-a",
+        "recv_seq": 42
+      }
+    ]
+  },
+  "steps": [
+    {
+      "do": "feed",
+      "expect": {
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAA",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMCKM4P6R8S0V2W4XS",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTRKM4P6R8S0V2W4Z"
+            },
+            "origin_domain": "leaf-b",
+            "origin_seq": 9,
+            "recv_seq": 41,
+            "broker_time": "2026-09-05T10:00:00.000Z",
+            "producer_time": "2026-09-05T10:00:00.000Z",
+            "core_digest": "sha256:0909090909090909090909090909090909090909090909090909090909090909",
+            "type": "message",
+            "content_type": "text/plain",
+            "subject": "upstream-annotated",
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STRKM4P6R8S0V2W4XT",
+              "harness": "claude"
+            }
+          },
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAB",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+            },
+            "origin_domain": "hub-a",
+            "origin_seq": 801,
+            "broker_time": "2026-09-05T10:01:00.000Z",
+            "producer_time": "2026-09-05T10:01:00.000Z",
+            "core_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+            "type": "message",
+            "content_type": "text/plain",
+            "subject": "local-neighbour",
+            "recv_seq": 42,
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "harness": "claude"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "do": "rebuild",
+      "expect": {
+        "equals_live": true,
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAA",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMCKM4P6R8S0V2W4XS",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTRKM4P6R8S0V2W4Z"
+            },
+            "origin_domain": "leaf-b",
+            "origin_seq": 9,
+            "recv_seq": 41,
+            "broker_time": "2026-09-05T10:00:00.000Z",
+            "producer_time": "2026-09-05T10:00:00.000Z",
+            "core_digest": "sha256:0909090909090909090909090909090909090909090909090909090909090909",
+            "type": "message",
+            "content_type": "text/plain",
+            "subject": "upstream-annotated",
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STRKM4P6R8S0V2W4XT",
+              "harness": "claude"
+            }
+          },
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAB",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+            },
+            "origin_domain": "hub-a",
+            "origin_seq": 801,
+            "broker_time": "2026-09-05T10:01:00.000Z",
+            "producer_time": "2026-09-05T10:01:00.000Z",
+            "core_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+            "type": "message",
+            "content_type": "text/plain",
+            "subject": "local-neighbour",
+            "recv_seq": 42,
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "harness": "claude"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "do": "expire_body",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAA",
+      "expect": {}
+    },
+    {
+      "do": "reconcile",
+      "expect": {
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAA",
+            "detail": "body-less",
+            "stream_id": "01JADZSTRMCKM4P6R8S0V2W4XS",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "core_digest": "sha256:0909090909090909090909090909090909090909090909090909090909090909",
+            "origin_seq": 9,
+            "broker_time": "2026-09-05T10:00:00.000Z",
+            "origin_domain": "leaf-b",
+            "recv_seq": 41
+          },
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAB",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+            },
+            "origin_domain": "hub-a",
+            "origin_seq": 801,
+            "broker_time": "2026-09-05T10:01:00.000Z",
+            "producer_time": "2026-09-05T10:01:00.000Z",
+            "core_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+            "type": "message",
+            "content_type": "text/plain",
+            "subject": "local-neighbour",
+            "recv_seq": 42,
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "harness": "claude"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "do": "query",
+      "filter": {
+        "origin_domain": "leaf-b"
+      },
+      "expect": {
+        "found": [
+          "01JADZ8Q2K7B9V6X0M3F5R8TAA"
+        ]
+      }
+    },
+    {
+      "do": "rebuild",
+      "expect": {
+        "equals_live": true,
+        "projection": [
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAA",
+            "detail": "body-less",
+            "stream_id": "01JADZSTRMCKM4P6R8S0V2W4XS",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "core_digest": "sha256:0909090909090909090909090909090909090909090909090909090909090909",
+            "origin_seq": 9,
+            "broker_time": "2026-09-05T10:00:00.000Z",
+            "origin_domain": "leaf-b",
+            "recv_seq": 41
+          },
+          {
+            "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TAB",
+            "detail": "envelope",
+            "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "actor": {
+              "kind": "agent",
+              "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+            },
+            "origin_domain": "hub-a",
+            "origin_seq": 801,
+            "broker_time": "2026-09-05T10:01:00.000Z",
+            "producer_time": "2026-09-05T10:01:00.000Z",
+            "core_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+            "type": "message",
+            "content_type": "text/plain",
+            "subject": "local-neighbour",
+            "recv_seq": 42,
+            "routing": {
+              "scope": "host"
+            },
+            "context": {
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "harness": "claude"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "external-intent-without-directive-retention",
+  "category": "bridge",
+  "expected": "reject",
+  "reject_reason": "lift_inconsistent",
+  "grammar_reject": true,
+  "description": "retention_class is directive IFF the type is external.intent: an intent stored under the default class would let a lost trigger be compacted away instead of staying visible (PROTOCOL.md 5.1, 15.3).",
+  "input": {
+    "event_id": "01JADZEVTHB01K4P6R8S0V2W4X",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.intent",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCHBK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMHBK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-07T09:20:44.000Z",
+    "subject": "front-door",
+    "context": {
+      "host_id": "01JADZH0STHBK4P6R8S0V2W4X7",
+      "service": "device-hub",
+      "service_version": "2026.09",
+      "source_policy": "door-hub",
+      "time_source": "bridge",
+      "external_type": "com.example.door.unlock"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "door-unlock-3b",
+      "source": "https://hub.example.test/devices/front-door",
+      "type": "com.example.door.unlock",
+      "subject": "front-door"
+    },
+    "on_behalf_of": {
+      "kind": "device",
+      "id": "https://hub.example.test/devices/front-door"
+    }
+  }
+}

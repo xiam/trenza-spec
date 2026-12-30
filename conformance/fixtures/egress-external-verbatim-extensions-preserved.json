@@ -1,0 +1,76 @@
+{
+  "id": "egress-external-verbatim-extensions-preserved",
+  "category": "bridge",
+  "shape": "bridge-egress",
+  "expected": "accept",
+  "description": "The same rule for a payload carrying extension attributes and a dataschema-free body: the extensions, the subject, the time and the datacontenttype come back exactly as stored, because the payload is the authoritative copy and egress reproduces it rather than re-deriving it (PROTOCOL.md 15.3, egress).",
+  "event": {
+    "event_id": "01JADZEVTEGR02K4P6R8S0V2W4",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.fact",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "producer_seq": 3,
+    "producer_time": "2026-09-07T09:14:02.120Z",
+    "subject": "example/event-store#1284",
+    "context": {
+      "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+      "service": "gitlab-bridge",
+      "service_version": "2026.09",
+      "source_policy": "gitlab-hooks",
+      "time_source": "source",
+      "external_type": "com.gitlab.pipeline.success",
+      "data_content_type": "application/json"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-51aa07",
+      "source": "https://hooks.example.test/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      },
+      "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+      "retrycount": 2,
+      "redelivered": true
+    },
+    "on_behalf_of": {
+      "kind": "service",
+      "id": "https://hooks.example.test/hooks/gitlab"
+    }
+  },
+  "cloudevent": {
+    "specversion": "1.0",
+    "id": "gl-pipeline-51aa07",
+    "source": "https://hooks.example.test/hooks/gitlab",
+    "type": "com.gitlab.pipeline.success",
+    "subject": "example/event-store#1284",
+    "time": "2026-09-07T09:14:02.120Z",
+    "datacontenttype": "application/json",
+    "data": {
+      "project": "example/event-store",
+      "pipeline_id": 1284,
+      "ref": "main",
+      "status": "success"
+    },
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+    "retrycount": 2,
+    "redelivered": true
+  }
+}

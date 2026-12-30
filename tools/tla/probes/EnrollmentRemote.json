@@ -1,0 +1,178 @@
+{
+ "schema": "trenza-tlc-probes/v1",
+ "module": "EnrollmentRemote",
+ "mutations": [
+  {
+   "id": "M01",
+   "config": "EnrollmentRemote",
+   "desc": "`Collide`: the finalizer stops the source on a key a pending local rotation has only claimed",
+   "kind": "property",
+   "violated": "ClaimDefersNeverCollides",
+   "edits": [
+    {
+     "old": "Collide ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ HeadOp = \"rotate\"\n  /\\ HeadKey # remRes\n  /\\ HeadKey \\in Held\n  /\\ stopped' = TRUE\n  /\\ stopKey' = HeadKey\n  /\\ stopOwner' = IF HeadKey \\in remOwned THEN \"other\" ELSE \"self\"\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, remOp, remHist, remSt, cur,\n                 skipped, remOwned, remRes>>",
+     "new": "Collide ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ HeadOp = \"rotate\"\n  /\\ (HeadKey \\in Held \\/ HeadKey = remRes)\n  /\\ stopped' = TRUE\n  /\\ stopKey' = HeadKey\n  /\\ stopOwner' = IF HeadKey \\in remOwned THEN \"other\" ELSE \"self\"\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, remOp, remHist, remSt, cur,\n                 skipped, remOwned, remRes>>"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "config": "EnrollmentRemote",
+   "desc": "`Apply`: the copy applies a rotation to a key another principal at the remote durably owns",
+   "kind": "invariant",
+   "violated": "CopyKeysHaveOneOwner",
+   "edits": [
+    {
+     "old": "Apply ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ \\/ HeadOp # \"rotate\"\n     \\/ HeadKey # remRes /\\ HeadKey \\notin Held\n  /\\ remOp' = [remOp EXCEPT ![cur + 1] = HeadOp]\n  /\\ remHist' = [remHist EXCEPT ![cur + 1] = HeadKey]\n  /\\ remSt' = CASE HeadOp = \"rotate\" -> \"pinned\"\n                [] HeadOp = \"suspend\" -> \"suspended\"\n                [] OTHER -> \"retired\"\n  /\\ cur' = cur + 1\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, skipped, stopped, stopKey,\n                 stopOwner, remOwned, remRes>>",
+     "new": "Apply ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ \\/ HeadOp # \"rotate\"\n     \\/ HeadKey # remRes /\\ HeadKey \\notin RangeOf(remHist)\n  /\\ remOp' = [remOp EXCEPT ![cur + 1] = HeadOp]\n  /\\ remHist' = [remHist EXCEPT ![cur + 1] = HeadKey]\n  /\\ remSt' = CASE HeadOp = \"rotate\" -> \"pinned\"\n                [] HeadOp = \"suspend\" -> \"suspended\"\n                [] OTHER -> \"retired\"\n  /\\ cur' = cur + 1\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, skipped, stopped, stopKey,\n                 stopOwner, remOwned, remRes>>"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "config": "EnrollmentRemoteDivergent",
+   "desc": "`Apply`: the copy applies a rotation back to a key its own history holds (divergent source)",
+   "kind": "invariant",
+   "violated": "CopyKeysHaveOneOwner",
+   "edits": [
+    {
+     "old": "Apply ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ \\/ HeadOp # \"rotate\"\n     \\/ HeadKey # remRes /\\ HeadKey \\notin Held\n  /\\ remOp' = [remOp EXCEPT ![cur + 1] = HeadOp]\n  /\\ remHist' = [remHist EXCEPT ![cur + 1] = HeadKey]\n  /\\ remSt' = CASE HeadOp = \"rotate\" -> \"pinned\"\n                [] HeadOp = \"suspend\" -> \"suspended\"\n                [] OTHER -> \"retired\"\n  /\\ cur' = cur + 1\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, skipped, stopped, stopKey,\n                 stopOwner, remOwned, remRes>>",
+     "new": "Apply ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ \\/ HeadOp # \"rotate\"\n     \\/ HeadKey # remRes /\\ HeadKey \\notin remOwned\n  /\\ remOp' = [remOp EXCEPT ![cur + 1] = HeadOp]\n  /\\ remHist' = [remHist EXCEPT ![cur + 1] = HeadKey]\n  /\\ remSt' = CASE HeadOp = \"rotate\" -> \"pinned\"\n                [] HeadOp = \"suspend\" -> \"suspended\"\n                [] OTHER -> \"retired\"\n  /\\ cur' = cur + 1\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, skipped, stopped, stopKey,\n                 stopOwner, remOwned, remRes>>"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "config": "EnrollmentRemote",
+   "desc": "`Apply`: the effect is written without advancing the cursor",
+   "kind": "property",
+   "violated": "EffectWithCursor",
+   "edits": [
+    {
+     "old": "Apply ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ \\/ HeadOp # \"rotate\"\n     \\/ HeadKey # remRes /\\ HeadKey \\notin Held\n  /\\ remOp' = [remOp EXCEPT ![cur + 1] = HeadOp]\n  /\\ remHist' = [remHist EXCEPT ![cur + 1] = HeadKey]\n  /\\ remSt' = CASE HeadOp = \"rotate\" -> \"pinned\"\n                [] HeadOp = \"suspend\" -> \"suspended\"\n                [] OTHER -> \"retired\"\n  /\\ cur' = cur + 1\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, skipped, stopped, stopKey,\n                 stopOwner, remOwned, remRes>>",
+     "new": "Apply ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ \\/ HeadOp # \"rotate\"\n     \\/ HeadKey # remRes /\\ HeadKey \\notin Held\n  /\\ remOp' = [remOp EXCEPT ![cur + 1] = HeadOp]\n  /\\ remHist' = [remHist EXCEPT ![cur + 1] = HeadKey]\n  /\\ remSt' = CASE HeadOp = \"rotate\" -> \"pinned\"\n                [] HeadOp = \"suspend\" -> \"suspended\"\n                [] OTHER -> \"retired\"\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, skipped, stopped, stopKey,\n                 stopOwner, remOwned, remRes, cur>>"
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "config": "EnrollmentRemote",
+   "desc": "`Collide`: a stop advances the cursor past the colliding record",
+   "kind": "property",
+   "violated": "StopLeavesCursor",
+   "edits": [
+    {
+     "old": "Collide ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ HeadOp = \"rotate\"\n  /\\ HeadKey # remRes\n  /\\ HeadKey \\in Held\n  /\\ stopped' = TRUE\n  /\\ stopKey' = HeadKey\n  /\\ stopOwner' = IF HeadKey \\in remOwned THEN \"other\" ELSE \"self\"\n  /\\ deferred' = FALSE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, remOp, remHist, remSt, cur,\n                 skipped, remOwned, remRes>>",
+     "new": "Collide ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ HeadOp = \"rotate\"\n  /\\ HeadKey # remRes\n  /\\ HeadKey \\in Held\n  /\\ stopped' = TRUE\n  /\\ stopKey' = HeadKey\n  /\\ stopOwner' = IF HeadKey \\in remOwned THEN \"other\" ELSE \"self\"\n  /\\ deferred' = FALSE\n  /\\ cur' = cur + 1\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, remOp, remHist, remSt,\n                 skipped, remOwned, remRes>>"
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "config": "EnrollmentRemote",
+   "desc": "`Defer`: a deferral advances the cursor",
+   "kind": "property",
+   "violated": "DeferCommitsNothing",
+   "edits": [
+    {
+     "old": "Defer ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ HeadOp = \"rotate\"\n  /\\ HeadKey = remRes\n  /\\ deferred' = TRUE\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, remOp, remHist, remSt, cur,\n                 skipped, stopped, stopKey, stopOwner, remOwned, remRes>>",
+     "new": "Defer ==\n  /\\ ~stopped\n  /\\ HasHead\n  /\\ HeadOp = \"rotate\"\n  /\\ HeadKey = remRes\n  /\\ deferred' = TRUE\n  /\\ cur' = cur + 1\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, remOp, remHist, remSt,\n                 skipped, stopped, stopKey, stopOwner, remOwned, remRes>>"
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "config": "EnrollmentRemoteDivergent",
+   "desc": "`Resolve`: the operator resolution advances past two records (divergent source)",
+   "kind": "property",
+   "violated": "ResolutionAdvancesPastOneRecord",
+   "edits": [
+    {
+     "old": "Resolve ==\n  /\\ stopped\n  /\\ remOp' = [remOp EXCEPT ![cur + 1] = \"suspend\"]\n  /\\ remHist' = [remHist EXCEPT ![cur + 1] = NoKey]\n  /\\ remSt' = \"suspended\"\n  /\\ cur' = cur + 1\n  /\\ skipped' = skipped \\cup {cur + 1}\n  /\\ stopped' = FALSE\n  /\\ stopKey' = NoKey\n  /\\ stopOwner' = \"none\"\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, deferred, remOwned, remRes>>",
+     "new": "Resolve ==\n  /\\ stopped\n  /\\ remOp' = [remOp EXCEPT ![cur + 1] = \"suspend\"]\n  /\\ remHist' = [remHist EXCEPT ![cur + 1] = NoKey]\n  /\\ remSt' = \"suspended\"\n  /\\ cur' = IF cur + 2 <= srcLen THEN cur + 2 ELSE cur + 1\n  /\\ skipped' = skipped \\cup {cur + 1}\n  /\\ stopped' = FALSE\n  /\\ stopKey' = NoKey\n  /\\ stopOwner' = \"none\"\n  /\\ UNCHANGED <<srcOp, srcKey, srcLen, divUsed, deferred, remOwned, remRes>>"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "config": "EnrollmentRemoteLiveness",
+   "desc": "`Fairness`: no assumption that a pending local reservation resolves (liveness)",
+   "kind": "liveness",
+   "violated": "DeferredEventuallyResolves",
+   "edits": [
+    {
+     "old": "Fairness ==\n  /\\ WF_vars(Apply)\n  /\\ WF_vars(Collide)\n  /\\ WF_vars(Resolve)\n  /\\ WF_vars(LocalFinalize \\/ LocalDiscard)",
+     "new": "Fairness ==\n  /\\ WF_vars(Apply)\n  /\\ WF_vars(Collide)\n  /\\ WF_vars(Resolve)"
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "config": "EnrollmentRemoteLiveness",
+   "desc": "`Fairness`: no assumption that the operator resolves a stop (liveness)",
+   "kind": "liveness",
+   "violated": "StoppedSourceResumes",
+   "edits": [
+    {
+     "old": "Fairness ==\n  /\\ WF_vars(Apply)\n  /\\ WF_vars(Collide)\n  /\\ WF_vars(Resolve)\n  /\\ WF_vars(LocalFinalize \\/ LocalDiscard)",
+     "new": "Fairness ==\n  /\\ WF_vars(Apply)\n  /\\ WF_vars(Collide)\n  /\\ WF_vars(LocalFinalize \\/ LocalDiscard)"
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "config": "EnrollmentRemoteLiveness",
+   "desc": "Limit witness, no edit: a deferred head is not consumed under the stated fairness (liveness)",
+   "kind": "liveness",
+   "violated": "DeferredHeadConsumed",
+   "edits": []
+  }
+ ],
+ "reachability": [
+  {
+   "id": "R01",
+   "config": "EnrollmentRemote",
+   "scenario": "The source is stopped on a key another principal at the remote durably owns (honest source)",
+   "predicate": "stopOwner = \"other\"",
+   "fixtures": [
+    "identity-revision-cross-home-duplicate-key-halts-source"
+   ]
+  },
+  {
+   "id": "R02",
+   "config": "EnrollmentRemoteDivergent",
+   "scenario": "The source is stopped on a key the copy's own history holds (divergent source)",
+   "predicate": "stopOwner = \"self\"",
+   "fixtures": [
+    "identity-revision-remote-apply-rejects-own-historical-key"
+   ]
+  },
+  {
+   "id": "R03",
+   "config": "EnrollmentRemote",
+   "scenario": "A record is deferred on a transient claim",
+   "predicate": "deferred",
+   "fixtures": [
+    "identity-revision-remote-apply-defers-on-reserved-claim"
+   ]
+  },
+  {
+   "id": "R04",
+   "config": "EnrollmentRemote",
+   "scenario": "The copy is pinned after an operator resolution",
+   "predicate": "remSt = \"pinned\" /\\ skipped # {}",
+   "fixtures": [
+    "identity-revision-cross-home-duplicate-key-resolved"
+   ]
+  },
+  {
+   "id": "R05",
+   "config": "EnrollmentRemote",
+   "scenario": "The copy reaches epoch 5 with at least three distinct keys in its history",
+   "predicate": "cur = 5 /\\ Cardinality(RangeOf(remHist)) >= 3",
+   "fixtures": [
+    "identity-revision-remote-applies-home-order"
+   ]
+  }
+ ]
+}

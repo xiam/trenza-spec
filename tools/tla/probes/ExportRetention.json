@@ -1,0 +1,230 @@
+{
+ "schema": "trenza-tlc-probes/v1",
+ "module": "ExportRetention",
+ "mutations": [
+  {
+   "id": "M01",
+   "config": "ExportRetention",
+   "desc": "`DeleteOne`: the sweep deletes a position of an intent whose trim control is not yet published",
+   "kind": "invariant",
+   "violated": "DeletedImpliesPublished",
+   "edits": [
+    {
+     "old": "  /\\ <<inc, it[1], it[2]>> \\in ctl\n  /\\ p \\in it[1]..it[2]\n",
+     "new": "  /\\ p \\in it[1]..it[2]\n"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "config": "ExportRetention",
+   "desc": "`Eligible`: a row not yet marked `exported` (published, crash before the mark) is delete-eligible",
+   "kind": "invariant",
+   "violated": "PendingNeverTrimmed",
+   "edits": [
+    {
+     "old": "  /\\ p \\in marked\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "config": "ExportRetention",
+   "desc": "`Eligible`: the permanent-record exemption is dropped (the `pin` record can be trimmed)",
+   "kind": "invariant",
+   "violated": "PermanentRecordsRetained",
+   "edits": [
+    {
+     "old": "  /\\ Map[inc][p].k \\notin PermanentKinds\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "config": "ExportRetention",
+   "desc": "`Eligible`: neither the peer's verified floor nor the per-record horizon is required",
+   "kind": "invariant",
+   "violated": "TrimmedOnlyFinalizedOrPastHorizon",
+   "edits": [
+    {
+     "old": "  /\\ (ackFloor >= p \\/ p \\in aged)\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "config": "ExportRetention",
+   "desc": "`ReadProgress`: a progress is kept without checking its pairing and incarnation",
+   "kind": "invariant",
+   "violated": "FloorNeverAheadOfReceiver",
+   "edits": [
+    {
+     "old": "  /\\ m[1] = inc /\\ m[2] = pairing\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "config": "ExportRetention",
+   "desc": "`CoverOf`: hole coverage reads stored trims of every incarnation, not only the current one",
+   "kind": "invariant",
+   "violated": "AcceptedMatchesExportMap",
+   "edits": [
+    {
+     "old": "CoverOf(p) == {c \\in stored : c[1] = inc /\\ c[2] <= p /\\ p <= c[3]}",
+     "new": "CoverOf(p) == {c \\in stored : c[2] <= p /\\ p <= c[3]}"
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "config": "ExportRetention",
+   "desc": "`AcceptGap`: the per-origin contiguity check is dropped",
+   "kind": "invariant",
+   "violated": "AccountedIsPrefix",
+   "edits": [
+    {
+     "old": "  /\\ Contiguous(Hole)\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "config": "ExportRetention",
+   "desc": "`Finalize`: the finalizer takes the next landed message across a hole (a silent advance)",
+   "kind": "invariant",
+   "violated": "NoRetainedSkipped",
+   "edits": [
+    {
+     "old": "  /\\ Head = ckpt + 1\n",
+     "new": "  /\\ Head >= ckpt + 1\n"
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "config": "ExportRetention",
+   "desc": "`Eligible`: a position already inside a live trim intent can join another",
+   "kind": "invariant",
+   "violated": "ControlsDisjoint",
+   "edits": [
+    {
+     "old": "  /\\ ~InIntent(p)\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "config": "ExportRetention",
+   "desc": "`Finalize`: a duplicate (an origin position already held) sets the cursor to its origin_seq",
+   "kind": "property",
+   "violated": "NoRewind",
+   "edits": [
+    {
+     "old": "IF r.s = cur[r.o] + 1 THEN r.s ELSE @",
+     "new": "r.s"
+    }
+   ]
+  }
+ ],
+ "reachability": [
+  {
+   "id": "R01",
+   "config": "ExportRetention",
+   "scenario": "an accepted hole covered by the union of two trim controls",
+   "predicate": "Cardinality(gapCtl) >= 2",
+   "fixtures": [
+    "export-retention-union-of-two-controls"
+   ]
+  },
+  {
+   "id": "R02",
+   "config": "ExportRetention",
+   "scenario": "An accepted hole whose control also covers a position before the hole",
+   "predicate": "\\E c \\in gapCtl : c[2] < gapHole[1]",
+   "fixtures": [
+    "export-retention-suffix-coverage"
+   ]
+  },
+  {
+   "id": "R03",
+   "config": "ExportRetention",
+   "scenario": "An accepted hole strictly inside its control's range",
+   "predicate": "\\E c \\in gapCtl : c[2] < gapHole[1] /\\ gapHole[2] < c[3]",
+   "fixtures": [
+    "export-retention-interior-hole",
+    "export-retention-partial-deletion-interleaving-1",
+    "export-retention-partial-deletion-interleaving-2"
+   ]
+  },
+  {
+   "id": "R04",
+   "config": "ExportRetention",
+   "scenario": "Two trim controls, one on each side of the retained pin record",
+   "predicate": "\\E c1, c2 \\in ctl : c1[1] = 1 /\\ c2[1] = 1 /\\ c1[3] = 1 /\\ c2[2] = 3",
+   "fixtures": [
+    "export-retention-pin-chain-splits-trim-run"
+   ]
+  },
+  {
+   "id": "R05",
+   "config": "ExportRetention",
+   "scenario": "an old-incarnation trim is stored for the same position while the current one resolves the hole",
+   "predicate": "inc = 2 /\\ (\\E c \\in stored : c[1] = 1 /\\ c[2] = 1) /\\ (\\E a \\in acc : a[1] = 2 /\\ a[2] = 1)",
+   "fixtures": [
+    "export-retention-old-incarnation-trim-ignored"
+   ]
+  },
+  {
+   "id": "R06",
+   "config": "ExportRetention",
+   "scenario": "an explained hole whose acceptance contiguity refuses (an origin cursor behind the map)",
+   "predicate": "Ahead # {} /\\ Head > ckpt + 1 /\\ Covered(Hole) /\\ ~Contiguous(Hole)",
+   "fixtures": [
+    "export-retention-origin-cursor-behind-refused"
+   ]
+  },
+  {
+   "id": "R07",
+   "config": "ExportRetention",
+   "scenario": "A record trimmed past its horizon that the peer has not finalized",
+   "predicate": "\\E p \\in deleted : p \\notin fin",
+   "fixtures": [
+    "export-retention-horizon-boundary"
+   ]
+  },
+  {
+   "id": "R08",
+   "config": "ExportRetention",
+   "scenario": "A stale progress (old pairing or incarnation) whose floor is ahead of the receiver is still in the set of published progress",
+   "predicate": "\\E m \\in prog : (m[1] # inc \\/ m[2] # pairing) /\\ m[3] > ckpt /\\ m[3] <= last",
+   "fixtures": [
+    "export-retention-progress-stale-incarnation"
+   ]
+  },
+  {
+   "id": "R09",
+   "config": "ExportRetention",
+   "scenario": "A published trim partly deleted",
+   "predicate": "\\E it \\in intents : <<inc, it[1], it[2]>> \\in ctl /\\ (\\E p \\in it[1]..it[2] : p \\notin deleted) /\\ (\\E q \\in it[1]..it[2] : q \\in deleted)",
+   "fixtures": [
+    "export-retention-crash-after-publish-before-delete"
+   ]
+  },
+  {
+   "id": "R10",
+   "config": "ExportRetention",
+   "scenario": "an acknowledged, expired row still pending its exported mark (the crash fence holds it)",
+   "predicate": "\\E p \\in 1..last : p \\notin marked /\\ p \\in expired /\\ ackFloor >= p",
+   "fixtures": [
+    "export-retention-pending-row-never-trimmed"
+   ]
+  }
+ ]
+}

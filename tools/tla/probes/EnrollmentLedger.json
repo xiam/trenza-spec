@@ -1,0 +1,125 @@
+{
+ "schema": "trenza-tlc-probes/v1",
+ "module": "EnrollmentLedger",
+ "mutations": [
+  {
+   "id": "M01",
+   "config": "EnrollmentLedger",
+   "desc": "`RevisionReject`: a permanent refusal does not advance the producer cursor",
+   "kind": "property",
+   "violated": "RefusalWritesOneRowOnly",
+   "edits": [
+    {
+     "old": "RevisionReject ==\n  \\E c \\in Cands(TRUE) :\n    /\\ indexValid\n    /\\ pend.row = NoOrd\n    /\\ nextRow <= MaxOrds\n    /\\ Verdict(c) \\in PermanentCells\n    /\\ tRes' = [tRes EXCEPT ![nextRow] = \"rejected\"]\n    /\\ nextRow' = nextRow + 1\n    /\\ lastCell' = Verdict(c)\n    /\\ rejFenced' = (rejFenced \\/ Fenced(c))\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, bKeys, attOK, log, pend,\n                   claim, indexValid, crashes, member, entOut>>",
+     "new": "RevisionReject ==\n  \\E c \\in Cands(TRUE) :\n    /\\ indexValid\n    /\\ pend.row = NoOrd\n    /\\ nextRow <= MaxOrds\n    /\\ Verdict(c) \\in PermanentCells\n    /\\ tRes' = [tRes EXCEPT ![nextRow] = \"rejected\"]\n    /\\ nextRow' = nextRow\n    /\\ lastCell' = Verdict(c)\n    /\\ rejFenced' = (rejFenced \\/ Fenced(c))\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, bKeys, attOK, log, pend,\n                   claim, indexValid, crashes, member, entOut>>"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "config": "EnrollmentLedger",
+   "desc": "`RevisionReject`: a permanent refusal also releases an in-flight enrollment's key claim",
+   "kind": "property",
+   "violated": "RefusalWritesOneRowOnly",
+   "edits": [
+    {
+     "old": "RevisionReject ==\n  \\E c \\in Cands(TRUE) :\n    /\\ indexValid\n    /\\ pend.row = NoOrd\n    /\\ nextRow <= MaxOrds\n    /\\ Verdict(c) \\in PermanentCells\n    /\\ tRes' = [tRes EXCEPT ![nextRow] = \"rejected\"]\n    /\\ nextRow' = nextRow + 1\n    /\\ lastCell' = Verdict(c)\n    /\\ rejFenced' = (rejFenced \\/ Fenced(c))\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, enr, bKeys, attOK, log, pend,\n                   claim, indexValid, crashes, member, entOut>>",
+     "new": "RevisionReject ==\n  \\E c \\in Cands(TRUE) :\n    /\\ indexValid\n    /\\ pend.row = NoOrd\n    /\\ nextRow <= MaxOrds\n    /\\ Verdict(c) \\in PermanentCells\n    /\\ tRes' = [tRes EXCEPT ![nextRow] = \"rejected\"]\n    /\\ nextRow' = nextRow + 1\n    /\\ lastCell' = Verdict(c)\n    /\\ rejFenced' = (rejFenced \\/ Fenced(c))\n    /\\ enr' = NoEnr\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, streamSt, bKeys, attOK, log, pend,\n                   claim, indexValid, crashes, member, entOut>>"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "config": "EnrollmentLedger",
+   "desc": "`SweepExpire`: the retention sweep also suspends the subject's pin",
+   "kind": "property",
+   "violated": "SweepsChangePinNothing",
+   "edits": [
+    {
+     "old": "SweepExpire ==\n  \\E s \\in Subjects :\n    /\\ streamSt[s] = \"live\"\n    /\\ streamSt' = [streamSt EXCEPT ![s] = \"expired\"]\n    /\\ UNCHANGED <<pinSt, pinEp, histKey, enr, bKeys, attOK, nextRow, tRes, log,\n                   pend, claim, indexValid, crashes, member, entOut, lastCell,\n                   rejFenced>>",
+     "new": "SweepExpire ==\n  \\E s \\in Subjects :\n    /\\ streamSt[s] = \"live\"\n    /\\ streamSt' = [streamSt EXCEPT ![s] = \"expired\"]\n    /\\ pinSt' = [pinSt EXCEPT ![s] = \"suspended\"]\n    /\\ UNCHANGED <<pinEp, histKey, enr, bKeys, attOK, nextRow, tRes, log,\n                   pend, claim, indexValid, crashes, member, entOut, lastCell,\n                   rejFenced>>"
+    }
+   ]
+  }
+ ],
+ "reachability": [
+  {
+   "id": "R01",
+   "config": "EnrollmentLedger",
+   "scenario": "A permanent refusal lands on `identity_revision_stale_epoch`",
+   "predicate": "lastCell = \"identity_revision_stale_epoch\"",
+   "fixtures": [
+    "identity-revision-stale-after-successor"
+   ]
+  },
+  {
+   "id": "R02",
+   "config": "EnrollmentLedger",
+   "scenario": "A permanent refusal lands on `identity_conflict`",
+   "predicate": "lastCell = \"identity_conflict\"",
+   "fixtures": [
+    "identity-revision-authority-after-self-conflict",
+    "identity-revision-self-after-authority-conflict",
+    "identity-revision-authority-after-authority-conflict",
+    "identity-revision-root-rotation-equal-epoch-conflict"
+   ]
+  },
+  {
+   "id": "R03",
+   "config": "EnrollmentLedger",
+   "scenario": "A permanent refusal lands on `identity_epoch_gap`",
+   "predicate": "lastCell = \"identity_epoch_gap\"",
+   "fixtures": [
+    "identity-revision-authority-epoch-gap"
+   ]
+  },
+  {
+   "id": "R04",
+   "config": "EnrollmentLedger",
+   "scenario": "A permanent refusal lands on `key_already_enrolled`",
+   "predicate": "lastCell = \"key_already_enrolled\"",
+   "fixtures": [
+    "identity-revision-rotation-to-own-historical-key",
+    "identity-revision-rotation-to-another-principals-key",
+    "identity-revision-root-rotation-to-used-key"
+   ]
+  },
+  {
+   "id": "R05",
+   "config": "EnrollmentLedger",
+   "scenario": "A permanent refusal lands on `actor_retired`",
+   "predicate": "lastCell = \"actor_retired\"",
+   "fixtures": [
+    "identity-revision-retired-authority-restore-refused"
+   ]
+  },
+  {
+   "id": "R06",
+   "config": "EnrollmentLedger",
+   "scenario": "A permanent refusal lands on `retire_not_authorized`",
+   "predicate": "lastCell = \"retire_not_authorized\"",
+   "fixtures": [
+    "identity-revision-retire-self-refused"
+   ]
+  },
+  {
+   "id": "R07",
+   "config": "EnrollmentLedger",
+   "scenario": "A permanent refusal lands on `revocation_form_invalid`",
+   "predicate": "lastCell = \"revocation_form_invalid\"",
+   "fixtures": [
+    "event-schema-identity-revision-revocation-missing-retire"
+   ]
+  },
+  {
+   "id": "R08",
+   "config": "EnrollmentLedger",
+   "scenario": "A permanent refusal lands on `identity_revision_form_invalid`",
+   "predicate": "lastCell = \"identity_revision_form_invalid\"",
+   "fixtures": [
+    "event-schema-identity-revision-unknown-member",
+    "event-schema-identity-revision-revoked-false"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1191 @@
+{
+ "schema": "trenza-tlc-probes/v1",
+ "module": "EnrollmentRecord",
+ "mutations": [
+  {
+   "id": "M01",
+   "config": "EnrollmentRecord",
+   "desc": "`Proof`: drop the session check, so a proof is accepted on any connection",
+   "kind": "invariant",
+   "violated": "AnswersOnIssuingConnection",
+   "edits": [
+    {
+     "old": "    /\\ ~enSpent[e]\n    /\\ enC[e] = p\n    /\\ recSt' = [recSt EXCEPT ![e] = \"proof_received\"]",
+     "new": "    /\\ ~enSpent[e]\n    /\\ enC[e] # None\n    /\\ recSt' = [recSt EXCEPT ![e] = \"proof_received\"]"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "config": "EnrollmentRecord",
+   "desc": "`ProofSessionMismatch`: the refusal consumes the nonce (a refusal that writes)",
+   "kind": "invariant",
+   "violated": "SpentIffProofAccepted",
+   "edits": [
+    {
+     "old": "    /\\ enC[e] # p\n    /\\ UNCHANGED vars",
+     "new": "    /\\ enC[e] # p\n    /\\ enSpent' = [enSpent EXCEPT ![e] = TRUE]\n    /\\ UNCHANGED <<recVars, enC, retPin, stC, stAns, stEver, delSt, cnOut, cnN, ans, pinVars,\n                   credVars, kown, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "config": "EnrollmentRecord",
+   "desc": "`Proof`: drop the state and single-use guards, so a proof is processed in any state after `idle`",
+   "kind": "property",
+   "violated": "OnlyClosedMachineEdges",
+   "edits": [
+    {
+     "old": "    /\\ recSt[e] = \"challenged\"\n    /\\ ~enSpent[e]\n    /\\ enC[e] = p\n",
+     "new": "    /\\ recSt[e] # \"idle\"\n    /\\ enC[e] = p\n"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: drop the `uses < max_uses` guard",
+   "kind": "invariant",
+   "violated": "TokenUseAtomicWithPin",
+   "edits": [
+    {
+     "old": "    /\\ Ready(e)\n    /\\ (recVia[e] = \"token\" => uses < MaxUses)\n    /\\ kown[recKey[e]] = Free",
+     "new": "    /\\ Ready(e)\n    /\\ kown[recKey[e]] = Free"
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: do not charge the token with the pin",
+   "kind": "invariant",
+   "violated": "TokenUseAtomicWithPin",
+   "edits": [
+    {
+     "old": "    /\\ uses' = IF recVia[e] = \"token\" THEN uses + 1 ELSE uses",
+     "new": "    /\\ uses' = uses"
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "config": "EnrollmentRecord",
+   "desc": "`FailKey`: the loser is charged a token use",
+   "kind": "invariant",
+   "violated": "TokenUseAtomicWithPin",
+   "edits": [
+    {
+     "old": "    /\\ recWhy' = [recWhy EXCEPT ![e] = \"key_already_enrolled\"]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credVars, kown, admVars, procVars>>",
+     "new": "    /\\ recWhy' = [recWhy EXCEPT ![e] = \"key_already_enrolled\"]\n    /\\ uses' = uses + 1\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pin, usable,\n                   credVars, kown, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M07a",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: drop the `key is free` guard \u2014 a second pin takes the claim of the first",
+   "kind": "invariant",
+   "violated": "PinHoldsItsKeyClaim",
+   "edits": [
+    {
+     "old": "    /\\ kown[recKey[e]] = Free\n    /\\ nextCred <= MaxCred\n    /\\ recSt' = [recSt EXCEPT ![e] = \"committing\"]",
+     "new": "    /\\ nextCred <= MaxCred\n    /\\ recSt' = [recSt EXCEPT ![e] = \"committing\"]"
+    }
+   ]
+  },
+  {
+   "id": "M07b",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: drop the `key is free` guard \u2014 a durable foreign owner is replaced",
+   "kind": "property",
+   "violated": "OwnerNeverReplaced",
+   "edits": [
+    {
+     "old": "    /\\ kown[recKey[e]] = Free\n    /\\ nextCred <= MaxCred\n    /\\ recSt' = [recSt EXCEPT ![e] = \"committing\"]",
+     "new": "    /\\ nextCred <= MaxCred\n    /\\ recSt' = [recSt EXCEPT ![e] = \"committing\"]"
+    }
+   ]
+  },
+  {
+   "id": "M07c",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: drop the `key is free` guard \u2014 two principals hold one key",
+   "kind": "invariant",
+   "violated": "OneKeyOnePrincipal",
+   "edits": [
+    {
+     "old": "    /\\ kown[recKey[e]] = Free\n    /\\ nextCred <= MaxCred\n    /\\ recSt' = [recSt EXCEPT ![e] = \"committing\"]",
+     "new": "    /\\ nextCred <= MaxCred\n    /\\ recSt' = [recSt EXCEPT ![e] = \"committing\"]"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: treat a pending rotation's reserved claim as free",
+   "kind": "property",
+   "violated": "ReservedClaimNeverStolen",
+   "edits": [
+    {
+     "old": "    /\\ kown[recKey[e]] = Free\n    /\\ nextCred <= MaxCred",
+     "new": "    /\\ kown[recKey[e]] \\in {Free, Reserved}\n    /\\ nextCred <= MaxCred"
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "config": "EnrollmentRecord",
+   "desc": "`LocalFinalize`: drop the retired check, so a retired subject's record finalises",
+   "kind": "property",
+   "violated": "RetiredNeverFinalizes",
+   "edits": [
+    {
+     "old": "    /\\ tomb[recEid[e]] = e\n    /\\ pin[e] # \"retired\"\n",
+     "new": "    /\\ tomb[recEid[e]] = e\n"
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "config": "EnrollmentRecordLiveness",
+   "desc": "`RetiredFail` removed (and its fairness): a `committing` record of a retired subject never terminates",
+   "kind": "liveness",
+   "violated": "CommittingEventuallyFinalizesOrFails",
+   "edits": [
+    {
+     "old": "  \\/ GenesisAdmitFresh \\/ GenesisAdmitReplay \\/ OtherRow\n  \\/ LocalFinalize \\/ RetiredFail \\/ ActivateCred",
+     "new": "  \\/ GenesisAdmitFresh \\/ GenesisAdmitReplay \\/ OtherRow\n  \\/ LocalFinalize \\/ ActivateCred"
+    },
+    {
+     "old": "       /\\ WF_vars(RetiredFailAt(e))\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M11",
+   "config": "EnrollmentRecordLiveness",
+   "desc": "`Redrive` removed (and its fairness): a record the crash left `committing` is never re-driven",
+   "kind": "liveness",
+   "violated": "CommittingEventuallyFinalizesOrFails",
+   "edits": [
+    {
+     "old": "  \\/ Crash \\/ Restart \\/ Redrive",
+     "new": "  \\/ Crash \\/ Restart"
+    },
+    {
+     "old": "       /\\ WF_vars(RedriveAt(e))\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M12",
+   "config": "EnrollmentRecord",
+   "desc": "`GenesisAdmitFresh`: re-allocate a row even when the record holds its `event_id`",
+   "kind": "invariant",
+   "violated": "OneGenesisPerEnrollment",
+   "edits": [
+    {
+     "old": "    /\\ drv[e] = \"active\"\n    /\\ recEid[e] = 0\n    /\\ nextOrd <= MaxOrds",
+     "new": "    /\\ drv[e] = \"active\"\n    /\\ nextOrd <= MaxOrds"
+    }
+   ]
+  },
+  {
+   "id": "M13",
+   "config": "EnrollmentRecord",
+   "desc": "`LocalFinalize`: finalise without the genesis having landed",
+   "kind": "invariant",
+   "violated": "CommittedHasItsGenesis",
+   "edits": [
+    {
+     "old": "    /\\ recSt[e] = \"committing\"\n    /\\ drv[e] = \"admitted\"\n    /\\ tomb[recEid[e]] = e\n    /\\ pin[e] # \"retired\"\n",
+     "new": "    /\\ recSt[e] = \"committing\"\n    /\\ pin[e] # \"retired\"\n"
+    }
+   ]
+  },
+  {
+   "id": "M14",
+   "config": "EnrollmentRecord",
+   "desc": "`ActivateCred`: activate on the pin alone, so the record leaves `committing` for `activated`",
+   "kind": "property",
+   "violated": "OnlyClosedMachineEdges",
+   "edits": [
+    {
+     "old": "    /\\ IsPinned(credSubj[c])\n    /\\ credSt' = [credSt EXCEPT ![c] = \"active\"]",
+     "new": "    /\\ pin[credSubj[c]] = \"pinned\"\n    /\\ credSt' = [credSt EXCEPT ![c] = \"active\"]"
+    }
+   ]
+  },
+  {
+   "id": "M14b",
+   "config": "EnrollmentRecord",
+   "desc": "`ActivateCred`: activate on the pin alone and leave the record where it is, so a credential is active before the record is committed",
+   "kind": "invariant",
+   "violated": "CredentialUnactivatableBeforeCommitted",
+   "edits": [
+    {
+     "old": "    /\\ IsPinned(credSubj[c])\n    /\\ credSt' = [credSt EXCEPT ![c] = \"active\"]\n    /\\ recSt' = IF recCred[credSubj[c]] = c\n                  THEN [recSt EXCEPT ![credSubj[c]] = \"activated\"] ELSE recSt",
+     "new": "    /\\ pin[credSubj[c]] = \"pinned\"\n    /\\ credSt' = [credSt EXCEPT ![c] = \"active\"]\n    /\\ recSt' = recSt"
+    }
+   ]
+  },
+  {
+   "id": "M15",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: make the pin usable in the local commit",
+   "kind": "invariant",
+   "violated": "PinUsableOnlyWhenCommitted",
+   "edits": [
+    {
+     "old": "    /\\ pin' = [pin EXCEPT ![e] = \"pinned\"]\n    /\\ credSt' = [credSt EXCEPT ![nextCred] = \"issued\"]",
+     "new": "    /\\ pin' = [pin EXCEPT ![e] = \"pinned\"]\n    /\\ usable' = [usable EXCEPT ![e] = TRUE]\n    /\\ credSt' = [credSt EXCEPT ![nextCred] = \"issued\"]"
+    },
+    {
+     "old": "    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recWhy, nonVars, usable,\n                   tomb, nextOrd, otherRows, procVars>>",
+     "new": "    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recWhy, nonVars,\n                   tomb, nextOrd, otherRows, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M16",
+   "config": "EnrollmentRecord",
+   "desc": "`Sweep`: expire a `committing` record",
+   "kind": "property",
+   "violated": "OnlyClosedMachineEdges",
+   "edits": [
+    {
+     "old": "    /\\ recSt[e] \\in {\"challenged\", \"proof_received\", \"pending\", \"approved\"}\n    /\\ recSt' = [recSt EXCEPT ![e] = \"expired\"]",
+     "new": "    /\\ recSt[e] \\in {\"challenged\", \"proof_received\", \"pending\", \"approved\", \"committing\"}\n    /\\ recSt' = [recSt EXCEPT ![e] = \"expired\"]"
+    }
+   ]
+  },
+  {
+   "id": "M17",
+   "config": "EnrollmentRecord",
+   "desc": "`CoreRetire`: a retirement revokes no credential",
+   "kind": "invariant",
+   "violated": "NoLiveCredentialUnlessPinned",
+   "edits": [
+    {
+     "old": "    /\\ pin' = [pin EXCEPT ![s] = \"retired\"]\n    /\\ credSt' = RevokeSubject(s)",
+     "new": "    /\\ pin' = [pin EXCEPT ![s] = \"retired\"]\n    /\\ credSt' = credSt"
+    }
+   ]
+  },
+  {
+   "id": "M18",
+   "config": "EnrollmentRecord",
+   "desc": "`CoreSuspend`: a suspension revokes no credential",
+   "kind": "invariant",
+   "violated": "NoLiveCredentialUnlessPinned",
+   "edits": [
+    {
+     "old": "    /\\ pin' = [pin EXCEPT ![s] = \"suspended\"]\n    /\\ credSt' = RevokeSubject(s)",
+     "new": "    /\\ pin' = [pin EXCEPT ![s] = \"suspended\"]\n    /\\ credSt' = credSt"
+    }
+   ]
+  },
+  {
+   "id": "M19",
+   "config": "EnrollmentRecord",
+   "desc": "`FailKey`: the loser leaves a pin behind",
+   "kind": "invariant",
+   "violated": "FailedLeavesNoEffect",
+   "edits": [
+    {
+     "old": "    /\\ recWhy' = [recWhy EXCEPT ![e] = \"key_already_enrolled\"]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credVars, kown, admVars, procVars>>",
+     "new": "    /\\ recWhy' = [recWhy EXCEPT ![e] = \"key_already_enrolled\"]\n    /\\ pin' = [pin EXCEPT ![e] = \"pinned\"]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, usable, uses,\n                   credVars, kown, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M20",
+   "config": "EnrollmentRecord",
+   "desc": "`OtherRow`: write the tombstone without advancing `nextOrd`",
+   "kind": "invariant",
+   "violated": "RowsAreDense",
+   "edits": [
+    {
+     "old": "  /\\ nextOrd' = nextOrd + 1\n  /\\ otherRows' = otherRows + 1",
+     "new": "  /\\ nextOrd' = nextOrd\n  /\\ otherRows' = otherRows + 1"
+    }
+   ]
+  },
+  {
+   "id": "M21",
+   "config": "EnrollmentRecordLiveness",
+   "desc": "`StatusDeliver` removed (and its fairness), and the fairness of `ExpireCommitted` removed: a lost result is never delivered (with that fairness the record would expire, which the property allows)",
+   "kind": "liveness",
+   "violated": "LostResultRecoverableWhilePinned",
+   "edits": [
+    {
+     "old": "  \\/ StatusChallenge \\/ StatusChallengeFenced \\/ StatusDeliver \\/ StatusAnswer \\/ StatusFenced",
+     "new": "  \\/ StatusChallenge \\/ StatusChallengeFenced \\/ StatusAnswer \\/ StatusFenced"
+    },
+    {
+     "old": "       /\\ WF_vars(StatusDeliverAt(e))\n",
+     "new": ""
+    },
+    {
+     "old": "       /\\ WF_vars(ExpireCommittedAt(e))\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M22",
+   "config": "EnrollmentRecordLiveness",
+   "desc": "`Decide` removed (and its fairness): a pending record is never decided",
+   "kind": "liveness",
+   "violated": "PendingEventuallyDecided",
+   "edits": [
+    {
+     "old": "  \\/ Pend \\/ Decide \\/ Sweep\n  \\/ EnrollCommit \\/ FailToken \\/ FailKey\n  \\/ GenesisAdmitFresh \\/ GenesisAdmitReplay \\/ OtherRow",
+     "new": "  \\/ Pend \\/ Sweep\n  \\/ EnrollCommit \\/ FailToken \\/ FailKey\n  \\/ GenesisAdmitFresh \\/ GenesisAdmitReplay \\/ OtherRow"
+    },
+    {
+     "old": "       /\\ WF_vars(DecideAt(e))\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M23",
+   "config": "EnrollmentRecordLiveness",
+   "desc": "drop the weak fairness of `LocalFinalize`: a committing record may wait for ever",
+   "kind": "liveness",
+   "violated": "CommittingEventuallyFinalizesOrFails",
+   "edits": [
+    {
+     "old": "       /\\ WF_vars(LocalFinalizeAt(e))\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M24",
+   "config": "EnrollmentRecord",
+   "desc": "`Decide`: a rejection records no reason, so the terminal carries no typed failure",
+   "kind": "invariant",
+   "violated": "ReasonTerminalMap",
+   "edits": [
+    {
+     "old": "    /\\ recWhy' = [recWhy EXCEPT ![e] = IF d = \"approve\" THEN \"none\" ELSE \"approval_rejected\"]",
+     "new": "    /\\ recWhy' = recWhy"
+    }
+   ]
+  },
+  {
+   "id": "M25",
+   "config": "EnrollmentRecord",
+   "desc": "`GenesisAdmitFresh`: the genesis tombstone is tagged `other`, not with its record",
+   "kind": "invariant",
+   "violated": "GenesisBelongsToItsRecord",
+   "edits": [
+    {
+     "old": "    /\\ tomb' = [tomb EXCEPT ![nextOrd] = e]",
+     "new": "    /\\ tomb' = [tomb EXCEPT ![nextOrd] = \"other\"]"
+    }
+   ]
+  },
+  {
+   "id": "M26",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: issue the credential without writing the pin",
+   "kind": "invariant",
+   "violated": "CredentialsOnlyForPinnedSubjects",
+   "edits": [
+    {
+     "old": "    /\\ pin' = [pin EXCEPT ![e] = \"pinned\"]\n    /\\ credSt' = [credSt EXCEPT ![nextCred] = \"issued\"]",
+     "new": "    /\\ pin' = pin\n    /\\ credSt' = [credSt EXCEPT ![nextCred] = \"issued\"]"
+    }
+   ]
+  },
+  {
+   "id": "M27",
+   "config": "EnrollmentRecord",
+   "desc": "`EnrollCommit`: record the credential as a host credential",
+   "kind": "invariant",
+   "violated": "RecordCredentialIsItsOwn",
+   "edits": [
+    {
+     "old": "    /\\ credKind' = [credKind EXCEPT ![nextCred] = \"commit\"]",
+     "new": "    /\\ credKind' = [credKind EXCEPT ![nextCred] = \"host\"]"
+    }
+   ]
+  },
+  {
+   "id": "MC01",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusDeliver`: deliver on any connection, not the one the nonce was issued on",
+   "kind": "invariant",
+   "violated": "AnswersOnIssuingConnection",
+   "edits": [
+    {
+     "old": "  \\E p \\in Conns :\n    /\\ up\n    /\\ stC[e] = p\n    /\\ recSt[e] = \"committed\"",
+     "new": "  \\E p \\in Conns :\n    /\\ up\n    /\\ stC[e] # None\n    /\\ recSt[e] = \"committed\""
+    }
+   ]
+  },
+  {
+   "id": "MC02",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusDeliver`: drop the pin check, so a suspended or retired subject is answered with the result",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ recSt[e] = \"committed\"\n    /\\ IsPinned(e)\n    /\\ stC' = [stC EXCEPT ![e] = None]",
+     "new": "    /\\ recSt[e] = \"committed\"\n    /\\ stC' = [stC EXCEPT ![e] = None]"
+    }
+   ]
+  },
+  {
+   "id": "MC03",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusDeliver`: deliver the result while the record is still `committing`",
+   "kind": "invariant",
+   "violated": "ResultOnlyAtCommitted",
+   "edits": [
+    {
+     "old": "    /\\ recSt[e] = \"committed\"\n    /\\ IsPinned(e)\n    /\\ stC' = [stC EXCEPT ![e] = None]",
+     "new": "    /\\ recSt[e] \\in {\"committing\", \"committed\"}\n    /\\ stC' = [stC EXCEPT ![e] = None]"
+    }
+   ]
+  },
+  {
+   "id": "MC04",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusDeliver`: the poll issues a credential",
+   "kind": "property",
+   "violated": "PollNeverIssues",
+   "edits": [
+    {
+     "old": "    /\\ ans' = <<stC[e], p>>\n    /\\ UNCHANGED <<recVars, enC, retPin, enSpent, cnOut, cnN, pinVars, credVars, kown,\n                   admVars, procVars>>",
+     "new": "    /\\ ans' = <<stC[e], p>>\n    /\\ nextCred <= MaxCred\n    /\\ credSt' = [credSt EXCEPT ![nextCred] = \"issued\"]\n    /\\ credSubj' = [credSubj EXCEPT ![nextCred] = e]\n    /\\ credHost' = [credHost EXCEPT ![nextCred] = recHost[e]]\n    /\\ credKind' = [credKind EXCEPT ![nextCred] = \"host\"]\n    /\\ nextCred' = nextCred + 1\n    /\\ UNCHANGED <<recVars, enC, retPin, enSpent, cnOut, cnN, pinVars, kown,\n                   admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "MC05",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusAnswer`: answering does not consume the nonce",
+   "kind": "invariant",
+   "violated": "NonceSingleUse",
+   "edits": [
+    {
+     "old": "    /\\ recSt[e] # \"committed\"\n    /\\ stC' = [stC EXCEPT ![e] = None]",
+     "new": "    /\\ recSt[e] # \"committed\"\n    /\\ stC' = stC"
+    }
+   ]
+  },
+  {
+   "id": "MC06",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredReissue`: issue the new credential without revoking the previous one",
+   "kind": "invariant",
+   "violated": "OneLiveCredentialPerPair",
+   "edits": [
+    {
+     "old": "         ELSE IF LiveCred(d) /\\ credSubj[d] = s /\\ credHost[d] = h THEN \"revoked\"\n         ELSE credSt[d]]",
+     "new": "         ELSE credSt[d]]"
+    }
+   ]
+  },
+  {
+   "id": "MC07",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredReissue`: revoke every credential of the subject, not only the pair's",
+   "kind": "property",
+   "violated": "ReissueTouchesOnlyItsPair",
+   "edits": [
+    {
+     "old": "         ELSE IF LiveCred(d) /\\ credSubj[d] = s /\\ credHost[d] = h THEN \"revoked\"",
+     "new": "         ELSE IF LiveCred(d) /\\ credSubj[d] = s THEN \"revoked\""
+    }
+   ]
+  },
+  {
+   "id": "MC08",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredReissue`: drop the pin check, so a suspended subject is re-issued a credential",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ c = p\n    /\\ IsPinned(s)\n",
+     "new": "    /\\ c = p\n"
+    }
+   ]
+  },
+  {
+   "id": "MC09",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredReissue`: accept the proof on any connection",
+   "kind": "invariant",
+   "violated": "AnswersOnIssuingConnection",
+   "edits": [
+    {
+     "old": "    /\\ c = p\n    /\\ IsPinned(s)\n",
+     "new": "    /\\ IsPinned(s)\n"
+    }
+   ]
+  },
+  {
+   "id": "MC10",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredReissue`: leave the credential nonce outstanding after the answer",
+   "kind": "invariant",
+   "violated": "NonceSingleUse",
+   "edits": [
+    {
+     "old": "    /\\ cnOut' = cnOut \\ {<<s, h, c>>}\n    /\\ ans' = <<c, p>>",
+     "new": "    /\\ cnOut' = cnOut\n    /\\ ans' = <<c, p>>"
+    }
+   ]
+  },
+  {
+   "id": "MC11",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CoreRestore`: a restore revives the subject's revoked credentials",
+   "kind": "property",
+   "violated": "RevokedNeverRevives",
+   "edits": [
+    {
+     "old": "    /\\ kown' = [kown EXCEPT ![k] = s]\n    /\\ UNCHANGED <<recVars, nonVars, usable, uses, credVars, admVars, procVars>>",
+     "new": "    /\\ kown' = [kown EXCEPT ![k] = s]\n    /\\ credSt' = [d \\in Creds |-> IF credSt[d] = \"revoked\" /\\ credSubj[d] = s THEN \"issued\" ELSE credSt[d]]\n    /\\ UNCHANGED <<recVars, nonVars, usable, uses, credSubj, credHost, credKind, nextCred,\n                   admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "MC12",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`HostEnroll`: judge `pin exists` instead of `pinned and usable`",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ up\n    /\\ IsPinned(s)\n    /\\ ~Bound(s, h)\n    /\\ nextCred <= MaxCred",
+     "new": "    /\\ up\n    /\\ pin[s] # \"none\"\n    /\\ ~Bound(s, h)\n    /\\ nextCred <= MaxCred"
+    }
+   ]
+  },
+  {
+   "id": "MC14a",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredReissue`: accept a suspended subject as well as a pinned one",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ c = p\n    /\\ IsPinned(s)\n",
+     "new": "    /\\ c = p\n    /\\ (IsPinned(s) \\/ pin[s] = \"suspended\")\n"
+    }
+   ]
+  },
+  {
+   "id": "MC15a",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`HostEnroll`: accept a suspended subject as well as a pinned one",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ up\n    /\\ IsPinned(s)\n    /\\ ~Bound(s, h)\n    /\\ nextCred <= MaxCred",
+     "new": "    /\\ up\n    /\\ (IsPinned(s) \\/ pin[s] = \"suspended\")\n    /\\ ~Bound(s, h)\n    /\\ nextCred <= MaxCred"
+    }
+   ]
+  },
+  {
+   "id": "MC16a",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusDeliver`: accept a suspended subject as well as a pinned one",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ recSt[e] = \"committed\"\n    /\\ IsPinned(e)\n    /\\ stC' = [stC EXCEPT ![e] = None]",
+     "new": "    /\\ recSt[e] = \"committed\"\n    /\\ (IsPinned(e) \\/ pin[e] = \"suspended\")\n    /\\ stC' = [stC EXCEPT ![e] = None]"
+    }
+   ]
+  },
+  {
+   "id": "MC14b",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredReissue`: accept a retired subject as well as a pinned one",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ c = p\n    /\\ IsPinned(s)\n",
+     "new": "    /\\ c = p\n    /\\ (IsPinned(s) \\/ pin[s] = \"retired\")\n"
+    }
+   ]
+  },
+  {
+   "id": "MC15b",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`HostEnroll`: accept a retired subject as well as a pinned one",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ up\n    /\\ IsPinned(s)\n    /\\ ~Bound(s, h)\n    /\\ nextCred <= MaxCred",
+     "new": "    /\\ up\n    /\\ (IsPinned(s) \\/ pin[s] = \"retired\")\n    /\\ ~Bound(s, h)\n    /\\ nextCred <= MaxCred"
+    }
+   ]
+  },
+  {
+   "id": "MC16b",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusDeliver`: accept a retired subject as well as a pinned one",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ recSt[e] = \"committed\"\n    /\\ IsPinned(e)\n    /\\ stC' = [stC EXCEPT ![e] = None]",
+     "new": "    /\\ recSt[e] = \"committed\"\n    /\\ (IsPinned(e) \\/ pin[e] = \"retired\")\n    /\\ stC' = [stC EXCEPT ![e] = None]"
+    }
+   ]
+  },
+  {
+   "id": "MC13",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`HostEnroll`: a second host revokes the first host's credential",
+   "kind": "property",
+   "violated": "HostEnrollmentTouchesNoCredential",
+   "edits": [
+    {
+     "old": "    /\\ nextCred <= MaxCred\n    /\\ credSt' = [credSt EXCEPT ![nextCred] = \"issued\"]\n    /\\ credSubj' = [credSubj EXCEPT ![nextCred] = s]\n    /\\ credHost' = [credHost EXCEPT ![nextCred] = h]\n    /\\ credKind' = [credKind EXCEPT ![nextCred] = \"host\"]",
+     "new": "    /\\ nextCred <= MaxCred\n    /\\ credSt' = [d \\in Creds |-> IF d = nextCred THEN \"issued\" ELSE IF LiveCred(d) /\\ credSubj[d] = s THEN \"revoked\" ELSE credSt[d]]\n    /\\ credSubj' = [credSubj EXCEPT ![nextCred] = s]\n    /\\ credHost' = [credHost EXCEPT ![nextCred] = h]\n    /\\ credKind' = [credKind EXCEPT ![nextCred] = \"host\"]"
+    }
+   ]
+  },
+  {
+   "id": "MC17a",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredChallenge`: issue a challenge for a suspended subject as well as for a pinned one (request-side fence)",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ Bound(s, h)\n    /\\ IsPinned(s)\n    /\\ Cardinality(cnOut) < 2",
+     "new": "    /\\ Bound(s, h)\n    /\\ (IsPinned(s) \\/ pin[s] = \"suspended\")\n    /\\ Cardinality(cnOut) < 2"
+    }
+   ]
+  },
+  {
+   "id": "MC18a",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusChallenge`: issue a result-bearing challenge for a suspended subject as well as for a pinned one (request-side fence)",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ (recSt[e] = \"committed\" => IsPinned(e))\n",
+     "new": "    /\\ (recSt[e] = \"committed\" => (IsPinned(e) \\/ pin[e] = \"suspended\"))\n"
+    }
+   ]
+  },
+  {
+   "id": "MC17b",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredChallenge`: issue a challenge for a retired subject as well as for a pinned one (request-side fence)",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ Bound(s, h)\n    /\\ IsPinned(s)\n    /\\ Cardinality(cnOut) < 2",
+     "new": "    /\\ Bound(s, h)\n    /\\ (IsPinned(s) \\/ pin[s] = \"retired\")\n    /\\ Cardinality(cnOut) < 2"
+    }
+   ]
+  },
+  {
+   "id": "MC18b",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusChallenge`: issue a result-bearing challenge for a retired subject as well as for a pinned one (request-side fence)",
+   "kind": "property",
+   "violated": "FenceAtCommitStep",
+   "edits": [
+    {
+     "old": "    /\\ (recSt[e] = \"committed\" => IsPinned(e))\n",
+     "new": "    /\\ (recSt[e] = \"committed\" => (IsPinned(e) \\/ pin[e] = \"retired\"))\n"
+    }
+   ]
+  },
+  {
+   "id": "MC19",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`CredRetry`: accept the retry for a subject that is no longer pinned",
+   "kind": "invariant",
+   "violated": "RetryOnlyUnderPin",
+   "edits": [
+    {
+     "old": "       /\\ IsPinned(credSubj[d])\n       /\\ retPin' = pin[credSubj[d]]",
+     "new": "       /\\ retPin' = pin[credSubj[d]]"
+    }
+   ]
+  },
+  {
+   "id": "M28",
+   "config": "EnrollmentRecord",
+   "desc": "`ExpireCommittedAt`: the expiry also retires the pin (an identity-wide effect)",
+   "kind": "property",
+   "violated": "ExpiryTouchesOnlyItsRecord",
+   "edits": [
+    {
+     "old": "    /\\ credSt' = [credSt EXCEPT ![recCred[e]] =\n                     IF credSt[recCred[e]] = \"issued\" THEN \"revoked\" ELSE credSt[recCred[e]]]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credSubj, credHost, credKind, nextCred, kown, admVars, procVars>>",
+     "new": "    /\\ credSt' = [credSt EXCEPT ![recCred[e]] =\n                     IF credSt[recCred[e]] = \"issued\" THEN \"revoked\" ELSE credSt[recCred[e]]]\n    /\\ pin' = [pin EXCEPT ![e] = \"retired\"]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, usable, uses,\n                   credSubj, credHost, credKind, nextCred, kown, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M29",
+   "config": "EnrollmentRecord",
+   "desc": "`ExpireCommittedAt`: the expiry frees the record's key claim (the permanent key history is lost)",
+   "kind": "property",
+   "violated": "ExpiryTouchesOnlyItsRecord",
+   "edits": [
+    {
+     "old": "    /\\ credSt' = [credSt EXCEPT ![recCred[e]] =\n                     IF credSt[recCred[e]] = \"issued\" THEN \"revoked\" ELSE credSt[recCred[e]]]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credSubj, credHost, credKind, nextCred, kown, admVars, procVars>>",
+     "new": "    /\\ credSt' = [credSt EXCEPT ![recCred[e]] =\n                     IF credSt[recCred[e]] = \"issued\" THEN \"revoked\" ELSE credSt[recCred[e]]]\n    /\\ kown' = [kown EXCEPT ![recKey[e]] = Free]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credSubj, credHost, credKind, nextCred, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M30",
+   "config": "EnrollmentRecord",
+   "desc": "`ExpireCommittedAt`: the expiry leaves the record's unactivated credential live",
+   "kind": "invariant",
+   "violated": "ExpiredHoldsNoLiveCredential",
+   "edits": [
+    {
+     "old": "    /\\ credSt' = [credSt EXCEPT ![recCred[e]] =\n                     IF credSt[recCred[e]] = \"issued\" THEN \"revoked\" ELSE credSt[recCred[e]]]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credSubj, credHost, credKind, nextCred, kown, admVars, procVars>>",
+     "new": "    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credVars, kown, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M31",
+   "config": "EnrollmentRecord",
+   "desc": "`ExpireCommittedAt`: expire a `committing` record",
+   "kind": "property",
+   "violated": "OnlyClosedMachineEdges",
+   "edits": [
+    {
+     "old": "ExpireCommittedAt(e) ==\n    /\\ up\n    /\\ recSt[e] = \"committed\"\n",
+     "new": "ExpireCommittedAt(e) ==\n    /\\ up\n    /\\ recSt[e] \\in {\"committed\", \"committing\"}\n"
+    }
+   ]
+  },
+  {
+   "id": "M32",
+   "config": "EnrollmentRecord",
+   "desc": "`ExpireCommittedAt`: expire an `activated` record",
+   "kind": "property",
+   "violated": "OnlyClosedMachineEdges",
+   "edits": [
+    {
+     "old": "ExpireCommittedAt(e) ==\n    /\\ up\n    /\\ recSt[e] = \"committed\"\n",
+     "new": "ExpireCommittedAt(e) ==\n    /\\ up\n    /\\ recSt[e] \\in {\"committed\", \"activated\"}\n"
+    }
+   ]
+  },
+  {
+   "id": "M33",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`ExpireCommittedAt`: the expiry revokes every credential of the subject, not only the record's own",
+   "kind": "property",
+   "violated": "ExpiryTouchesOnlyItsRecord",
+   "edits": [
+    {
+     "old": "    /\\ credSt' = [credSt EXCEPT ![recCred[e]] =\n                     IF credSt[recCred[e]] = \"issued\" THEN \"revoked\" ELSE credSt[recCred[e]]]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credSubj, credHost, credKind, nextCred, kown, admVars, procVars>>",
+     "new": "    /\\ credSt' = RevokeSubject(e)\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recCred, nonVars, pinVars,\n                   credSubj, credHost, credKind, nextCred, kown, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M34",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`ExpireHostCred`: an unactivated additional-host credential's expiry revokes every credential of the subject",
+   "kind": "property",
+   "violated": "UnactivatedExpiryIsLocal",
+   "edits": [
+    {
+     "old": "    /\\ credSt' = [credSt EXCEPT ![c] = \"revoked\"]\n",
+     "new": "    /\\ credSt' = RevokeSubject(credSubj[c])\n"
+    }
+   ]
+  },
+  {
+   "id": "M35",
+   "config": "EnrollmentRecordChannel",
+   "desc": "`StatusDeliver`: deliver the stored result of an expired record",
+   "kind": "invariant",
+   "violated": "ResultOnlyAtCommitted",
+   "edits": [
+    {
+     "old": "    /\\ stC[e] = p\n    /\\ recSt[e] = \"committed\"\n    /\\ IsPinned(e)\n",
+     "new": "    /\\ stC[e] = p\n    /\\ recSt[e] \\in {\"committed\", \"expired\"}\n    /\\ IsPinned(e)\n"
+    }
+   ]
+  },
+  {
+   "id": "M36",
+   "config": "EnrollmentRecordLiveness",
+   "desc": "`ExpireCommitted` removed (and its fairness): a committed record that is never used lingers for ever",
+   "kind": "liveness",
+   "violated": "CommittedEventuallyActivatesOrExpires",
+   "edits": [
+    {
+     "old": "  \\/ ExpireCommitted\n  \\/ Crash \\/ Restart \\/ Redrive",
+     "new": "  \\/ Crash \\/ Restart \\/ Redrive"
+    },
+    {
+     "old": "       /\\ WF_vars(ExpireCommittedAt(e))\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "id": "M37",
+   "config": "EnrollmentRecord",
+   "desc": "`AuthorityInvalid`: the refusal consumes the challenge's nonce (the refusal writes)",
+   "kind": "invariant",
+   "violated": "SpentIffProofAccepted",
+   "edits": [
+    {
+     "old": "AuthorityInvalid ==\n  \\E e \\in Recs :\n    /\\ up\n    /\\ recSt[e] # \"idle\"\n    /\\ UNCHANGED vars",
+     "new": "AuthorityInvalid ==\n  \\E e \\in Recs :\n    /\\ up\n    /\\ recSt[e] = \"challenged\"\n    /\\ ~enSpent[e]\n    /\\ enSpent' = [enSpent EXCEPT ![e] = TRUE]\n    /\\ UNCHANGED <<recVars, enC, retPin, stC, stAns, stEver, delSt, cnOut, cnN, ans, pinVars,\n                   credVars, kown, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M38",
+   "config": "EnrollmentRecord",
+   "desc": "`AuthorityInvalid`: the refusal receives the proof (the record moves to `proof_received`) without spending its nonce",
+   "kind": "invariant",
+   "violated": "SpentIffProofAccepted",
+   "edits": [
+    {
+     "old": "AuthorityInvalid ==\n  \\E e \\in Recs :\n    /\\ up\n    /\\ recSt[e] # \"idle\"\n    /\\ UNCHANGED vars",
+     "new": "AuthorityInvalid ==\n  \\E e \\in Recs :\n    /\\ up\n    /\\ recSt[e] = \"challenged\"\n    /\\ ~enSpent[e]\n    /\\ recSt' = [recSt EXCEPT ![e] = \"proof_received\"]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recWhy, recCred, nonVars, pinVars,\n                   credVars, kown, admVars, procVars>>"
+    }
+   ]
+  },
+  {
+   "id": "M39",
+   "config": "EnrollmentRecord",
+   "desc": "`AuthorityInvalid`: a refused decision fails the `pending` record instead of leaving it `pending`",
+   "kind": "invariant",
+   "violated": "ReasonTerminalMap",
+   "edits": [
+    {
+     "old": "AuthorityInvalid ==\n  \\E e \\in Recs :\n    /\\ up\n    /\\ recSt[e] # \"idle\"\n    /\\ UNCHANGED vars",
+     "new": "AuthorityInvalid ==\n  \\E e \\in Recs :\n    /\\ up\n    /\\ recSt[e] = \"pending\"\n    /\\ recSt' = [recSt EXCEPT ![e] = \"failed\"]\n    /\\ UNCHANGED <<recKey, recHost, recVia, recEid, recWhy, recCred, nonVars, pinVars,\n                   credVars, kown, admVars, procVars>>"
+    }
+   ]
+  }
+ ],
+ "reachability": [
+  {
+   "id": "T01",
+   "config": "EnrollmentRecord",
+   "scenario": "a record reaches `committed`",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"committed\"",
+   "fixtures": []
+  },
+  {
+   "id": "T02",
+   "config": "EnrollmentRecord",
+   "scenario": "a record reaches `activated`",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"activated\"",
+   "fixtures": []
+  },
+  {
+   "id": "T03",
+   "config": "EnrollmentRecord",
+   "scenario": "an approved record commits (pending -> approved -> committing -> committed)",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"committed\" /\\ recVia[e] = \"approval\"",
+   "fixtures": [
+    "enrollment-pending-approval-then-committed"
+   ]
+  },
+  {
+   "id": "T04",
+   "config": "EnrollmentRecord",
+   "scenario": "a pending record is rejected",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"rejected\"",
+   "fixtures": [
+    "enrollment-pending-rejected"
+   ]
+  },
+  {
+   "id": "T05",
+   "config": "EnrollmentRecord",
+   "scenario": "a record expires",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"expired\"",
+   "fixtures": []
+  },
+  {
+   "id": "T06",
+   "config": "EnrollmentRecord",
+   "scenario": "a second enrollment for the one token fails `token_consumed`, the first holds its pin",
+   "predicate": "\\E e1, e2 \\in Recs : e1 # e2 /\\ recSt[e1] = \"failed\" /\\ recWhy[e1] = \"token_consumed\" /\\ pin[e2] # \"none\"",
+   "fixtures": []
+  },
+  {
+   "id": "T07",
+   "config": "EnrollmentRecord",
+   "scenario": "a candidate key another subject's pin holds is `key_already_enrolled`",
+   "predicate": "\\E e1, e2 \\in Recs : e1 # e2 /\\ recSt[e1] = \"failed\" /\\ recWhy[e1] = \"key_already_enrolled\" /\\ kown[recKey[e1]] = e2",
+   "fixtures": []
+  },
+  {
+   "id": "T08",
+   "config": "EnrollmentRecord",
+   "scenario": "a candidate key a durable foreign owner holds (a broker key, the root, an applied copy) is `key_already_enrolled`",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"failed\" /\\ recWhy[e] = \"key_already_enrolled\" /\\ kown[recKey[e]] = Foreign",
+   "fixtures": [
+    "enrollment-candidate-key-is-broker-key-rejected"
+   ]
+  },
+  {
+   "id": "T09",
+   "config": "EnrollmentRecord",
+   "scenario": "a candidate key a pending rotation reserved is `key_already_enrolled`",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"failed\" /\\ recWhy[e] = \"key_already_enrolled\" /\\ kown[recKey[e]] = Reserved",
+   "fixtures": [
+    "enrollment-candidate-key-reserved-by-pending-rotation-rejected"
+   ]
+  },
+  {
+   "id": "T10",
+   "config": "EnrollmentRecord",
+   "scenario": "crash after the local commit, before the genesis is written: a `committing` record without an `event_id` awaits its re-drive",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"committing\" /\\ recEid[e] = 0 /\\ drv[e] = \"none\"",
+   "fixtures": []
+  },
+  {
+   "id": "T11",
+   "config": "EnrollmentRecord",
+   "scenario": "crash after the genesis landed, before finalization: a `committing` record holds its `event_id` and awaits its re-drive",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"committing\" /\\ recEid[e] # 0 /\\ tomb[recEid[e]] = e /\\ drv[e] = \"none\"",
+   "fixtures": [
+    "enrollment-committing-redriven-after-crash"
+   ]
+  },
+  {
+   "id": "T12",
+   "config": "EnrollmentRecord",
+   "scenario": "a retirement lands while the record is `committing`, and the record fails `actor_retired`",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"failed\" /\\ recWhy[e] = \"actor_retired\"",
+   "fixtures": [
+    "enrollment-committing-redrive-fenced-by-retirement"
+   ]
+  },
+  {
+   "id": "T13",
+   "config": "EnrollmentRecord",
+   "scenario": "the genesis row is positioned after another row of the one admission order",
+   "predicate": "tomb[1] = \"other\" /\\ \\E e \\in Recs : recEid[e] = 2",
+   "fixtures": []
+  },
+  {
+   "id": "T14",
+   "config": "EnrollmentRecord",
+   "scenario": "a suspended subject is restored on a second key; both keys stay the subject's",
+   "predicate": "\\E e \\in Recs : pin[e] = \"pinned\" /\\ Cardinality({k \\in Keys : kown[k] = e}) = 2",
+   "fixtures": []
+  },
+  {
+   "id": "T15",
+   "config": "EnrollmentRecord",
+   "scenario": "a retired subject has a `committed` record and a revoked credential",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"committed\" /\\ pin[e] = \"retired\" /\\ credSt[recCred[e]] = \"revoked\"",
+   "fixtures": []
+  },
+  {
+   "id": "TC01",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a poll delivers the stored result at `committed`",
+   "predicate": "\\E e \\in Recs : delSt[e] = \"committed\"",
+   "fixtures": [
+    "enrollment-lost-result-recovered-via-status",
+    "enrollment-status-recovery-two-step-accepted"
+   ]
+  },
+  {
+   "id": "TC02",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a poll is outstanding for a committed, pinned record whose own credential is revoked while a re-issued one is live",
+   "predicate": "\\E e \\in Recs : stC[e] # None /\\ recSt[e] = \"committed\" /\\ pin[e] = \"pinned\" /\\ credSt[recCred[e]] = \"revoked\" /\\ \\E d \\in Creds : d < nextCred /\\ credKind[d] = \"reissue\" /\\ LiveCred(d)",
+   "fixtures": [
+    "enrollment-status-poll-redelivers-superseded-credential"
+   ]
+  },
+  {
+   "id": "TC03",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a poll is outstanding for a committed record whose subject is suspended",
+   "predicate": "\\E e \\in Recs : stC[e] # None /\\ recSt[e] = \"committed\" /\\ pin[e] = \"suspended\"",
+   "fixtures": [
+    "enrollment-status-poll-while-suspended-refused"
+   ]
+  },
+  {
+   "id": "TC04",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a poll is outstanding for a committed record whose subject is retired",
+   "predicate": "\\E e \\in Recs : stC[e] # None /\\ recSt[e] = \"committed\" /\\ pin[e] = \"retired\"",
+   "fixtures": [
+    "enrollment-status-poll-after-retirement-refused"
+   ]
+  },
+  {
+   "id": "TC05",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a poll is outstanding for a `committing` record",
+   "predicate": "\\E e \\in Recs : stC[e] # None /\\ recSt[e] = \"committing\"",
+   "fixtures": []
+  },
+  {
+   "id": "TC06",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a poll is outstanding for an `activated` record",
+   "predicate": "\\E e \\in Recs : stC[e] # None /\\ recSt[e] = \"activated\"",
+   "fixtures": []
+  },
+  {
+   "id": "TC07",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a re-issuance revokes the previous credential of its pair",
+   "predicate": "\\E d, d2 \\in Creds : d2 < d /\\ d < nextCred /\\ credKind[d] = \"reissue\" /\\ LiveCred(d) /\\ credSubj[d2] = credSubj[d] /\\ credHost[d2] = credHost[d] /\\ credSt[d2] = \"revoked\"",
+   "fixtures": [
+    "credential-reissue-revokes-previous"
+   ]
+  },
+  {
+   "id": "TC08",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "two challenges for one pair are outstanding on two connections",
+   "predicate": "\\E s \\in Recs, h \\in Hosts, c1, c2 \\in Conns : c1 # c2 /\\ <<s, h, c1>> \\in cnOut /\\ <<s, h, c2>> \\in cnOut",
+   "fixtures": [
+    "credential-reissue-concurrent-two-proofs"
+   ]
+  },
+  {
+   "id": "TC09",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "one pair has two re-issued credentials, and exactly one credential of the pair is live",
+   "predicate": "\\E s \\in Recs, h \\in Hosts : Cardinality({d \\in Creds : d < nextCred /\\ credKind[d] = \"reissue\" /\\ credSubj[d] = s /\\ credHost[d] = h}) = 2 /\\ Cardinality({d \\in Creds : d < nextCred /\\ LiveCred(d) /\\ credSubj[d] = s /\\ credHost[d] = h}) = 1",
+   "fixtures": [
+    "credential-reissue-concurrent-two-proofs"
+   ]
+  },
+  {
+   "id": "TC10",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a challenge is outstanding for a suspended subject",
+   "predicate": "\\E s \\in Recs, h \\in Hosts, c \\in Conns : <<s, h, c>> \\in cnOut /\\ pin[s] = \"suspended\"",
+   "fixtures": [
+    "credential-reissue-refused-while-suspended"
+   ]
+  },
+  {
+   "id": "TC11",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a challenge is outstanding for a retired subject",
+   "predicate": "\\E s \\in Recs, h \\in Hosts, c \\in Conns : <<s, h, c>> \\in cnOut /\\ pin[s] = \"retired\"",
+   "fixtures": [
+    "credential-reissue-fenced-by-retirement"
+   ]
+  },
+  {
+   "id": "TC12",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "restore, then re-issue: a live re-issued credential under the restored pin",
+   "predicate": "\\E d \\in Creds : d < nextCred /\\ credKind[d] = \"reissue\" /\\ LiveCred(d) /\\ pin[credSubj[d]] = \"pinned\" /\\ Cardinality({k \\in Keys : kown[k] = credSubj[d]}) = 2",
+   "fixtures": []
+  },
+  {
+   "id": "TC13",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a second host enrolls under the pinned key; the first host's credential stays live",
+   "predicate": "\\E d1, d2 \\in Creds : d1 # d2 /\\ d1 < nextCred /\\ d2 < nextCred /\\ LiveCred(d1) /\\ LiveCred(d2) /\\ credSubj[d1] = credSubj[d2] /\\ credHost[d1] # credHost[d2] /\\ credKind[d2] = \"host\"",
+   "fixtures": []
+  },
+  {
+   "id": "TC14",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "after a restore the record's own credential is revoked",
+   "predicate": "\\E e \\in Recs : pin[e] = \"pinned\" /\\ recSt[e] = \"committed\" /\\ credSt[recCred[e]] = \"revoked\" /\\ Cardinality({k \\in Keys : kown[k] = e}) = 2",
+   "fixtures": []
+  },
+  {
+   "id": "TC15",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a retry succeeds under the current pin",
+   "predicate": "retPin = \"pinned\"",
+   "fixtures": [
+    "credential-reissue-lost-result-retry"
+   ]
+  },
+  {
+   "id": "TC16",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a re-issued credential's subject is suspended",
+   "predicate": "\\E d \\in Creds : d < nextCred /\\ credKind[d] = \"reissue\" /\\ pin[credSubj[d]] = \"suspended\"",
+   "fixtures": [
+    "credential-reissue-refused-while-suspended"
+   ]
+  },
+  {
+   "id": "TC17",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a re-issued credential's subject is retired",
+   "predicate": "\\E d \\in Creds : d < nextCred /\\ credKind[d] = \"reissue\" /\\ pin[credSubj[d]] = \"retired\"",
+   "fixtures": [
+    "credential-reissue-fenced-by-retirement"
+   ]
+  },
+  {
+   "id": "T16",
+   "config": "EnrollmentRecord",
+   "scenario": "a committed, never-activated record expired and its own credential is revoked",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"expired\" /\\ recCred[e] # 0 /\\ credSt[recCred[e]] = \"revoked\"",
+   "fixtures": [
+    "enrollment-committed-unactivated-expires-at-record-deadline"
+   ]
+  },
+  {
+   "id": "T17",
+   "config": "EnrollmentRecord",
+   "scenario": "the subject of a record that expired after its commit is pinned, with a usable pin and its key claim",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"expired\" /\\ recCred[e] # 0 /\\ pin[e] = \"pinned\" /\\ usable[e] /\\ kown[recKey[e]] = e",
+   "fixtures": [
+    "enrollment-expired-key-reenroll-rejected"
+   ]
+  },
+  {
+   "id": "TC18",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "a poll is outstanding for a record that expired after its commit",
+   "predicate": "\\E e \\in Recs : recSt[e] = \"expired\" /\\ recCred[e] # 0 /\\ stC[e] # None",
+   "fixtures": [
+    "enrollment-status-poll-at-record-deadline-answers-expired"
+   ]
+  },
+  {
+   "id": "TC19",
+   "config": "EnrollmentRecordChannel",
+   "scenario": "an unactivated additional-host credential expires while another host's credential stays live and the pin stays pinned (no re-issuance involved)",
+   "predicate": "\\E c, d \\in Creds : c < nextCred /\\ d < nextCred /\\ credKind[c] = \"host\" /\\ credSt[c] = \"revoked\" /\\ credSubj[c] = credSubj[d] /\\ credKind[d] = \"commit\" /\\ LiveCred(d) /\\ pin[credSubj[c]] = \"pinned\" /\\ \\A x \\in Creds : x < nextCred => credKind[x] # \"reissue\"",
+   "fixtures": [
+    "host-enrollment-expired-unactivated-credential-revoked"
+   ]
+  }
+ ]
+}

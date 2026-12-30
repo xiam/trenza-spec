@@ -1,0 +1,63 @@
+{
+  "id": "identity-revision-retire-absorbing",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "An authority revocation with retire:true retires the subject: the pin is frozen at the accepted epoch with no current key, every credential revoked and every stream retired in the admitting transaction; a later authority rotation is actor_retired, and the subject's own publish is refused at the transport (§17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "revocation",
+      "key_epoch": 3,
+      "publisher": "root",
+      "retire": true,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "retired",
+        "key_epoch": 3,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "retired"
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "rotation",
+      "key_epoch": 4,
+      "publisher": "root",
+      "key": "k4",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "actor_retired",
+        "sequence_consumed": true
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "principal_retired",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

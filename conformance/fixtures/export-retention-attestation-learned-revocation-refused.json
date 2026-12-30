@@ -1,0 +1,122 @@
+{
+  "id": "export-retention-attestation-learned-revocation-refused",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "Negative, learned revocation (PROTOCOL.md §17.2.3). The receiver finalizes leaf-a's attestation, authenticates a record under its key, then finalizes the revoking form of that broker. A later record under the same key is refused origin_conflict (broker_unattested) under the existing §17.2.3 semantics — a revoked broker has no effective attestation — and neither cursor nor checkpoint advances; the record finalized before the revocation keeps its origin facts.",
+  "expected": "reject",
+  "receiver": {
+    "domain": "agg",
+    "now": 0,
+    "authenticate_records": true,
+    "cursors": {},
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01KB0000000000000000000001",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das"
+        ],
+        "known": []
+      },
+      "incarnation": "01KE0000000000000000000001",
+      "pairing_id": "01KP0000000000000000000001",
+      "export_checkpoint": 0
+    }
+  },
+  "steps": [
+    {
+      "kind": "message",
+      "export_seq": 1,
+      "origin_domain": "leaf-a",
+      "origin_seq": 1,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000001",
+        "domain": "leaf-a",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+          "public_key": "G7mjxphNZ6C30lLrdjvmvnwMc2qUzJ6CDFScQ-W_PbU"
+        },
+        "not_before": "2026-10-01T00:00:00Z",
+        "valid_until": "2027-10-01T00:00:00Z",
+        "sig": {
+          "key_id": "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das",
+          "digest": "sha256:eca08f78472d04e5fdf6a4f0ce5def7b4bba1f4485efce40d787ae924ac298a9"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 1
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 2,
+      "origin_domain": "leaf-a",
+      "origin_seq": 2,
+      "broker_time": "2026-10-20T00:00:00Z",
+      "broker_sig": {
+        "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+        "digest": "sha256:6560e7358c7690d18866671557743667e278f70a3e4c657a86861a3acde52bb2"
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 2
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 2
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 3,
+      "origin_domain": "leaf-a",
+      "origin_seq": 3,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000001",
+        "revoked": true,
+        "sig": {
+          "key_id": "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das",
+          "digest": "sha256:0cf09c8d2c008b712ecad89d9cdb9dd96613e4431ed4ee164f3f5db0a467651e"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 3
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 3
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 4,
+      "origin_domain": "leaf-a",
+      "origin_seq": 4,
+      "broker_time": "2026-10-25T00:00:00Z",
+      "broker_sig": {
+        "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+        "digest": "sha256:e67228302851bb01cd77f2cd2cd3836925ad3960fb49c7498692abcb1c9ad605"
+      },
+      "outcome": {
+        "result": "refused",
+        "reason": "origin_conflict",
+        "detail": "broker_unattested"
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 3
+        },
+        "export_checkpoint": 3,
+        "state": "stopped",
+        "stopped_reason": "origin_conflict"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "identity-revision-broker-first-attestation-key-collision",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "An UNATTESTED broker principal's first authority.attestation — its enrollment, key_epoch 1 — names a broker_key another history already binds (k9): the key rule is checked on the first attestation exactly as on a replacement, so it is key_already_enrolled; the broker then enrolls under a fresh key (§17.2, §17.2.3).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "broker",
+    "state": "unattested",
+    "key_epoch": 0,
+    "key": null,
+    "credential": null,
+    "other_keys": [
+      "k9"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "attest",
+      "key": "k9",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "key_already_enrolled",
+        "sequence_consumed": true
+      }
+    },
+    {
+      "kind": "attest",
+      "key": "b1",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 1,
+        "key": "b1",
+        "credentials": "revoked",
+        "streams": "live"
+      }
+    }
+  ]
+}

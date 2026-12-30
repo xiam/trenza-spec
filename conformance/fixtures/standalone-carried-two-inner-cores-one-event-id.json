@@ -1,0 +1,198 @@
+{
+  "id": "standalone-carried-two-inner-cores-one-event-id",
+  "category": "standalone",
+  "shape": "standalone-carried",
+  "expected": "accept",
+  "description": "PROTOCOL.md 4.8 worked case 'Two carriers of different inner events under one inner event_id': the second carrier holds an inner event with the same event_id and another payload, signed by the same key. Minor 3: two inner events, one copy each (TRZ-ENV-066); a reader that groups them by the inner event_id fails. Minor 2: one inner event, deduplicated by its inner event_id, and a conflict, because the two inner cores differ (TRZ-FAM-220; TRZ-ENV-064 keeps the minor-3 rule out of minor 2).",
+  "events": [
+    {
+      "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 2,
+      "type": "standalone.event",
+      "actor": {
+        "kind": "service",
+        "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+      },
+      "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+      "stream_epoch": 1,
+      "producer_seq": 12,
+      "producer_time": "2026-12-02T21:20:00.000Z",
+      "routing": {
+        "scope": "group",
+        "target": {
+          "kind": "group",
+          "id": "ops"
+        }
+      },
+      "content_type": "application/json",
+      "context": {
+        "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+        "service": "backup-relay"
+      },
+      "payload": {
+        "schema": "trenza.event",
+        "schema_major": 1,
+        "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+        "type": "message",
+        "actor": {
+          "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+        },
+        "content_type": "text/plain",
+        "payload": "Nightly backup finished.",
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+          "value": "C57OpJbZwZSjv_OhzFgeUe552jGtoFNotdJEvTpuLzyKOjLuNkSetk1JAB-xWUjy54oK-1YZLrfvCp6bu3XbDQ"
+        }
+      }
+    },
+    {
+      "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3R",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 2,
+      "type": "standalone.event",
+      "actor": {
+        "kind": "service",
+        "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+      },
+      "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+      "stream_epoch": 1,
+      "producer_seq": 13,
+      "producer_time": "2026-12-02T21:20:00.000Z",
+      "routing": {
+        "scope": "group",
+        "target": {
+          "kind": "group",
+          "id": "ops"
+        }
+      },
+      "content_type": "application/json",
+      "context": {
+        "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+        "service": "backup-relay"
+      },
+      "payload": {
+        "schema": "trenza.event",
+        "schema_major": 1,
+        "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+        "type": "message",
+        "actor": {
+          "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+        },
+        "content_type": "text/plain",
+        "payload": "Nightly backup failed.",
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+          "value": "sY83uJGXuaV2JkxYQq2be7Brc9psJAnRyc1BrPSTOYeYBMHEdeREIdbdxIkSgo3S2SYKI3ogyMjA0ORhsjXHAA"
+        }
+      }
+    }
+  ],
+  "outcome": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "full-event",
+        "signature": "unsigned"
+      },
+      {
+        "well_formed": true,
+        "read_as": "full-event",
+        "signature": "unsigned"
+      }
+    ],
+    "order": {
+      "01JB0S0M3N5P7Q9R1S3T5V7W9X": [
+        "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+        "01JB0S5D7F9G1H3J5K7M9N1P3R"
+      ]
+    },
+    "gaps": [],
+    "conflicts": [],
+    "carried": [
+      {
+        "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+        "copies": [
+          0,
+          1
+        ],
+        "conflict": true
+      }
+    ]
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "full-event",
+        "signature": "unsigned",
+        "core": "sha256:9b1e76cf56f5c922c031ba8df236ce8d9595ab8d59e64b1a8a6605f303ba7809"
+      },
+      {
+        "well_formed": true,
+        "read_as": "full-event",
+        "signature": "unsigned",
+        "core": "sha256:a8da53a186bd134d30a981d71457a4b92349d0a822ded9f3632244c7726de292"
+      }
+    ],
+    "cores": {
+      "sha256:9b1e76cf56f5c922c031ba8df236ce8d9595ab8d59e64b1a8a6605f303ba7809": {
+        "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+        "actor": "01JB0S0A2B4C6D8E0F2G4H6J8K",
+        "signature": "unsigned",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      },
+      "sha256:a8da53a186bd134d30a981d71457a4b92349d0a822ded9f3632244c7726de292": {
+        "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3R",
+        "actor": "01JB0S0A2B4C6D8E0F2G4H6J8K",
+        "signature": "unsigned",
+        "copies": [
+          1
+        ],
+        "disposition": "member"
+      }
+    },
+    "streams": {
+      "01JB0S0M3N5P7Q9R1S3T5V7W9X": {
+        "authority": "provisional",
+        "step": 6,
+        "first_author": "01JB0S0A2B4C6D8E0F2G4H6J8K",
+        "member_test": "unauthenticated",
+        "order": [
+          "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+          "01JB0S5D7F9G1H3J5K7M9N1P3R"
+        ],
+        "gaps": [],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": [],
+    "carried": [
+      {
+        "core": "sha256:0e483872215df9919ea541120da1e18a08dbf29df34309685eac22f151a78e6a",
+        "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+        "copies": [
+          0
+        ]
+      },
+      {
+        "core": "sha256:b10b305d41f4d59567f8e84a7dfa26801d2a120fd2710534bfbbc4f5eb5876ec",
+        "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+        "copies": [
+          1
+        ]
+      }
+    ]
+  }
+}

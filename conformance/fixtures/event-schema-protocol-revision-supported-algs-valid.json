@@ -1,0 +1,51 @@
+{
+  "id": "event-schema-protocol-revision-supported-algs-valid",
+  "category": "event-schema",
+  "expected": "accept",
+  "description": "A protocol.revision advertising the domain's supported_algs. This is the negotiation input enrollment refuses a principal key against (alg_unsupported): ed25519 is always present - it is mandatory-to-implement and required for broker and authority keys - and es256 is the optional principal algorithm (PROTOCOL.md 17.2.4, 19).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "input": {
+    "event_id": "01JADZEVPRTC00000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "protocol.revision",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 22,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "supported_majors": [
+        1
+      ],
+      "supported_minors": [
+        0
+      ],
+      "supported_algs": [
+        "ed25519",
+        "es256"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "MMuiW1PCalGXm0YS_yVFlYUW23KIr0A_tleu5emFwYbJYy0pcV99zXYojH__XhZUs2Et-IB5a_eq-lZluxZACg"
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "export-retention-attestation-relayed-origin",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "A relayed origin. The relay agg re-exports leaf-a's records; its export stream carries leaf-a's own authority.attestation (export 2) beside agg's (export 1), and both are permanent there although their classes and horizons have passed. The receiver hub pins leaf-a's authority as well as agg's: it finalizes both attestations, refuses (a probe) a leaf-a record signed by the relay's broker key — the exporter signing a trim is not the origin signing the surviving event — and authenticates the relayed leaf-a record against leaf-a's attestation, not the relay's.",
+  "expected": "transition-valid",
+  "exporter": {
+    "domain": "agg",
+    "broker_id": "01KB0000000000000000000003",
+    "broker_key": "xU5tlCcf8-eS9Y7AMSPTH7CDKPw9Wj5phX-R5jG7weQ",
+    "attestation": {
+      "broker_id": "01KB0000000000000000000003",
+      "domain": "agg",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "xU5tlCcf8-eS9Y7AMSPTH7CDKPw9Wj5phX-R5jG7weQ",
+        "public_key": "9phhVTI2nmbVxWk_Dvo5pWbbY2WP_-bwwGnHj3vYqrg"
+      },
+      "not_before": "2026-10-01T00:00:00Z",
+      "valid_until": "2027-10-01T00:00:00Z",
+      "sig": {
+        "key_id": "-7HP6ymHjyWfQwLMn3TZHQJKG8YUjxZPO6dKZGSMT6Y",
+        "digest": "sha256:4249de4f55a50549d9831a63047ac1941f642f88e1f4db1fea675adede73222d"
+      }
+    },
+    "incarnation": "01KE0000000000000000000001",
+    "now": 3456000,
+    "records": [
+      {
+        "export_seq": 1,
+        "event_id": "01KV0000000000000000000021",
+        "origin_domain": "agg",
+        "origin_seq": 1,
+        "kind": "attestation",
+        "export_state": "exported",
+        "class_expiry": 1728000
+      },
+      {
+        "export_seq": 2,
+        "event_id": "01KV0000000000000000000022",
+        "origin_domain": "leaf-a",
+        "origin_seq": 1,
+        "kind": "attestation",
+        "export_state": "exported",
+        "class_expiry": 1728000
+      },
+      {
+        "export_seq": 3,
+        "event_id": "01KV0000000000000000000023",
+        "origin_domain": "leaf-a",
+        "origin_seq": 2,
+        "kind": "body",
+        "export_state": "exported",
+        "class_expiry": 5184000
+      }
+    ],
+    "peers": {
+      "hub": {
+        "pairing_id": "01KP0000000000000000000001",
+        "authority": {
+          "domain": "hub",
+          "authority_keys": [
+            "jdqMSsZpUNCuhpuIvck8cwgv4bhv4kAHd7RLHXEgNTM"
+          ],
+          "known": []
+        },
+        "ack_floor": 3
+      }
+    }
+  },
+  "receiver": {
+    "domain": "hub",
+    "now": 0,
+    "authenticate_records": true,
+    "cursors": {},
+    "controls": [],
+    "source": {
+      "exporter_domain": "agg",
+      "exporter_broker_id": "01KB0000000000000000000003",
+      "authority": {
+        "domain": "agg",
+        "authority_keys": [
+          "-7HP6ymHjyWfQwLMn3TZHQJKG8YUjxZPO6dKZGSMT6Y"
+        ],
+        "known": []
+      },
+      "incarnation": "01KE0000000000000000000001",
+      "pairing_id": "01KP0000000000000000000001",
+      "export_checkpoint": 0
+    },
+    "origins": {
+      "leaf-a": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das"
+        ],
+        "known": []
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "sweep",
+      "outcome": {
+        "intents": []
+      },
+      "after": {
+        "retained": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 1,
+      "origin_domain": "agg",
+      "origin_seq": 1,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000003",
+        "domain": "agg",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "xU5tlCcf8-eS9Y7AMSPTH7CDKPw9Wj5phX-R5jG7weQ",
+          "public_key": "9phhVTI2nmbVxWk_Dvo5pWbbY2WP_-bwwGnHj3vYqrg"
+        },
+        "not_before": "2026-10-01T00:00:00Z",
+        "valid_until": "2027-10-01T00:00:00Z",
+        "sig": {
+          "key_id": "-7HP6ymHjyWfQwLMn3TZHQJKG8YUjxZPO6dKZGSMT6Y",
+          "digest": "sha256:4249de4f55a50549d9831a63047ac1941f642f88e1f4db1fea675adede73222d"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 1
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 2,
+      "origin_domain": "leaf-a",
+      "origin_seq": 1,
+      "attestation": {
+        "broker_id": "01KB0000000000000000000001",
+        "domain": "leaf-a",
+        "broker_key": {
+          "alg": "ed25519",
+          "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+          "public_key": "G7mjxphNZ6C30lLrdjvmvnwMc2qUzJ6CDFScQ-W_PbU"
+        },
+        "not_before": "2026-10-01T00:00:00Z",
+        "valid_until": "2027-10-01T00:00:00Z",
+        "sig": {
+          "key_id": "hXMh03xdgzCASp8KBG4bfs9OIyR0BKsF1ZcvI7C8das",
+          "digest": "sha256:eca08f78472d04e5fdf6a4f0ce5def7b4bba1f4485efce40d787ae924ac298a9"
+        }
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 2
+      },
+      "after": {
+        "attestations_finalized": {
+          "agg": 1,
+          "leaf-a": 1
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 3,
+      "origin_domain": "leaf-a",
+      "origin_seq": 2,
+      "broker_time": "2026-10-20T00:00:00Z",
+      "broker_sig": {
+        "key_id": "xU5tlCcf8-eS9Y7AMSPTH7CDKPw9Wj5phX-R5jG7weQ",
+        "digest": "sha256:6560e7358c7690d18866671557743667e278f70a3e4c657a86861a3acde52bb2"
+      },
+      "probe": true,
+      "outcome": {
+        "result": "refused",
+        "reason": "origin_conflict",
+        "detail": "broker_unattested"
+      },
+      "after": {
+        "export_checkpoint": 2,
+        "state": "active"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 3,
+      "origin_domain": "leaf-a",
+      "origin_seq": 2,
+      "broker_time": "2026-10-20T00:00:00Z",
+      "broker_sig": {
+        "key_id": "uA4k_ygT71p6jp9HMDxg5ZAbn8eNUUH90r_Jld413sU",
+        "digest": "sha256:6560e7358c7690d18866671557743667e278f70a3e4c657a86861a3acde52bb2"
+      },
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 3
+      },
+      "after": {
+        "cursors": {
+          "agg": 1,
+          "leaf-a": 2
+        },
+        "export_checkpoint": 3
+      }
+    }
+  ]
+}

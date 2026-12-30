@@ -1,0 +1,208 @@
+{
+  "id": "enrollment-root-chain-equivocated-branch-rejected",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "reject",
+  "description": "The client holds root epoch 2 - the root a rotation introduced - and the challenge presents a chain that is signed perfectly and is NOT that history: a DIFFERENT epoch-2 rotation by the same genesis root, then an epoch-3 successor of it. Every link verifies from its predecessor and the chain ends above the epoch the client holds, so neither the chain walk nor the rollback rule catches it. The anchor is a PAIR, so the chain must CONTAIN it - a link at the held key_epoch introducing exactly the held root. Two epoch-2 rotations by one root is equivocation, and a client that already committed to one of them never crosses to the other (PROTOCOL.md 17.2.1, client anchor state; 17.2.3).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "loopback",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "candidate": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    },
+    "new_root": {
+      "alg": "ed25519",
+      "key_id": "38mvwEkONy-tIvT9RFOIv0KY5_7OecYzJcTzeT8_zkI",
+      "public_key": "vjtPldHYddcd0vrPbF5NpXwaLHnerZ4fxcO1wd5UwCI"
+    },
+    "next_root": {
+      "alg": "ed25519",
+      "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+      "public_key": "3X6E0BCu0opBbpKPUMTAmsD5So9bNGVIFovdthzbcmM"
+    },
+    "branch_root": {
+      "alg": "ed25519",
+      "key_id": "iZrffdtyujd7X0d7-TeNMY-uQh-XRxj-HJm8AeB_ueE",
+      "public_key": "UnJQCBvc3C6BAey9T241NucNFL6R9FFScya5fQ3iDlE"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollToken",
+      "body": {
+        "v": 1,
+        "token_id": "01JADZTKNA0000000000000000",
+        "issuer": {
+          "alg": "ed25519",
+          "key_id": "iZrffdtyujd7X0d7-TeNMY-uQh-XRxj-HJm8AeB_ueE",
+          "public_key": "UnJQCBvc3C6BAey9T241NucNFL6R9FFScya5fQ3iDlE"
+        },
+        "audience": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "allowed_kinds": [
+          "agent"
+        ],
+        "max_uses": 1,
+        "expires_at": "2026-10-01T00:00:00.000Z",
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "binding": {
+          "alg": "ed25519",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "iZrffdtyujd7X0d7-TeNMY-uQh-XRxj-HJm8AeB_ueE",
+          "value": "rmJ38-ZZLG0RaklTxNgvy9Hq6xUsFreiqIarIw4D_deRLzdez6p4KWXuLzPSH6mlftB-7OyDJUps2P06T7X_DQ"
+        }
+      }
+    },
+    {
+      "name": "EnrollRequest",
+      "body": {
+        "actor_kind": "agent",
+        "key": {
+          "alg": "ed25519",
+          "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+          "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+        },
+        "nonce_c": "H10B1Bd8b1HHt8qZ9Z1Mug",
+        "requested_at": "2026-09-07T12:00:00.000Z",
+        "token": {
+          "v": 1,
+          "token_id": "01JADZTKNA0000000000000000",
+          "issuer": {
+            "alg": "ed25519",
+            "key_id": "iZrffdtyujd7X0d7-TeNMY-uQh-XRxj-HJm8AeB_ueE",
+            "public_key": "UnJQCBvc3C6BAey9T241NucNFL6R9FFScya5fQ3iDlE"
+          },
+          "audience": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "allowed_kinds": [
+            "agent"
+          ],
+          "max_uses": 1,
+          "expires_at": "2026-10-01T00:00:00.000Z",
+          "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+          "binding": {
+            "alg": "ed25519",
+            "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+          },
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "iZrffdtyujd7X0d7-TeNMY-uQh-XRxj-HJm8AeB_ueE",
+            "value": "rmJ38-ZZLG0RaklTxNgvy9Hq6xUsFreiqIarIw4D_deRLzdez6p4KWXuLzPSH6mlftB-7OyDJUps2P06T7X_DQ"
+          }
+        }
+      }
+    },
+    {
+      "name": "EnrollChallenge",
+      "body": {
+        "enrollment_id": "01JADZENRA0000000000000000",
+        "nonce_c": "H10B1Bd8b1HHt8qZ9Z1Mug",
+        "nonce_b": "fQ8QErbsU5djD6J4EW8KVg",
+        "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+        "broker_time": "2026-09-07T12:00:05.000Z",
+        "broker_attestation": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+            "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+          },
+          "domain": "LEAF-A",
+          "not_before": "2026-09-01T00:00:00.000Z",
+          "valid_until": "2026-12-01T00:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "iZrffdtyujd7X0d7-TeNMY-uQh-XRxj-HJm8AeB_ueE",
+            "value": "5HvvpYsLVArqRufPVdMcaavmOXwAGB5cAstEomspI3MEBnhjMQGqCxDxAr463qFJaRBiKy_9XO3bIc2mIIldBg"
+          }
+        },
+        "attestation_status": {
+          "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+          "attestation_digest": "bQcluF2CHKw_E7PC1a8Deoqn1gBfppIoWBp2Ob9zs6c",
+          "root_epoch": 3,
+          "revoked": false,
+          "issued_at": "2026-09-07T09:00:00.000Z",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "iZrffdtyujd7X0d7-TeNMY-uQh-XRxj-HJm8AeB_ueE",
+            "value": "iEhVL4_2c7nnS8shM_uy39NMXh7U9MTaVHh3c256xZAvB69XGtuVUSZiVFgGpCNsKAytRNzqobrUscqim6IeCg"
+          }
+        },
+        "root_chain": [
+          {
+            "actor_id": "01JADZATHRTY00000000000000",
+            "key_epoch": 2,
+            "authority": "self",
+            "new_key": {
+              "alg": "ed25519",
+              "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+              "public_key": "3X6E0BCu0opBbpKPUMTAmsD5So9bNGVIFovdthzbcmM"
+            },
+            "grace_until": "2026-09-01T00:00:00.000Z",
+            "sig": {
+              "alg": "ed25519",
+              "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+              "value": "GHC3kgdPIzLgj0-aovzm7uE6SKv-WS4ZtMsfIhqY7F4TgbpsSVIksfsdbX7vID6V-YLyRr0PDp8I6d1Bu_2LDw"
+            }
+          },
+          {
+            "actor_id": "01JADZATHRTY00000000000000",
+            "key_epoch": 3,
+            "authority": "self",
+            "new_key": {
+              "alg": "ed25519",
+              "key_id": "iZrffdtyujd7X0d7-TeNMY-uQh-XRxj-HJm8AeB_ueE",
+              "public_key": "UnJQCBvc3C6BAey9T241NucNFL6R9FFScya5fQ3iDlE"
+            },
+            "grace_until": "2026-09-01T00:00:00.000Z",
+            "sig": {
+              "alg": "ed25519",
+              "key_id": "9SG6kEU0SycrZQ5N2_bmeYZ-Jwnmo6ip0kLtQFnzKVM",
+              "value": "vGuTH7pp_eUBmbpxXEuRsku7bV-MzPWgh0geisGeD40eJ5XG5FV2TZUXefHqvhbMTAsQfgoskigrQuhfriKcBg"
+            }
+          }
+        ],
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "policy": {
+          "allowed_algs": [
+            "ed25519",
+            "es256"
+          ],
+          "token_required": false,
+          "approval_required": false
+        },
+        "expires_at": "2026-09-07T12:05:00.000Z",
+        "broker_sig": {
+          "alg": "ed25519",
+          "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+          "value": "N8zfjFb8rnplMju6Pn2_yUg4qI8vcEnxzGxB5kfIb7AIUBrFpGloFPk4uazg-7JZaEGvBmFyXeB6WVjMP4idCw"
+        }
+      }
+    }
+  ],
+  "reject_reason": "broker_unanchored",
+  "client_abort": true,
+  "states": [
+    "challenged"
+  ],
+  "credentials_before": [],
+  "credentials_after": [],
+  "client_anchor_epoch": 2,
+  "client_current_root": "new_root"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "event-schema-authority-event-attestation-revoked",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "The same event from a broker whose attestation has been REVOKED. Revocation is the artifact form {broker_id, revoked: true}: the broker principal keeps its identity but holds no authority, so it can enrol nobody (PROTOCOL.md 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "authority_invalid",
+  "authority_actor_id": "01JADZATHRTY00000000000000",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "attestations": [
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "bukRdHDOfnCZjeDjey2RJFERjkZMig4sj45-TISYLgwJvRH5auYqhZ7hGxnZpRyjYVrhGoMFr4MvgtpjuN8xDQ"
+      }
+    },
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "revoked": true,
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "TuDxB5PL5nkHeGUORiL2pkEhaza4dQdJu23HmSjJXJP_SAuQwArPfZC0bokeukZRAouzR0vH3jbgZPI1Eos8CA"
+      }
+    }
+  ],
+  "input": {
+    "event_id": "01JADZEVDECRV0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "enrollment.decision",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZBRKRAKM4P6R8S0V2W4XT"
+    },
+    "stream_id": "01JADZSTRMBRKR000000000000",
+    "stream_epoch": 1,
+    "producer_seq": 8,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-broker"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "enrollment_id": "01JADZENRA0000000000000000",
+      "decision": "approve",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "delegation": [
+        "device"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "value": "InsuPdKd9Cx17QsJViQv7kTpyZZJaN3XaRsJK1-VecVVO279jPJ_LvpvfpzUrW4b2HfZ1OGlxtrIu0SNkKzkAg"
+    }
+  }
+}

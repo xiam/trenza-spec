@@ -1,0 +1,52 @@
+{
+  "id": "event-schema-identity-revision-grace-on-ordinary-rotation",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "An ordinary principal rotation that carries grace_until. Only the ROOT rotation has a grace deadline and an inner sig: on any other revision they are malformed, because nothing downstream would know which key the deadline governs (PROTOCOL.md 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "root_rotation_form_invalid",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZEVREVGR0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "identity.revision",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 16,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "key_epoch": 2,
+      "authority": "enrollment",
+      "new_key": {
+        "alg": "ed25519",
+        "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+        "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+      },
+      "grace_until": "2026-10-01T00:00:00.000Z"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "2x2D74OdLFKYAQfeRY4z4CFkhYLgtlMXOSmRY3SQeqyfzoOLKlpV97-ENjo40LB42t32CUAi65sTUYGoUMyIAA"
+    }
+  }
+}

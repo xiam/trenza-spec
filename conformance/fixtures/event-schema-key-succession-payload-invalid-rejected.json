@@ -1,0 +1,35 @@
+{
+  "id": "event-schema-key-succession-payload-invalid-rejected",
+  "category": "event-schema",
+  "expected": "reject",
+  "reject_reason": "key_succession_payload_invalid",
+  "grammar_reject": true,
+  "description": "A full key.succession at schema_minor 3 whose payload has only from, without to or next_key_id: the broker checks the payload schema of the catalog of minor 3 (TRZ-FAM-250, TRZ-FAM-240) and refuses the event. The specification names no wire code for this refusal, so the harness self-attests the fixture for a claim of schema_minor 3 or more (conformance.md, \"No wire code\"). For a lower claim, the expected result is type_not_allowed_for_kind.",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8K53",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 3,
+    "type": "key.succession",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-12-23T12:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "envelope-on-behalf-of-uri-valid",
+  "category": "envelope",
+  "expected": "accept",
+  "description": "on_behalf_of.id may be an absolute URI per RFC 3986 for an external party (PROTOCOL.md 4.3; event-schemas.md): a bridge service acting on behalf of an external human names them by an https URI. The URI has a valid scheme, no fragment, and well-formed characters.",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TC1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCAKM4P6R8S0V2W4X2"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "chat-bridge"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "text/markdown",
+    "payload": "hello from the bridge",
+    "on_behalf_of": {
+      "kind": "human",
+      "id": "https://hub.example.test/users/jose"
+    }
+  }
+}

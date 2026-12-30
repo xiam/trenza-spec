@@ -1,0 +1,60 @@
+{
+  "id": "export-retention-unexplained-hole-never-accepted",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "No evidence, no skip: an accept-gap while the source is export_gap_pending (no verified trim covers the hole) is refused gap_not_explained; a v1.0 peer without control support stays stopped the same way (PROTOCOL.md §14.5; REFERENCE.md §14.6 rules A and V).",
+  "expected": "reject",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "leaf-a": 3
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01JB000000000000000000000B",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 3
+    }
+  },
+  "steps": [
+    {
+      "kind": "message",
+      "export_seq": 5,
+      "origin_domain": "leaf-a",
+      "origin_seq": 5,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap_pending"
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT000000000000000000004Q"
+      ],
+      "operator": "ops@agg",
+      "note": "guess",
+      "outcome": {
+        "result": "refused",
+        "reason": "gap_not_explained"
+      },
+      "after": {
+        "export_checkpoint": 3,
+        "cursors": {
+          "leaf-a": 3
+        },
+        "state": "stopped"
+      }
+    }
+  ]
+}

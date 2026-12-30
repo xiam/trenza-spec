@@ -1,0 +1,36 @@
+{
+  "id": "envelope-on-behalf-of-uri-bad-percent-rejected",
+  "category": "envelope",
+  "expected": "reject",
+  "reject_reason": "on_behalf_of_id_invalid",
+  "grammar_reject": true,
+  "description": "on_behalf_of.id must be a ULID or an RFC 3986 absolute-URI (PROTOCOL.md 4.3; event-schemas.md). A percent-escape must be `%` followed by two hex digits, so `x:%ZZ` is rejected — it is neither a ULID nor a valid absolute-URI.",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TC3",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCAKM4P6R8S0V2W4X2"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "chat-bridge"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "text/markdown",
+    "payload": "hi",
+    "on_behalf_of": {
+      "kind": "human",
+      "id": "x:%ZZ"
+    }
+  }
+}

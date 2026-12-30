@@ -1,0 +1,138 @@
+{
+  "id": "ingress-data-float-canonicalized",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "accept",
+  "description": "JCS here is RFC 8785 IN FULL, because data is arbitrary JSON: numbers are serialized as ECMAScript renders them (1.0 is 1, -0.0 is 0, 2e-3 is 0.002, 1e21 is 1e+21) and object members sort by UTF-16 code units, so a non-BMP key sorts by its surrogate pair. The retry therefore writes 1.00 and -0 for the same two numbers and is an EXACT retry: the digest is over the canonical form, not the spelling. A validator using Python's json.dumps would hash the two arrivals differently and answer 409 (PROTOCOL.md 15.3, retry identity).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "outbox_capacity": 8,
+  "arrivals": [
+    {
+      "request": {
+        "content_type": "application/cloudevents+json",
+        "body": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-float1",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "time": "2026-09-07T09:14:02.120Z",
+          "datacontenttype": "application/json",
+          "data": {
+            "one": 1.0,
+            "negzero": -0.0,
+            "milli": 0.002,
+            "big": 1e+21,
+            "😀": "grin",
+            "￿": "noncharacter"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "event_id": "01JADZEVTFT01K4P6R8S0V2W4X",
+          "status": "admitted",
+          "queued_at": "2026-09-07T09:14:02.480Z"
+        }
+      },
+      "admitted": [
+        {
+          "event_id": "01JADZEVTFT01K4P6R8S0V2W4X",
+          "schema": "trenza.event",
+          "schema_major": 1,
+          "schema_minor": 0,
+          "type": "external.fact",
+          "actor": {
+            "kind": "service",
+            "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+          },
+          "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+          "stream_epoch": 1,
+          "producer_seq": 2,
+          "producer_time": "2026-09-07T09:14:02.120Z",
+          "subject": "example/event-store#1284",
+          "context": {
+            "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+            "service": "gitlab-bridge",
+            "service_version": "2026.09",
+            "source_policy": "gitlab-hooks",
+            "time_source": "source",
+            "external_type": "com.gitlab.pipeline.success",
+            "data_content_type": "application/json"
+          },
+          "routing": {
+            "scope": "domain"
+          },
+          "content_type": "application/cloudevents+json",
+          "payload": {
+            "specversion": "1.0",
+            "id": "gl-pipeline-float1",
+            "source": "https://hooks.example.test/hooks/gitlab",
+            "type": "com.gitlab.pipeline.success",
+            "subject": "example/event-store#1284",
+            "time": "2026-09-07T09:14:02.120Z",
+            "datacontenttype": "application/json",
+            "data": {
+              "one": 1.0,
+              "negzero": -0.0,
+              "milli": 0.002,
+              "big": 1e+21,
+              "😀": "grin",
+              "￿": "noncharacter"
+            }
+          },
+          "on_behalf_of": {
+            "kind": "service",
+            "id": "https://hooks.example.test/hooks/gitlab"
+          }
+        }
+      ]
+    },
+    {
+      "request": {
+        "content_type": "application/cloudevents+json",
+        "body": {
+          "specversion": "1.0",
+          "id": "gl-pipeline-float1",
+          "source": "https://hooks.example.test/hooks/gitlab",
+          "type": "com.gitlab.pipeline.success",
+          "subject": "example/event-store#1284",
+          "time": "2026-09-07T09:14:02.120Z",
+          "datacontenttype": "application/json",
+          "data": {
+            "one": 1.00,
+            "negzero": -0,
+            "milli": 0.002,
+            "big": 1e+21,
+            "😀": "grin",
+            "￿": "noncharacter"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "event_id": "01JADZEVTFT01K4P6R8S0V2W4X",
+          "status": "replayed",
+          "queued_at": "2026-09-07T09:14:02.480Z"
+        }
+      }
+    }
+  ]
+}

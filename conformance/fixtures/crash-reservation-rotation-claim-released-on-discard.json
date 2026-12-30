@@ -1,0 +1,64 @@
+{
+  "id": "crash-reservation-rotation-claim-released-on-discard",
+  "category": "crash-recovery",
+  "shape": "reservation-recovery",
+  "expected": "transition-valid",
+  "description": "The same reserved rotation to k3, but the broker crashed BEFORE the append: no record at the reserved position. The restart barrier discards the reservation — no tombstone, no row, the cursor left at (3, 7) — and changes key_ownership by exactly one row: the claim on k3 (source reserved) is DELETED - the key was never pinned - so the table holds k1 and k2 exactly as before and k3 is free again. The client's retry is a fresh admission that re-claims k3, or meets key_already_enrolled if another writer took it meanwhile — the one deletion key_ownership ever sees (REFERENCE.md 9.2 step 7, 9.3 key_ownership; PROTOCOL.md 9, 17.2). The pin projection of the same barrier is the identity-revision-reservation-lost-append-discarded trace.",
+  "reservation": {
+    "event_id": "01JADZEVT0RESERVE000000005",
+    "stream_epoch": 3,
+    "producer_seq": 8,
+    "forecast_origin_seq": 1207,
+    "recipients": [
+      {
+        "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    ],
+    "entitled_at_watermark": 41,
+    "claimed_key": "k3"
+  },
+  "cursor_before": {
+    "stream_epoch": 3,
+    "producer_seq": 7
+  },
+  "key_ownership_before": [
+    {
+      "key": "k1",
+      "source": "pinned"
+    },
+    {
+      "key": "k2",
+      "source": "pinned"
+    },
+    {
+      "key": "k3",
+      "source": "reserved"
+    }
+  ],
+  "log_has_record": false,
+  "membership_at_restart": [
+    {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    }
+  ],
+  "after": {
+    "finalized": false,
+    "reservation_present": false,
+    "tombstone": null,
+    "registry_cursor": {
+      "stream_epoch": 3,
+      "producer_seq": 7
+    },
+    "key_ownership": [
+      {
+        "key": "k1",
+        "source": "pinned"
+      },
+      {
+        "key": "k2",
+        "source": "pinned"
+      }
+    ],
+    "entitlement_rows": []
+  }
+}

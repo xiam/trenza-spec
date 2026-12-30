@@ -1,0 +1,9 @@
+{
+  "id": "broadcast-open-domain-scope-level",
+  "category": "broadcast-fanout",
+  "description": "A domain broadcast with non-enumerable membership is tracked at scope level and does not promise per-recipient 'processed' (SPECS.md 6.2).",
+  "expected": "accept",
+  "routing": {"scope": "domain"},
+  "membership_enumerable": false,
+  "tracking_level": "scope"
+}

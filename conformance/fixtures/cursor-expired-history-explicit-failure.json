@@ -1,0 +1,9 @@
+{
+  "id": "cursor-expired-history-explicit-failure",
+  "category": "cursor-gap",
+  "description": "A cursor requesting history that has expired must fail explicitly with a typed history_expired error naming the missing range; silent gaps are unacceptable (SPECS.md 13.3).",
+  "expected": "gap-detected",
+  "error": "history_expired",
+  "requested_range": {"from_broker_seq": 10, "to_broker_seq": 50},
+  "earliest_retained_broker_seq": 400
+}

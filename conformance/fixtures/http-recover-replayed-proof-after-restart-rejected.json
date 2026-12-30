@@ -1,0 +1,81 @@
+{
+  "id": "http-recover-replayed-proof-after-restart-rejected",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "reject",
+  "description": "The wrong recovery of a lost EnrollResult: the connection closes with the result undelivered, and the client re-sends the spent EnrollProof on a new connection. The broker answers 403 session_mismatch and yields nothing; the recovery is a status exchange, never the proof again (HTTP-BINDING.md 9.7).",
+  "requirements": [
+    "TRZ-HTTP-096",
+    "TRZ-HTTP-098",
+    "TRZ-BIND-025"
+  ],
+  "transcript": "enrollment-replayed-proof-after-restart-session-mismatch",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "lost": "connection-closed"
+    },
+    {
+      "request": {
+        "conn": "c2",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "session_mismatch"
+        }
+      }
+    }
+  ]
+}

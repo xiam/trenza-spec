@@ -1,0 +1,107 @@
+{
+  "id": "http-submit-replay-after-revocation-fenced",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "reject",
+  "description": "The event (3, 18) was accepted; the credential was then revoked. A repeat of the identical submission with that credential is refused by the fence, 403 credential_revoked; it is not answered with the stored outcome, because an exact replay never bypasses the fence (HTTP-BINDING.md 5.4, 6.5; PROTOCOL.md 9).",
+  "requirements": [
+    "TRZ-HTTP-033",
+    "TRZ-HTTP-034"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "content_encodings": [
+      "identity"
+    ],
+    "log_last_origin_seq": 4210
+  },
+  "credentials": {
+    "a-revoked": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "revoked",
+      "principal_state": "pinned",
+      "key_record": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "public_key": "TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      }
+    }
+  },
+  "registry": [
+    {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "store_label": "default",
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "last_epoch": 3,
+      "last_seq": 18
+    }
+  ],
+  "acceptance_index": [
+    {
+      "envelope": "e",
+      "result": "accepted",
+      "origin_seq": 4199,
+      "broker_time": "2026-12-02T17:51:02.004Z"
+    }
+  ],
+  "envelopes": {
+    "e": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V20",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 18,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "text/markdown",
+      "payload": "hello"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/events",
+        "headers": {
+          "Authorization": "Bearer {{credential:a-revoked}}",
+          "Content-Type": "application/json"
+        },
+        "envelope": "e"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "credential_revoked",
+          "phase": "A"
+        }
+      }
+    }
+  ]
+}

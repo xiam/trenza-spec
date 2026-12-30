@@ -1,0 +1,454 @@
+{
+  "id": "http-query-readable-entries-paged",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "accept",
+  "description": "A query returns only the readable entries — the events the principal produced and those it holds a delivery row for — in ascending recv_seq, at most limit per page, with more and an opaque next_cursor; the cursor resumes the scan, and the last page still returns a cursor for newer entries. Entry 3, addressed to another principal, is never returned (HTTP-BINDING.md 8.5).",
+  "requirements": [
+    "TRZ-HTTP-129",
+    "TRZ-HTTP-130",
+    "TRZ-HTTP-131",
+    "TRZ-HTTP-132"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "delivery": {
+      "now": "2026-12-02T18:10:00.000Z",
+      "ack_wait_seconds": 30,
+      "max_deliver": 5,
+      "fetch_retry_horizon_seconds": 600,
+      "replay_horizon_seconds": 86400,
+      "max_clock_skew_seconds": 60
+    },
+    "history_floor_recv_seq": 4200
+  },
+  "credentials": {
+    "r-h1": {
+      "actor_id": "01JADZRCPTAKM4P6R8S0V2W4XA",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "active",
+      "principal_state": "pinned"
+    }
+  },
+  "envelopes": {
+    "q1": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V01",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 18,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "direct",
+        "target": {
+          "kind": "actor",
+          "id": "01JADZRCPTAKM4P6R8S0V2W4XA"
+        }
+      },
+      "content_type": "text/markdown",
+      "payload": "hello 1",
+      "origin_domain": "leaf-a",
+      "origin_seq": 4201,
+      "broker_time": "2026-12-02T18:01:00.000Z",
+      "recv_seq": 4201
+    },
+    "q2": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V02",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 19,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "direct",
+        "target": {
+          "kind": "actor",
+          "id": "01JADZRCPTAKM4P6R8S0V2W4XA"
+        }
+      },
+      "content_type": "text/markdown",
+      "payload": "hello 2",
+      "origin_domain": "leaf-a",
+      "origin_seq": 4202,
+      "broker_time": "2026-12-02T18:02:00.000Z",
+      "recv_seq": 4202
+    },
+    "q4": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V04",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 21,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "direct",
+        "target": {
+          "kind": "actor",
+          "id": "01JADZRCPTAKM4P6R8S0V2W4XA"
+        }
+      },
+      "content_type": "text/markdown",
+      "payload": "hello 4",
+      "origin_domain": "leaf-a",
+      "origin_seq": 4204,
+      "broker_time": "2026-12-02T18:04:00.000Z",
+      "recv_seq": 4204
+    }
+  },
+  "deliveries": [
+    {
+      "event": "q1",
+      "recipient": {
+        "principal": "01JADZRCPTAKM4P6R8S0V2W4XA"
+      },
+      "recv_seq": 4201,
+      "state": "processed",
+      "attempt": 1
+    },
+    {
+      "event": "q2",
+      "recipient": {
+        "principal": "01JADZRCPTAKM4P6R8S0V2W4XA"
+      },
+      "recv_seq": 4202,
+      "state": "processed",
+      "attempt": 1
+    },
+    {
+      "event": "q4",
+      "recipient": {
+        "principal": "01JADZRCPTAKM4P6R8S0V2W4XA"
+      },
+      "recv_seq": 4204,
+      "state": "entitled"
+    }
+  ],
+  "projection": [
+    {
+      "detail": "envelope",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V01",
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 18,
+      "core_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+      "origin_seq": 4201,
+      "broker_time": "2026-12-02T18:01:00.000Z",
+      "origin_domain": "leaf-a",
+      "recv_seq": 4201,
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+      "actor_kind": "agent",
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "type": "message",
+      "content_type": "text/markdown",
+      "routing_scope": "direct",
+      "routing_target": {
+        "kind": "actor",
+        "id": "01JADZRCPTAKM4P6R8S0V2W4XA"
+      },
+      "producer_label": "claude",
+      "subject": "deploy-7"
+    },
+    {
+      "detail": "envelope",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V02",
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 19,
+      "core_digest": "sha256:0202020202020202020202020202020202020202020202020202020202020202",
+      "origin_seq": 4202,
+      "broker_time": "2026-12-02T18:02:00.000Z",
+      "origin_domain": "leaf-a",
+      "recv_seq": 4202,
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+      "actor_kind": "agent",
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "type": "message",
+      "content_type": "text/markdown",
+      "routing_scope": "direct",
+      "routing_target": {
+        "kind": "actor",
+        "id": "01JADZRCPTAKM4P6R8S0V2W4XA"
+      },
+      "producer_label": "claude",
+      "subject": "deploy-7"
+    },
+    {
+      "detail": "envelope",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V03",
+      "stream_id": "01JADZSTRMRKM4P6R8S0V2W4XZ",
+      "stream_epoch": 3,
+      "producer_seq": 20,
+      "core_digest": "sha256:0303030303030303030303030303030303030303030303030303030303030303",
+      "origin_seq": 4203,
+      "broker_time": "2026-12-02T18:03:00.000Z",
+      "origin_domain": "leaf-a",
+      "recv_seq": 4203,
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+      "actor_kind": "agent",
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "type": "message",
+      "content_type": "text/markdown",
+      "routing_scope": "direct",
+      "routing_target": {
+        "kind": "actor",
+        "id": "01JADZ0THRAKM4P6R8S0V2W4XB"
+      },
+      "producer_label": "claude",
+      "subject": "deploy-7"
+    },
+    {
+      "detail": "body-less",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V04",
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 21,
+      "core_digest": "sha256:0404040404040404040404040404040404040404040404040404040404040404",
+      "origin_seq": 4204,
+      "broker_time": "2026-12-02T18:04:00.000Z",
+      "origin_domain": "leaf-a",
+      "recv_seq": 4204,
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STPKM4P6R8S0V2W4XP"
+    },
+    {
+      "detail": "envelope",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V05",
+      "stream_id": "01JADZSTRMRKM4P6R8S0V2W4XZ",
+      "stream_epoch": 3,
+      "producer_seq": 22,
+      "core_digest": "sha256:0505050505050505050505050505050505050505050505050505050505050505",
+      "origin_seq": 4205,
+      "broker_time": "2026-12-02T18:05:00.000Z",
+      "origin_domain": "leaf-a",
+      "recv_seq": 4205,
+      "actor_id": "01JADZRCPTAKM4P6R8S0V2W4XA",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "actor_kind": "agent",
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "type": "message",
+      "content_type": "text/markdown",
+      "routing_scope": "direct",
+      "routing_target": {
+        "kind": "actor",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "producer_label": "claude",
+      "subject": "deploy-7"
+    }
+  ],
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/query",
+        "headers": {
+          "Authorization": "Bearer {{credential:r-h1}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "limit": 2
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "entries": [
+            {
+              "detail": "envelope",
+              "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V01",
+              "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+              "stream_epoch": 3,
+              "producer_seq": 18,
+              "core_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101",
+              "origin_seq": 4201,
+              "broker_time": "2026-12-02T18:01:00.000Z",
+              "origin_domain": "leaf-a",
+              "recv_seq": 4201,
+              "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+              "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+              "actor_kind": "agent",
+              "producer_time": "2026-12-02T18:04:10.000Z",
+              "type": "message",
+              "content_type": "text/markdown",
+              "routing_scope": "direct",
+              "routing_target": {
+                "kind": "actor",
+                "id": "01JADZRCPTAKM4P6R8S0V2W4XA"
+              },
+              "producer_label": "claude",
+              "subject": "deploy-7"
+            },
+            {
+              "detail": "envelope",
+              "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V02",
+              "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+              "stream_epoch": 3,
+              "producer_seq": 19,
+              "core_digest": "sha256:0202020202020202020202020202020202020202020202020202020202020202",
+              "origin_seq": 4202,
+              "broker_time": "2026-12-02T18:02:00.000Z",
+              "origin_domain": "leaf-a",
+              "recv_seq": 4202,
+              "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+              "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+              "actor_kind": "agent",
+              "producer_time": "2026-12-02T18:04:10.000Z",
+              "type": "message",
+              "content_type": "text/markdown",
+              "routing_scope": "direct",
+              "routing_target": {
+                "kind": "actor",
+                "id": "01JADZRCPTAKM4P6R8S0V2W4XA"
+              },
+              "producer_label": "claude",
+              "subject": "deploy-7"
+            }
+          ],
+          "next_cursor": "{{cursor:c1}}",
+          "more": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/query",
+        "headers": {
+          "Authorization": "Bearer {{credential:r-h1}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "cursor": "{{cursor:c1}}",
+          "limit": 2
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "entries": [
+            {
+              "detail": "body-less",
+              "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V04",
+              "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+              "stream_epoch": 3,
+              "producer_seq": 21,
+              "core_digest": "sha256:0404040404040404040404040404040404040404040404040404040404040404",
+              "origin_seq": 4204,
+              "broker_time": "2026-12-02T18:04:00.000Z",
+              "origin_domain": "leaf-a",
+              "recv_seq": 4204,
+              "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+              "host_id": "01JADZH0STPKM4P6R8S0V2W4XP"
+            },
+            {
+              "detail": "envelope",
+              "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V05",
+              "stream_id": "01JADZSTRMRKM4P6R8S0V2W4XZ",
+              "stream_epoch": 3,
+              "producer_seq": 22,
+              "core_digest": "sha256:0505050505050505050505050505050505050505050505050505050505050505",
+              "origin_seq": 4205,
+              "broker_time": "2026-12-02T18:05:00.000Z",
+              "origin_domain": "leaf-a",
+              "recv_seq": 4205,
+              "actor_id": "01JADZRCPTAKM4P6R8S0V2W4XA",
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "actor_kind": "agent",
+              "producer_time": "2026-12-02T18:04:10.000Z",
+              "type": "message",
+              "content_type": "text/markdown",
+              "routing_scope": "direct",
+              "routing_target": {
+                "kind": "actor",
+                "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+              },
+              "producer_label": "claude",
+              "subject": "deploy-7"
+            }
+          ],
+          "next_cursor": "{{cursor:c2}}",
+          "more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/query",
+        "headers": {
+          "Authorization": "Bearer {{credential:r-h1}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "cursor": "{{cursor:c2}}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "entries": [],
+          "next_cursor": "{{cursor:c3}}",
+          "more": false
+        }
+      }
+    }
+  ]
+}

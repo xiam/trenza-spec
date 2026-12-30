@@ -1,0 +1,86 @@
+{
+  "id": "standalone-carriage-inner-external-fact-refused",
+  "category": "standalone",
+  "shape": "standalone-carriage",
+  "expected": "reject",
+  "description": "A valid external.fact as the inner event: inner_event_exchange_only (row 4, TRZ-FAM-227).",
+  "reject_reason": "inner_event_exchange_only",
+  "input": {
+    "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 2,
+    "type": "standalone.event",
+    "actor": {
+      "kind": "service",
+      "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+    },
+    "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-12-02T21:20:00.000Z",
+    "routing": {
+      "scope": "group",
+      "target": {
+        "kind": "group",
+        "id": "ops"
+      }
+    },
+    "content_type": "application/json",
+    "context": {
+      "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+      "service": "backup-relay"
+    },
+    "payload": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB6",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "external.fact",
+      "actor": {
+        "kind": "service",
+        "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+      },
+      "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+      "stream_epoch": 1,
+      "producer_seq": 2,
+      "producer_time": "2026-09-07T09:14:02.120Z",
+      "subject": "example/event-store#1284",
+      "context": {
+        "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+        "service": "gitlab-bridge",
+        "service_version": "2026.09",
+        "source_policy": "gitlab-hooks",
+        "time_source": "source",
+        "external_type": "com.gitlab.pipeline.success",
+        "data_content_type": "application/json"
+      },
+      "routing": {
+        "scope": "domain"
+      },
+      "content_type": "application/cloudevents+json",
+      "payload": {
+        "specversion": "1.0",
+        "id": "gh-evt-8f3",
+        "source": "https://hooks.example.test/hooks/gitlab",
+        "type": "com.gitlab.pipeline.success",
+        "subject": "example/event-store#1284",
+        "time": "2026-09-07T09:14:02.120Z",
+        "datacontenttype": "application/json",
+        "data": {
+          "project": "example/event-store",
+          "pipeline_id": 1284,
+          "ref": "main",
+          "status": "success"
+        }
+      },
+      "on_behalf_of": {
+        "kind": "service",
+        "id": "https://hooks.example.test/hooks/gitlab"
+      }
+    }
+  },
+  "outcome": {
+    "inner_signature": "unsigned"
+  }
+}

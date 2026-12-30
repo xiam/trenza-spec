@@ -1,0 +1,65 @@
+{
+  "id": "export-retention-control-lag-horizon",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "A hole without evidence. The receiver stops export_gap_pending at t=5000; one second before control_lag_horizon (3599 s) it is still pending; at exactly 3600 s it faults export_hole_unexplained — operator-visible, and no cursor or checkpoint moves (REFERENCE.md §14.6, §18.3; REFERENCE.md §14.6 rule H).",
+  "expected": "gap-detected",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "leaf-a": 3
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01JB000000000000000000000B",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 3
+    }
+  },
+  "steps": [
+    {
+      "kind": "message",
+      "export_seq": 5,
+      "origin_domain": "leaf-a",
+      "origin_seq": 5,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap_pending"
+      }
+    },
+    {
+      "kind": "tick",
+      "now": 8599,
+      "outcome": {
+        "result": "ticked"
+      },
+      "after": {
+        "stopped_reason": "export_gap_pending"
+      }
+    },
+    {
+      "kind": "tick",
+      "now": 8600,
+      "outcome": {
+        "result": "ticked"
+      },
+      "after": {
+        "stopped_reason": "export_hole_unexplained",
+        "export_checkpoint": 3,
+        "cursors": {
+          "leaf-a": 3
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Local logs
+*.log
+
+# Pinned TLA+ Tools jar, extracted by `make install-tla`.
+tools/tla/tla2tools.jar
+tools/tla/tla2tools.jar.tmp
+
+# TLC model-checking output.
+specs/states/
+states/
+*.toolbox/
+
+# Gated TLC run records (tools/tla/tlc_gate.py).
+build/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS noise
+.DS_Store

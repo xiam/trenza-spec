@@ -1,0 +1,52 @@
+{
+  "id": "standalone-example-3-unknown-application-type-valid",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "PROTOCOL.md Appendix B.3: the workflow step event. A reader that does not know the application type still checks the envelope and the signature and does not refuse the event (TRZ-FAM-189). stream_epoch is absent, so the position is epoch 1, sequence 7; content_type is absent, so it is application/json.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB0R2C8N5V7W1X3Y6Z9A4B5D",
+    "type": "com.example.wf:step.accepted",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "stream_id": "01JB0R0J4K6M8N0P2Q4R6S8T9V",
+    "producer_seq": 7,
+    "producer_time": "2026-12-02T21:14:03.250Z",
+    "correlation_id": "01JB0R0F1G3H5J7K9M1N3P5Q7R",
+    "payload": {
+      "workflow": "release",
+      "step": "build",
+      "outcome": "succeeded",
+      "attempt": 1
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "gvNtFYTEkGJCLRgTGrytodFpdUslRHDqkcuUyiXBlYDKNmQjGDfmZZxfymvAXtAWfSl_fkg9l89mRIX3dr1jBA"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "valid",
+    "type_class": "application",
+    "carriage": "accept",
+    "effective": {
+      "schema_minor": 0,
+      "actor_kind": null,
+      "position": [
+        "01JB0R0J4K6M8N0P2Q4R6S8T9V",
+        1,
+        7
+      ],
+      "content_type": "application/json",
+      "priority": 4,
+      "body": "payload"
+    }
+  }
+}

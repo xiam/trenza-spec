@@ -1,0 +1,47 @@
+{
+  "id": "ingress-source-non-default-port-unauthorized",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "Namespace matching requires exact authority equality: a source that names a port ('https://hooks.example.test:08443/...') has an authority different from a namespace declared without a port, so it matches nothing and the event is 403 source_unauthorized (PROTOCOL.md 15.3). Port-value canonicalization is SHOULD; the result is the same whether or not a bridge applies it.",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-4f21c9",
+      "source": "https://hooks.example.test:08443/hooks/gitlab",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": "source_unauthorized"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "identity-revision-rotation-to-own-historical-key",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A subject rotates to k3, then tries to rotate back to k2 — a key its own pin history already holds. A key belongs to one principal for all time and no key is ever pinned twice, so the second rotation is key_already_enrolled in Phase B, one sequence consumed (PROTOCOL.md §17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "key": "k3",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 3,
+        "key": "k3",
+        "credentials": "c1",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 4,
+      "signer_epoch": 3,
+      "key": "k2",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "key_already_enrolled",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "enrollment-hello-nonce-h-invalid-alphabet-rejected",
+  "category": "enrollment",
+  "shape": "enrollment-transcript",
+  "expected": "reject",
+  "description": "The preflight's nonce_h is spelled in standard base64: 22 characters, one of them the '+' that base64url does not have. Value domains are closed and are checked FIRST, so the BROKER - the side that received this message - refuses it with message_malformed and answers nothing: there is no record, no challenge, and nothing for the client to abort at (PROTOCOL.md 17.2.1, value domains).",
+  "anchor": "authority",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "client_time": "2026-09-07T12:00:07.000Z",
+  "channel": "offhost",
+  "attestation_status_max_age": 86400,
+  "keys": {
+    "authority": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+    },
+    "broker": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+    },
+    "candidate": {
+      "alg": "ed25519",
+      "key_id": "zzoX01T9NdNhT90qGw0QLpntYG5cou9kwQXRwI8pPpU",
+      "public_key": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"
+    }
+  },
+  "messages": [
+    {
+      "name": "EnrollHello",
+      "body": {
+        "nonce_h": "355Ij_2i7FGx_tofw6K_-+"
+      }
+    }
+  ],
+  "reject_reason": "message_malformed",
+  "credentials_before": [],
+  "credentials_after": [],
+  "tls_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+}

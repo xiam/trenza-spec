@@ -1,0 +1,9 @@
+{
+  "id": "federation-origin-facts-preserved",
+  "category": "federated-replay",
+  "description": "An event sourced by an aggregator preserves the original event_id, origin_broker_id, origin_seq, and producer_time; the aggregator adds only its own recv_seq and broker_time (SPECS.md 14.3).",
+  "expected": "accept",
+  "origin": {"event_id": "01JADZ8Q2K7B9V6X0M3F5R8TFE", "origin_broker_id": "01JADZBRKREAFAKM4P6R8S0V2W", "origin_seq": 512, "producer_time": "2026-09-04T18:00:00.000Z"},
+  "aggregator_local": {"recv_seq": 4096, "broker_time": "2026-09-04T18:00:00.250Z"},
+  "must_not_rewrite": ["event_id", "origin_broker_id", "origin_seq", "producer_time"]
+}

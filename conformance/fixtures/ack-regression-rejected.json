@@ -1,0 +1,7 @@
+{
+  "id": "ack-regression-rejected",
+  "category": "acknowledgement",
+  "description": "A recipient ack that regresses (processed -> delivered) is illegal; the ladder never regresses (SPECS.md 7, Monotone).",
+  "expected": "transition-invalid",
+  "sequence": ["delivered", "processed", "delivered"]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ingress-data-duplicate-member-rejected",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "A repeated member name has no canonical form. Many parsers silently keep only one of the values, and not always the same one, so two implementations could hash the same document differently: rule 0 rejects it (RFC 7493 section 2.3) with 400 malformed_cloudevent. The case can only be stated as the document TEXT - body_text - because a fixture value parsed from JSON can lose the duplicate (PROTOCOL.md 15.3 rule 0).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body_text": "{\"specversion\": \"1.0\", \"id\": \"gl-pipeline-dup1\", \"source\": \"https://hooks.example.test/hooks/gitlab\", \"type\": \"com.gitlab.pipeline.success\", \"data\": {\"status\": \"success\", \"status\": \"failed\"}}"
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "malformed_cloudevent"
+    }
+  }
+}

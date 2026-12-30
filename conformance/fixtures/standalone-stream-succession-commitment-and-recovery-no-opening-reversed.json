@@ -1,0 +1,175 @@
+{
+  "id": "standalone-stream-succession-commitment-and-recovery-no-opening-reversed",
+  "category": "standalone",
+  "shape": "standalone-stream",
+  "expected": "conflict-detected",
+  "description": "A's commitment to key_id(B) at 2, B's recovery at 3 and B's event at 4; no opening and no anchor. Minor 3: step 6, candidates A and B (TRZ-ENV-107). A's walk makes 2, 3 and 4 members; B's walk makes A's commitment and B's recovery refused-succession. B is subsumed by A and dropped (TRZ-ENV-099): provisional, provisional author A, members 2-4. Writer result, in this order: conformant. The events are held in the reverse storage order; every reader result is the same (TRZ-ENV-080, TRZ-ENV-119).",
+  "events": [
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2B0S000000000000000004",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 4,
+      "payload": {
+        "step": 4,
+        "variant": "0"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538",
+        "value": "P3M9zYjjr-yT3yhSX8OL8JVC7hTqAK1eiSenKjSBT4Xicr0wopNrqxMp7-yD1OBuzdqdUQ8GDPj2LT4qSaeKAg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2BRS000000000000000003",
+      "type": "key.succession",
+      "actor": {
+        "id": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 3,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "to": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538",
+        "value": "YasGkOG7vYY0yBABBztPt-1jXgnsHM61PtKaw0nkb4DZmR1837i1dMZ82S7mc7tXS8ZfsDhvx2DK3NewpfPaAg"
+      }
+    },
+    {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2ACS000000000000000002",
+      "type": "key.succession",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 2,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "next_key_id": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "Yl1QdZTedFNIdqndSedDr46Poya576T6Nohv0Yi7xgN6rYzhbtD2HVu7L3eu_ch_A5oNciLG4wTiCPVIWA8XDA"
+      }
+    }
+  ],
+  "outcome": {
+    "order": {
+      "01JB2S0000000000000000000S": [
+        "01JB2ACS000000000000000002",
+        "01JB2BRS000000000000000003",
+        "01JB2B0S000000000000000004"
+      ]
+    },
+    "gaps": [],
+    "conflicts": [
+      {
+        "kind": "actor",
+        "stream_id": "01JB2S0000000000000000000S"
+      }
+    ]
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:abcac18a60511a38287e8c86ad622d1d70836502da12d99f525614bc48d31fe9"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:e22824b554e89369d18991047230b47f08a2cb66268875747eec04ab698c8357"
+      },
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:2d3244082cb6831bcd29770f84a792ecae6c9269f2158f087c72fe8fd6542ad1"
+      }
+    ],
+    "cores": {
+      "sha256:abcac18a60511a38287e8c86ad622d1d70836502da12d99f525614bc48d31fe9": {
+        "event_id": "01JB2B0S000000000000000004",
+        "actor": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      },
+      "sha256:e22824b554e89369d18991047230b47f08a2cb66268875747eec04ab698c8357": {
+        "event_id": "01JB2BRS000000000000000003",
+        "actor": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg",
+        "signature": "valid",
+        "copies": [
+          1
+        ],
+        "disposition": "member"
+      },
+      "sha256:2d3244082cb6831bcd29770f84a792ecae6c9269f2158f087c72fe8fd6542ad1": {
+        "event_id": "01JB2ACS000000000000000002",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          2
+        ],
+        "disposition": "member"
+      }
+    },
+    "streams": {
+      "01JB2S0000000000000000000S": {
+        "authority": "provisional",
+        "step": 6,
+        "first_author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "member_test": "authenticated",
+        "order": [
+          "01JB2ACS000000000000000002",
+          "01JB2BRS000000000000000003",
+          "01JB2B0S000000000000000004"
+        ],
+        "gaps": [],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [
+          {
+            "core": "sha256:2d3244082cb6831bcd29770f84a792ecae6c9269f2158f087c72fe8fd6542ad1",
+            "event_id": "01JB2ACS000000000000000002",
+            "stream_epoch": 1,
+            "producer_seq": 2,
+            "form": "commitment",
+            "author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+            "commitment": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538"
+          },
+          {
+            "core": "sha256:e22824b554e89369d18991047230b47f08a2cb66268875747eec04ab698c8357",
+            "event_id": "01JB2BRS000000000000000003",
+            "stream_epoch": 1,
+            "producer_seq": 3,
+            "form": "recovery",
+            "author": "key:ed25519:-mLU3DYJV6Ej75jYvS8F5Zre6xyO33qzmpZHe4KZ0xg",
+            "commitment": null
+          }
+        ],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": []
+  }
+}

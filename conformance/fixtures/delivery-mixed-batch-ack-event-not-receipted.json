@@ -1,0 +1,118 @@
+{
+  "id": "delivery-mixed-batch-ack-event-not-receipted",
+  "category": "acknowledgement",
+  "shape": "delivery-trace",
+  "expected": "transition-valid",
+  "description": "One fetch selects an ordinary message and an `ack` event together. The batch authors exactly ONE receipt (for the message), positioned at the broker cursor's next value; the `ack`-event row is delivered with none and the cursor does not skip. Processing both authors one more receipt (the message's) and none for the `ack` event.",
+  "rows": [
+    {
+      "event": "msg-1",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    {
+      "event": "receipt-1",
+      "type": "ack",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    }
+  ],
+  "bound_bytes": 1000,
+  "next_producer_seq": 10,
+  "steps": [
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-1",
+      "batch": [
+        "msg-1",
+        "receipt-1"
+      ],
+      "projected_bytes": {
+        "msg-1": 300
+      },
+      "outcome": "answered",
+      "receipts": [
+        {
+          "event": "msg-1",
+          "state": "delivered",
+          "producer_seq": 10,
+          "bytes": 300,
+          "recipient": {
+            "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+          }
+        }
+      ],
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "receipt-1": "delivered"
+        },
+        "next_producer_seq": 11,
+        "unemitted": [
+          10
+        ],
+        "outbox_bytes": 300,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    },
+    {
+      "op": "ack",
+      "event": "receipt-1",
+      "ack": "processed",
+      "outcome": "advanced",
+      "receipts": [],
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "receipt-1": "processed"
+        },
+        "next_producer_seq": 11,
+        "unemitted": [
+          10
+        ],
+        "outbox_bytes": 300,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    },
+    {
+      "op": "ack",
+      "event": "msg-1",
+      "ack": "processed",
+      "projected_bytes": 310,
+      "outcome": "advanced",
+      "receipts": [
+        {
+          "event": "msg-1",
+          "state": "processed",
+          "producer_seq": 11,
+          "bytes": 310,
+          "recipient": {
+            "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+          }
+        }
+      ],
+      "after": {
+        "rows": {
+          "msg-1": "processed",
+          "receipt-1": "processed"
+        },
+        "next_producer_seq": 12,
+        "unemitted": [
+          10,
+          11
+        ],
+        "outbox_bytes": 610,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    }
+  ]
+}

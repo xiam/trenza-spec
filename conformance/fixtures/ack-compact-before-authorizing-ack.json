@@ -1,0 +1,9 @@
+{
+  "id": "ack-compact-before-authorizing-ack",
+  "category": "acknowledgement",
+  "description": "Compaction attempted after only 'delivered' (a recipient receipt, not a producer-durability ack) is illegal; only persisted_local (local policy) or replicated_upstream (upstream policy) authorizes compaction (SPECS.md 7.1).",
+  "expected": "transition-invalid",
+  "policy": "local",
+  "producer_state_at_compaction": "queued_client",
+  "recipient_state_at_compaction": "delivered"
+}

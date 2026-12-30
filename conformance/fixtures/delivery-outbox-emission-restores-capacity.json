@@ -1,0 +1,121 @@
+{
+  "id": "delivery-outbox-emission-restores-capacity",
+  "category": "acknowledgement",
+  "shape": "delivery-trace",
+  "expected": "transition-valid",
+  "description": "Only UN-EMITTED rows count: the emitter marking the oldest row emitted releases its bytes (REFERENCE.md 7.4, 12.1). A fetch refused outbox_full at 900 of 1000 bytes is retried with the SAME fetch_id (it was never used) after one emission frees 500 bytes, and is answered. Emitted rows never hold backpressure, so the lifetime total here (1,200 bytes) exceeds the bound without ever refusing.",
+  "rows": [
+    {
+      "event": "msg-1",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    {
+      "event": "msg-2",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      }
+    }
+  ],
+  "bound_bytes": 1000,
+  "next_producer_seq": 10,
+  "outbox_before": [
+    {
+      "producer_seq": 8,
+      "bytes": 500
+    },
+    {
+      "producer_seq": 9,
+      "bytes": 400
+    }
+  ],
+  "steps": [
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-1",
+      "batch": [
+        "msg-1"
+      ],
+      "projected_bytes": {
+        "msg-1": 300
+      },
+      "outcome": "outbox_full",
+      "refusal": {
+        "size": 900,
+        "bound": 1000,
+        "oldest_producer_seq": 8
+      },
+      "receipts": [],
+      "after": {
+        "rows": {
+          "msg-1": "entitled",
+          "msg-2": "entitled"
+        },
+        "next_producer_seq": 10,
+        "unemitted": [
+          8,
+          9
+        ],
+        "outbox_bytes": 900,
+        "fetch_ids_used": []
+      }
+    },
+    {
+      "op": "emit",
+      "outcome": "emitted",
+      "producer_seq": 8,
+      "after": {
+        "rows": {
+          "msg-1": "entitled",
+          "msg-2": "entitled"
+        },
+        "next_producer_seq": 10,
+        "unemitted": [
+          9
+        ],
+        "outbox_bytes": 400,
+        "fetch_ids_used": []
+      }
+    },
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-1",
+      "batch": [
+        "msg-1"
+      ],
+      "projected_bytes": {
+        "msg-1": 300
+      },
+      "outcome": "answered",
+      "receipts": [
+        {
+          "event": "msg-1",
+          "state": "delivered",
+          "producer_seq": 10,
+          "bytes": 300,
+          "recipient": {
+            "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+          }
+        }
+      ],
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "msg-2": "entitled"
+        },
+        "next_producer_seq": 11,
+        "unemitted": [
+          9,
+          10
+        ],
+        "outbox_bytes": 700,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    }
+  ]
+}

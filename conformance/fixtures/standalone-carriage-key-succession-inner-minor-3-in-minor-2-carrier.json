@@ -1,0 +1,57 @@
+{
+  "id": "standalone-carriage-key-succession-inner-minor-3-in-minor-2-carrier",
+  "category": "standalone",
+  "shape": "standalone-carriage",
+  "expected": "accept",
+  "description": "The broken-payload inner key.succession with a valid signature, now with its own schema_minor 3, in a carrier at schema_minor 2: row 5 uses the catalog of the carrier's minor, never the inner minor (TRZ-FAM-247), so the answer is accept.",
+  "input": {
+    "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 2,
+    "type": "standalone.event",
+    "actor": {
+      "kind": "service",
+      "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+    },
+    "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-12-02T21:20:00.000Z",
+    "routing": {
+      "scope": "group",
+      "target": {
+        "kind": "group",
+        "id": "ops"
+      }
+    },
+    "content_type": "application/json",
+    "context": {
+      "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+      "service": "backup-relay"
+    },
+    "payload": {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2AZS000000000000000001",
+      "type": "key.succession",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "schema_minor": 3,
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "Ym3HEsjJPpeuuyr1_4CiHI2tQQYe1pV3tgCXsx4qaqYax7srb2kEVp5cM6EFE7kCTZf0F_UReiB09HsgMsfzCg"
+      }
+    }
+  },
+  "outcome": {
+    "inner_signature": null
+  }
+}

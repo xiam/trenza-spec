@@ -1,0 +1,153 @@
+{
+  "id": "export-retention-interior-hole",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "An interior hole. The receiver finalized 5; the sweep deleted 6 and 7 and crashed; 8 and 9 had landed. The hole [6,7] lies strictly inside the control's range; acceptance advances leaf-a to 7 and 8, 9 finalize from the receiver's own landed copies (REFERENCE.md §14.2, §14.6 rule H).",
+  "expected": "transition-valid",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "leaf-a": 5
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "leaf-a",
+      "exporter_broker_id": "01JB000000000000000000000B",
+      "authority": {
+        "domain": "leaf-a",
+        "authority_keys": [
+          "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 5
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "leaf-a",
+        "exporter_broker_id": "01JB000000000000000000000B",
+        "export_stream": "trenza_fed_nrswczrnme",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT000000000000000000004G",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000B",
+          "domain": "leaf-a",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+            "public_key": "b9M6DHjwTm1nWnPXJLtFEtzucZGf8bAMPuNCJRvqNB8"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "GEa54ArSpUL0xPWo8PxeHC1S5ug_WlutzLyTOcDv1_4",
+            "digest": "sha256:ffbd0b14eda7dad6cf08da9c355fad2c8d34811ce74387cfa386bd32021f6177"
+          }
+        },
+        "body": {
+          "export_from": 5,
+          "export_to": 9,
+          "positions": [
+            {
+              "export_seq": 5,
+              "origin_domain": "leaf-a",
+              "origin_seq": 5
+            },
+            {
+              "export_seq": 6,
+              "origin_domain": "leaf-a",
+              "origin_seq": 6
+            },
+            {
+              "export_seq": 7,
+              "origin_domain": "leaf-a",
+              "origin_seq": 7
+            },
+            {
+              "export_seq": 8,
+              "origin_domain": "leaf-a",
+              "origin_seq": 8
+            },
+            {
+              "export_seq": 9,
+              "origin_domain": "leaf-a",
+              "origin_seq": 9
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "RlEuhWHyHIh-R4FXqmhaJFhuuxu3h805aWAB_5ablaI",
+          "digest": "sha256:3c3578431113a6c8f72b99d2d371ed972592dd0a9411abea8deca3c8796f7c68"
+        }
+      },
+      "outcome": {
+        "result": "stored"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 8,
+      "origin_domain": "leaf-a",
+      "origin_seq": 8,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      },
+      "after": {
+        "hole": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT000000000000000000004G"
+      ],
+      "operator": "ops@agg",
+      "note": "interior hole",
+      "outcome": {
+        "result": "accepted",
+        "advanced": {
+          "leaf-a": 7
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 8,
+      "origin_domain": "leaf-a",
+      "origin_seq": 8,
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 8
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 9,
+      "origin_domain": "leaf-a",
+      "origin_seq": 9,
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 9
+      },
+      "after": {
+        "cursors": {
+          "leaf-a": 9
+        },
+        "export_checkpoint": 9
+      }
+    }
+  ]
+}

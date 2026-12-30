@@ -1,0 +1,210 @@
+{
+  "id": "http-query-attachment-metadata",
+  "category": "http-binding",
+  "shape": "http-exchange",
+  "expected": "accept",
+  "description": "A query returns an event's attachment metadata exactly as the envelope carries it: digest is the {alg, value} object of PROTOCOL.md 11.2, with byte_length and media_type, and never the bytes. A sourced body-less entry names its origin domain and no actor or host (HTTP-BINDING.md 8.5; PROTOCOL.md 11.2, 13.2, 13.4).",
+  "requirements": [
+    "TRZ-HTTP-130",
+    "TRZ-HTTP-129"
+  ],
+  "broker": {
+    "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "domain": "leaf-a",
+    "base_url": "https://broker.example.test:7443/trenza",
+    "generations": [
+      "v1"
+    ],
+    "delivery": {
+      "now": "2026-12-02T18:10:00.000Z",
+      "ack_wait_seconds": 30,
+      "max_deliver": 5,
+      "fetch_retry_horizon_seconds": 600,
+      "replay_horizon_seconds": 86400,
+      "max_clock_skew_seconds": 60
+    },
+    "history_floor_recv_seq": 4200
+  },
+  "credentials": {
+    "r-h1": {
+      "actor_id": "01JADZRCPTAKM4P6R8S0V2W4XA",
+      "actor_kind": "agent",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "credential_id": "01JADZCREDAKM4P6R8S0V2W4XA",
+      "credential_state": "active",
+      "principal_state": "pinned"
+    }
+  },
+  "envelopes": {
+    "q8": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V08",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 3,
+      "producer_seq": 25,
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "context": {
+        "host_id": "01JADZH0STPKM4P6R8S0V2W4XP",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "direct",
+        "target": {
+          "kind": "actor",
+          "id": "01JADZRCPTAKM4P6R8S0V2W4XA"
+        }
+      },
+      "content_type": "text/markdown",
+      "payload": "hello 8",
+      "origin_domain": "leaf-a",
+      "origin_seq": 4208,
+      "broker_time": "2026-12-02T18:08:00.000Z",
+      "recv_seq": 4208
+    }
+  },
+  "deliveries": [
+    {
+      "event": "q8",
+      "recipient": {
+        "principal": "01JADZRCPTAKM4P6R8S0V2W4XA"
+      },
+      "recv_seq": 4208,
+      "state": "processed",
+      "attempt": 1
+    }
+  ],
+  "projection": [
+    {
+      "detail": "envelope",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V07",
+      "stream_id": "01JADZSTRMRKM4P6R8S0V2W4XZ",
+      "stream_epoch": 3,
+      "producer_seq": 24,
+      "core_digest": "sha256:0707070707070707070707070707070707070707070707070707070707070707",
+      "origin_seq": 4207,
+      "broker_time": "2026-12-02T18:07:00.000Z",
+      "origin_domain": "leaf-a",
+      "recv_seq": 4207,
+      "actor_id": "01JADZRCPTAKM4P6R8S0V2W4XA",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "actor_kind": "agent",
+      "producer_time": "2026-12-02T18:04:10.000Z",
+      "type": "message",
+      "content_type": "text/markdown",
+      "routing_scope": "direct",
+      "routing_target": {
+        "kind": "actor",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "producer_label": "claude",
+      "subject": "deploy-7",
+      "attachments": [
+        {
+          "digest": {
+            "alg": "sha-256",
+            "value": "q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA"
+          },
+          "byte_length": 5242880,
+          "media_type": "application/x-ndjson"
+        }
+      ]
+    },
+    {
+      "detail": "body-less",
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V08",
+      "stream_id": "01JADZSTRMRKM4P6R8S0V2W4XZ",
+      "stream_epoch": 3,
+      "producer_seq": 25,
+      "core_digest": "sha256:0808080808080808080808080808080808080808080808080808080808080808",
+      "origin_seq": 4208,
+      "broker_time": "2026-12-02T18:08:00.000Z",
+      "origin_domain": "hub-b",
+      "recv_seq": 4208
+    }
+  ],
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/trenza/v1/query",
+        "headers": {
+          "Authorization": "Bearer {{credential:r-h1}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "filter": {
+            "stream_id": "01JADZSTRMRKM4P6R8S0V2W4XZ"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "entries": [
+            {
+              "detail": "envelope",
+              "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V07",
+              "stream_id": "01JADZSTRMRKM4P6R8S0V2W4XZ",
+              "stream_epoch": 3,
+              "producer_seq": 24,
+              "core_digest": "sha256:0707070707070707070707070707070707070707070707070707070707070707",
+              "origin_seq": 4207,
+              "broker_time": "2026-12-02T18:07:00.000Z",
+              "origin_domain": "leaf-a",
+              "recv_seq": 4207,
+              "actor_id": "01JADZRCPTAKM4P6R8S0V2W4XA",
+              "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+              "actor_kind": "agent",
+              "producer_time": "2026-12-02T18:04:10.000Z",
+              "type": "message",
+              "content_type": "text/markdown",
+              "routing_scope": "direct",
+              "routing_target": {
+                "kind": "actor",
+                "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+              },
+              "producer_label": "claude",
+              "subject": "deploy-7",
+              "attachments": [
+                {
+                  "digest": {
+                    "alg": "sha-256",
+                    "value": "q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA"
+                  },
+                  "byte_length": 5242880,
+                  "media_type": "application/x-ndjson"
+                }
+              ]
+            },
+            {
+              "detail": "body-less",
+              "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V08",
+              "stream_id": "01JADZSTRMRKM4P6R8S0V2W4XZ",
+              "stream_epoch": 3,
+              "producer_seq": 25,
+              "core_digest": "sha256:0808080808080808080808080808080808080808080808080808080808080808",
+              "origin_seq": 4208,
+              "broker_time": "2026-12-02T18:08:00.000Z",
+              "origin_domain": "hub-b",
+              "recv_seq": 4208
+            }
+          ],
+          "next_cursor": "{{cursor:c1}}",
+          "more": false
+        }
+      }
+    }
+  ]
+}

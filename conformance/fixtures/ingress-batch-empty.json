@@ -1,0 +1,35 @@
+{
+  "id": "ingress-batch-empty",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "accept",
+  "description": "An empty batch is valid and changes nothing: 200 with count 0 and no results (PROTOCOL.md 15.3, batches).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "outbox_capacity": 8,
+  "request": {
+    "content_type": "application/cloudevents-batch+json",
+    "body": []
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "count": 0,
+      "results": []
+    }
+  }
+}

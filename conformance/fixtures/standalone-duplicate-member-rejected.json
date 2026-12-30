@@ -1,0 +1,20 @@
+{
+  "id": "standalone-duplicate-member-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "The member name type occurs twice: a repeated member name is outside the closed JSON domain (TRZ-FAM-017, json_domain_violation), so neither rule set passes.",
+  "input_text": "{\"schema\": \"trenza.event\", \"schema_major\": 1, \"event_id\": \"01JB1A0D0P11CA7EMEMBER0000\", \"type\": \"com.example:door_opened\", \"type\": \"com.example:door_closed\", \"actor\": {\"id\": \"01JB1A0ACT0R2B4C6D8E0F2G4H\"}}",
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "application",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-FAM-017"
+  ]
+}

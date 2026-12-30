@@ -1,0 +1,36 @@
+{
+  "id": "event-schema-key-succession-minor-2-rejected",
+  "category": "event-schema",
+  "expected": "reject",
+  "reject_reason": "type_not_allowed_for_kind",
+  "grammar_reject": true,
+  "description": "The same full event at schema_minor 2: the allowed-types-per-kind table of minor 2 has no key.succession row, so the broker refuses it with type_not_allowed_for_kind (TRZ-FAM-250, TRZ-FAM-012).",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8K52",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 2,
+    "type": "key.succession",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-12-23T12:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+      "next_key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI"
+    }
+  }
+}

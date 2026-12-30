@@ -1,0 +1,29 @@
+{
+  "id": "standalone-broker-annotation-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "A standalone event with broker_time: a standalone writer never writes a broker or receiver annotation (TRZ-ENV-031). A carrier of it is refused with inner_event_annotated.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "com.example:door_opened",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    },
+    "broker_time": "2026-12-02T21:20:00.180Z"
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "application",
+    "carriage": "inner_event_annotated"
+  },
+  "violates": [
+    "TRZ-ENV-031"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "sig-es256-r-zero-rejected",
+  "category": "signature",
+  "expected": "reject",
+  "profile": "es256",
+  "description": "r = 0 is outside 1 <= r < n and is rejected on the scalar range, before any curve arithmetic (PROTOCOL.md 17.2.4).",
+  "key_record": {
+    "alg": "es256",
+    "key_id": "Z1W1MWfduTSNWKIhAz5sqRM0M8DvG-VBKKBTX-eNhCQ",
+    "public_key": "ApxG3aIgiuJSqsWHZwXGLSIlHwYrr2FxO0JKJkisYKlU"
+  },
+  "supported_algs": [
+    "ed25519",
+    "es256"
+  ],
+  "reject_reason": "signature_scalar_out_of_range",
+  "signed_core_excludes": [
+    "broker_sig",
+    "broker_time",
+    "core_digest",
+    "fed_path",
+    "origin_broker_id",
+    "origin_domain",
+    "origin_seq",
+    "recv_seq",
+    "sig"
+  ],
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TS1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 5,
+    "producer_time": "2026-09-04T18:23:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "subject": "urn:trenza:host:db-01",
+    "content_type": "text/plain",
+    "payload": "hi",
+    "sig": {
+      "alg": "es256",
+      "key_id": "Z1W1MWfduTSNWKIhAz5sqRM0M8DvG-VBKKBTX-eNhCQ",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuvFh9vTEIc2P7LIsi_4OMwgRlrkMUGYRsBIulCbgUBg"
+    }
+  }
+}

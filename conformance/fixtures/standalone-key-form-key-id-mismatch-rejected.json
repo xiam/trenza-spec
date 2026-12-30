@@ -1,0 +1,35 @@
+{
+  "id": "standalone-key-form-key-id-mismatch-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "A key-form actor.id whose sig.key_id names another key: sig.key_id is not the content-derived key_id of the id's KeyRecord, so the event is malformed (TRZ-ENV-042).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+    "type": "message",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "content_type": "text/plain",
+    "payload": "Nightly backup finished.",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "value": "C57OpJbZwZSjv_OhzFgeUe552jGtoFNotdJEvTpuLzyKOjLuNkSetk1JAB-xWUjy54oK-1YZLrfvCp6bu3XbDQ"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "format",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-ENV-042"
+  ]
+}

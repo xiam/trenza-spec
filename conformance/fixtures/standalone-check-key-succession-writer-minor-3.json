@@ -1,0 +1,113 @@
+{
+  "id": "standalone-check-key-succession-writer-minor-3",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "accept",
+  "description": "The same bytes and writer schema_minor 3: membership passes.",
+  "writer_context": {
+    "schema_minor": 3
+  },
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2ACS000000000000000001",
+    "type": "key.succession",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "stream_id": "01JB2S0000000000000000000S",
+    "producer_seq": 1,
+    "payload": {
+      "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+      "next_key_id": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "MHeNHmDtG6ACvb2m9bXmUuZjfsjKvri4G6bkqh9a_yO7zePJeSQQRAT-DO-GaeasvADGlZDmravi5VQnWwuUDw"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:a0ada391b3a226286c0f9f194687c6b48081d0dcb596f9d1520f63f59c9e21bb",
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          }
+        ]
+      }
+    ],
+    "cores": {
+      "sha256:a0ada391b3a226286c0f9f194687c6b48081d0dcb596f9d1520f63f59c9e21bb": {
+        "event_id": "01JB2ACS000000000000000001",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": "member"
+      }
+    },
+    "streams": {
+      "01JB2S0000000000000000000S": {
+        "authority": "authenticated",
+        "step": 2,
+        "first_author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "member_test": "authenticated",
+        "order": [
+          "01JB2ACS000000000000000001"
+        ],
+        "gaps": [],
+        "local_findings": [],
+        "duplicates": [],
+        "successions": [
+          {
+            "core": "sha256:a0ada391b3a226286c0f9f194687c6b48081d0dcb596f9d1520f63f59c9e21bb",
+            "event_id": "01JB2ACS000000000000000001",
+            "stream_epoch": 1,
+            "producer_seq": 1,
+            "form": "commitment",
+            "author": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+            "commitment": "av3P0s-qnPXGzuSHuJD5K7afQa15BRBBZvUMOm56538"
+          }
+        ],
+        "forks": [],
+        "candidates": []
+      }
+    },
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

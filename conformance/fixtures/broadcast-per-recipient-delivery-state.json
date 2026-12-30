@@ -1,0 +1,9 @@
+{
+  "id": "broadcast-per-recipient-delivery-state",
+  "category": "broadcast-fanout",
+  "description": "A group broadcast with known membership creates independently trackable delivery state per intended recipient (SPECS.md 6.2).",
+  "expected": "accept",
+  "routing": {"scope": "group", "target": {"kind": "group", "id": "01JADZGRPAKM4P6R8S0V2W4X3Q"}},
+  "membership": ["agentA", "agentB", "agentC"],
+  "expected_delivery_states": {"agentA": "delivered", "agentB": "delivered", "agentC": "delivered"}
+}

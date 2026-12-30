@@ -1,0 +1,57 @@
+{
+  "id": "event-schema-authority-attestation-es256-broker-key",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "An authority.attestation attesting an es256 broker key. Broker and authority keys are ed25519 in v1 so a bootstrap client can verify a challenge, a token and a genesis revision before any algorithm negotiation; es256 is optional for principal keys only (PROTOCOL.md 17.2.1, 17.2.4).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "key_alg_not_ed25519",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZEVATTE00000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "authority.attestation",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 15,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "es256",
+        "key_id": "Z1W1MWfduTSNWKIhAz5sqRM0M8DvG-VBKKBTX-eNhCQ",
+        "public_key": "ApxG3aIgiuJSqsWHZwXGLSIlHwYrr2FxO0JKJkisYKlU"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "yaanUdCf2zutXVwKqlYgJroQYk5e7gEMeuJ6TopInz17VL0APmBJpbxYX9Srq9-QpbwzPBB_MA9hj63mMyH4Dw"
+      }
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "y53Whf1jy5YvYZTBrZAcxYgQtEwf-xYfpmmkn2E5ExkhgwuGLOXf0KPxSN2bBlRh6Dh_SHmYnq_tn6ucUnh0AQ"
+    }
+  }
+}

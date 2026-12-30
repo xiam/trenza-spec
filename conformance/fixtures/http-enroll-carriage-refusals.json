@@ -1,0 +1,170 @@
+{
+  "id": "http-enroll-carriage-refusals",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "accept",
+  "description": "Refusals of the carriage, in the check order of HTTP-BINDING.md 9.6: GET on a message path is 405 with Allow: POST; /enroll/v1.1/request is 404 because generation v1.1 defines only the credential re-issuance paths; a text/plain body is 415 unsupported_media_type; a body above the 1 MiB transport ceiling is 413 request_too_large and is never read; a body that is not JSON is 400 message_malformed. None of them reaches the message, so the client then sends the EnrollRequest correctly and the enrollment completes.",
+  "requirements": [
+    "TRZ-HTTP-016",
+    "TRZ-HTTP-075",
+    "TRZ-HTTP-078",
+    "TRZ-HTTP-087",
+    "TRZ-HTTP-094",
+    "TRZ-BIND-012"
+  ],
+  "transcript": "enrollment-token-happy-path",
+  "broker": {
+    "generations": [
+      "v1",
+      "v1.1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "GET",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 405,
+        "headers": {
+          "Allow": "POST"
+        }
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1.1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 404
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "text/plain"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 415,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "unsupported_media_type"
+        }
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest",
+        "content_length": 1048577
+      },
+      "response": {
+        "status": 413,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "request_too_large"
+        }
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest",
+        "body_text": "actor_kind=agent"
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "message_malformed"
+        }
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "EnrollProof"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "EnrollResult"
+      }
+    }
+  ]
+}

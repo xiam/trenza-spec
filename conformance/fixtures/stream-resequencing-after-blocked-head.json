@@ -1,0 +1,101 @@
+{
+  "id": "stream-resequencing-after-blocked-head",
+  "category": "stream-identity",
+  "description": "The head entry (3, 18) failed Phase A permanently (sig_invalid): nothing was recorded and no successor could be admitted. After the fix the client opens epoch 4 with a signed stream.start at (4, 1) and re-signs the retained entries from (4, 2); the broker treats it as the ordinary (last_epoch + 1, 1) transition and no tombstone exists for the abandoned numbering (PROTOCOL.md 9, 10.2).",
+  "expected": "accept",
+  "registry_before": {
+    "key": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "store_label": "default"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "state": "live",
+    "last_epoch": 3,
+    "last_seq": 17
+  },
+  "blocked_head": {
+    "stream_epoch": 3,
+    "producer_seq": 18,
+    "phase_a_failure": "sig_invalid",
+    "recorded": false
+  },
+  "resequenced_from": [
+    {
+      "stream_epoch": 3,
+      "producer_seq": 19
+    }
+  ],
+  "inputs": [
+    {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V0S",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "stream.start",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 4,
+      "producer_seq": 1,
+      "producer_time": "2026-09-05T09:00:00.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "application/json",
+      "payload": {
+        "store_label": "default",
+        "protocol_capabilities": [
+          "v1"
+        ]
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "base64url-signature-current-key"
+      }
+    },
+    {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V0T",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 4,
+      "producer_seq": 2,
+      "producer_time": "2026-09-05T09:00:00.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "content_type": "text/plain",
+      "payload": "retained entry, re-signed",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "base64url-signature-current-key"
+      }
+    }
+  ],
+  "registry_after": {
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "last_epoch": 4,
+    "last_seq": 2
+  }
+}

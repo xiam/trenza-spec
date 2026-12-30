@@ -1,0 +1,51 @@
+{
+  "id": "identity-revision-root-rotation-equal-epoch-conflict",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "Two distinct root rotations at root epoch 2, each signed by the current root: the first admitted at the domain's broker wins, the second is identity_conflict — the root is inside the linearization (§17.2, §17.2.3).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "root",
+    "state": "pinned",
+    "key_epoch": 1,
+    "key": "r1",
+    "credential": "cr1",
+    "history_keys": []
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 2,
+      "signer_epoch": 1,
+      "key": "r2",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 2,
+        "key": "r2",
+        "credentials": "cr1",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "rotation",
+      "key_epoch": 2,
+      "signer_epoch": 1,
+      "key": "r2b",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "identity_conflict",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

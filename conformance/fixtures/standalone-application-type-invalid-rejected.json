@@ -1,0 +1,28 @@
+{
+  "id": "standalone-application-type-invalid-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "type wf:step.accepted contains ':' and its namespace has one label: application_type_invalid (TRZ-FAM-181).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "wf:step.accepted",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "invalid",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-FAM-181"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "standalone-check-type-without-namespace",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "accept",
+  "description": "The case type-without-namespace: type wf.trail.accept, signed. The reader accepts it (an unknown protocol type, TRZ-FAM-190); membership fails with reserved_type_name.",
+  "writer_context": {},
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB2AWS000000000000000000",
+    "type": "wf.trail.accept",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "FZJd_Cg4akMUCLFoMaCSN3MSfLmCbSoxgs-BIC_ulmQPHpdn2R63e_Ar4rVGNSS4lqleat_1Ucx-F0dWFqXQDQ"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:c23b0062700f0917ac2dfd1a43e8d84b58dde90807a6cad47de0cba2110b1d31",
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "fail",
+            "code": "reserved_type_name"
+          }
+        ]
+      }
+    ],
+    "cores": {
+      "sha256:c23b0062700f0917ac2dfd1a43e8d84b58dde90807a6cad47de0cba2110b1d31": {
+        "event_id": "01JB2AWS000000000000000000",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": null
+      }
+    },
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

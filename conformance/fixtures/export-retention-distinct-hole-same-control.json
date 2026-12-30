@@ -1,0 +1,182 @@
+{
+  "id": "export-retention-distinct-hole-same-control",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "One control, two distinct holes. 12 landed before its deletion, so the receiver meets hole [10,11] (accepted: audit row 1), finalizes 12, and later meets hole [13,13] under the same control (accepted: audit row 2). The accepted hole is part of the audit identity, so the second is not mistaken for a retry (REFERENCE.md §14.6 rule A).",
+  "expected": "transition-valid",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "dom-a": 99,
+      "dom-b": 199
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "hub-x",
+      "exporter_broker_id": "01JB000000000000000000000C",
+      "authority": {
+        "domain": "hub-x",
+        "authority_keys": [
+          "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 9
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "hub-x",
+        "exporter_broker_id": "01JB000000000000000000000C",
+        "export_stream": "trenza_fed_nb2welly",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT000000000000000000004M",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000C",
+          "domain": "hub-x",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+            "public_key": "Tn5I-12tcEY6CwsHm2PMocbTMSn0hQkxl0QtpXqqwuk"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q",
+            "digest": "sha256:e7eb30d0a3c6a3b8d1f059b4be2b57eb51be14f3e63deaa9dc7085c0b688e286"
+          }
+        },
+        "body": {
+          "export_from": 10,
+          "export_to": 14,
+          "positions": [
+            {
+              "export_seq": 10,
+              "origin_domain": "dom-a",
+              "origin_seq": 100
+            },
+            {
+              "export_seq": 11,
+              "origin_domain": "dom-a",
+              "origin_seq": 101
+            },
+            {
+              "export_seq": 12,
+              "origin_domain": "dom-b",
+              "origin_seq": 200
+            },
+            {
+              "export_seq": 13,
+              "origin_domain": "dom-b",
+              "origin_seq": 201
+            },
+            {
+              "export_seq": 14,
+              "origin_domain": "dom-a",
+              "origin_seq": 102
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+          "digest": "sha256:d1f7870eba66321e44f703b205be07f2d192c915373954a2c1291a18b41d0a1e"
+        }
+      },
+      "outcome": {
+        "result": "stored"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 12,
+      "origin_domain": "dom-b",
+      "origin_seq": 200,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      },
+      "after": {
+        "hole": [
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT000000000000000000004M"
+      ],
+      "operator": "ops@agg",
+      "note": "hole 1",
+      "outcome": {
+        "result": "accepted",
+        "advanced": {
+          "dom-a": 101
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 12,
+      "origin_domain": "dom-b",
+      "origin_seq": 200,
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 12
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 14,
+      "origin_domain": "dom-a",
+      "origin_seq": 102,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      },
+      "after": {
+        "hole": [
+          13,
+          13
+        ]
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT000000000000000000004M"
+      ],
+      "operator": "ops@agg",
+      "note": "hole 2",
+      "outcome": {
+        "result": "accepted",
+        "advanced": {
+          "dom-b": 201
+        }
+      },
+      "after": {
+        "audit_rows": 2,
+        "export_checkpoint": 13
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 14,
+      "origin_domain": "dom-a",
+      "origin_seq": 102,
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 14
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "event-schema-authority-event-attestation-pre-activation-rejected",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "The broker holds two attestations: the current one naming its first key, and a second naming a NEW key whose not_before is still in the future at broker_time. The event is signed with that new key. An attestation that has not activated is not a candidate, so the effective attestation is still the first one and the pin is still the first key: this fails Phase A as an ordinary signature failure, not as an authority question. Pre-publishing the next attestation is how a rotation is staged, and staging it never moves the pin early (PROTOCOL.md 9, 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "sig_invalid",
+  "authority_actor_id": "01JADZATHRTY00000000000000",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "attestations": [
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-09-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "bukRdHDOfnCZjeDjey2RJFERjkZMig4sj45-TISYLgwJvRH5auYqhZ7hGxnZpRyjYVrhGoMFr4MvgtpjuN8xDQ"
+      }
+    },
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LvGb7xxrSRr4iAkk9fSMvxWNve6oGr_ZRTJG7PxlwtQ",
+        "public_key": "Q6ro673tuWlBXQILASERgCJyKld3WMX6iNzZ2KIRZTM"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-10-01T00:00:00.000Z",
+      "valid_until": "2026-12-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "uJKjS963bp_ldGhboPkLGjqAr_u6qAJZlZNqYjIUU-kuzUDAZLVQFWiQv1ZFPu82Mx364KE-4AzTjDJtQ7HWAQ"
+      }
+    }
+  ],
+  "input": {
+    "event_id": "01JADZEVATPRX0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "enrollment.decision",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZBRKRAKM4P6R8S0V2W4XT"
+    },
+    "stream_id": "01JADZSTRMBRKR000000000000",
+    "stream_epoch": 1,
+    "producer_seq": 24,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-broker"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "enrollment_id": "01JADZENRA0000000000000000",
+      "decision": "approve",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "delegation": [
+        "device"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "LvGb7xxrSRr4iAkk9fSMvxWNve6oGr_ZRTJG7PxlwtQ",
+      "value": "Yat3ruCra9JrjS5QwQIp7fffQfM1YHLb6-lRU_QP2qSdbRUaeeZEi-kxOlUuxZ8bLl4gEeXlXqpbR0JEuXr-Ag"
+    }
+  }
+}

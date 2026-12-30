@@ -1,0 +1,39 @@
+{
+  "id": "event-schema-answer-missing-causation",
+  "category": "event-schema",
+  "description": "An answer without causation_id (the question it answers) is rejected (event-schemas.md, directives family).",
+  "expected": "reject",
+  "reject_reason": "answer_missing_causation_id",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TA2",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "answer",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 9,
+    "producer_time": "2026-09-04T18:21:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "direct",
+      "target": {
+        "kind": "actor",
+        "id": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      }
+    },
+    "content_type": "application/json",
+    "payload": {
+      "text": "yes"
+    }
+  },
+  "grammar_reject": true
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ingress-template-result-invalid-uri",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "A template result is held to the SAME closed URI profile as a resolved source: this policy derives '<source>#d-17', which carries a fragment, so the event is 400 malformed_cloudevent and nothing is committed - a derived principal URI is never allowed to be one the id grammar would reject (PROTOCOL.md 15.3, one URI profile) (deferred: PROTOCOL.md 20.1, on_behalf_of templates; v1 has no normative text for it).",
+  "policy": {
+    "name": "door-hub-fragment-template",
+    "kind": "device",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hub.example.test",
+        "path_prefix": "/devices"
+      }
+    ],
+    "base_uri": "https://hub.example.test/devices/",
+    "type_map": {
+      "com.example.door.unlock": "external.intent"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "max_event_bytes": 4096,
+    "on_behalf_of_template": "{source}#{deviceid}"
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body": {
+      "specversion": "1.0",
+      "id": "door-7c19",
+      "source": "https://hub.example.test/devices/front-door",
+      "type": "com.example.door.opened",
+      "subject": "front-door",
+      "deviceid": "d-17"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "malformed_cloudevent"
+    }
+  }
+}

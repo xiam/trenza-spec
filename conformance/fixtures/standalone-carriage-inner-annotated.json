@@ -1,0 +1,84 @@
+{
+  "id": "standalone-carriage-inner-annotated",
+  "category": "standalone",
+  "shape": "standalone-carriage",
+  "expected": "reject",
+  "description": "The inner event is a full event taken from a broker's log, with broker annotations: inner_event_annotated (row 3, TRZ-FAM-226).",
+  "reject_reason": "inner_event_annotated",
+  "input": {
+    "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 2,
+    "type": "standalone.event",
+    "actor": {
+      "kind": "service",
+      "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+    },
+    "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-12-02T21:20:00.000Z",
+    "routing": {
+      "scope": "group",
+      "target": {
+        "kind": "group",
+        "id": "ops"
+      }
+    },
+    "content_type": "application/json",
+    "context": {
+      "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+      "service": "backup-relay"
+    },
+    "payload": {
+      "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TS1",
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "schema_minor": 0,
+      "type": "message",
+      "actor": {
+        "kind": "agent",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      },
+      "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+      "stream_epoch": 1,
+      "producer_seq": 5,
+      "producer_time": "2026-09-04T18:23:00.000Z",
+      "context": {
+        "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+        "harness": "claude",
+        "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+      },
+      "routing": {
+        "scope": "host"
+      },
+      "subject": "urn:trenza:host:db-01",
+      "content_type": "text/plain",
+      "payload": "hi",
+      "origin_broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "origin_domain": "LEAF-A",
+      "origin_seq": 8801,
+      "broker_time": "2026-09-04T18:23:00.180Z",
+      "recv_seq": 4096,
+      "fed_path": [
+        "LEAF-A",
+        "AGG"
+      ],
+      "core_digest": "sha256:848cf9a2309da5b25b508348e3efe336edd867bcca476e9b19de962669f8dcb0",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "wyNikmj5O2QaPs8UdopoMgTJl8GebRyJXCc1VenKQIAX0ZfKJMxjtOO3Pbr4KVmASadxCXcXJylBswkNu1UdBA"
+      },
+      "broker_sig": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "value": "LicN-rC1tW5mLp_clyXa-BScj2URIBAlscb7Agh-ewEwBRVJX8Jg5mRepK6uoZx-NcXPjyyEMZVT2guJj_P7Cg"
+      }
+    }
+  },
+  "outcome": {
+    "inner_signature": "unverifiable"
+  }
+}

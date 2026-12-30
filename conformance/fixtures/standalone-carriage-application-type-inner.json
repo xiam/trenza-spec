@@ -1,0 +1,62 @@
+{
+  "id": "standalone-carriage-application-type-inner",
+  "category": "standalone",
+  "shape": "standalone-carriage",
+  "expected": "accept",
+  "description": "The inner event has an application type (PROTOCOL.md Appendix B.3). The broker does not refuse it for its type (TRZ-FAM-232).",
+  "standalone_form": "standalone-example-3-unknown-application-type-valid",
+  "input": {
+    "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 2,
+    "type": "standalone.event",
+    "actor": {
+      "kind": "service",
+      "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+    },
+    "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-12-02T21:20:00.000Z",
+    "routing": {
+      "scope": "group",
+      "target": {
+        "kind": "group",
+        "id": "ops"
+      }
+    },
+    "content_type": "application/json",
+    "context": {
+      "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+      "service": "backup-relay"
+    },
+    "payload": {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB0R2C8N5V7W1X3Y6Z9A4B5D",
+      "type": "com.example.wf:step.accepted",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB0R0J4K6M8N0P2Q4R6S8T9V",
+      "producer_seq": 7,
+      "producer_time": "2026-12-02T21:14:03.250Z",
+      "correlation_id": "01JB0R0F1G3H5J7K9M1N3P5Q7R",
+      "payload": {
+        "workflow": "release",
+        "step": "build",
+        "outcome": "succeeded",
+        "attempt": 1
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "gvNtFYTEkGJCLRgTGrytodFpdUslRHDqkcuUyiXBlYDKNmQjGDfmZZxfymvAXtAWfSl_fkg9l89mRIX3dr1jBA"
+      }
+    }
+  },
+  "outcome": {
+    "inner_signature": "valid"
+  }
+}

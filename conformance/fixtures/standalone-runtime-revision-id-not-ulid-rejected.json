@@ -1,0 +1,33 @@
+{
+  "id": "standalone-runtime-revision-id-not-ulid-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "A runtime.revision whose revision_id is not a ULID (TRZ-FAM-080, TRZ-FAM-196).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "runtime.revision",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    },
+    "payload": {
+      "revision_id": "rev-1",
+      "vendor": "anthropic",
+      "model": "claude"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "format",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-FAM-196"
+  ]
+}

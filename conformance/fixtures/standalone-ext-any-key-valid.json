@@ -1,0 +1,31 @@
+{
+  "id": "standalone-ext-any-key-valid",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "ext keyed by the application's namespace and by a name that is not a namespace: a reader does not refuse an ext key (TRZ-FAM-191, TRZ-FAM-192).",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB1A0M1N1MA1E5E7NT5F1VE5",
+    "type": "com.example:door_opened",
+    "actor": {
+      "id": "01JB1A0ACT0R2B4C6D8E0F2G4H"
+    },
+    "ext": {
+      "com.example": {
+        "zone": "lobby"
+      },
+      "note": "manual"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "unsigned",
+    "type_class": "application",
+    "carriage": "accept"
+  }
+}

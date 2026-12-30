@@ -1,0 +1,9 @@
+{
+  "id": "dedup-beyond-horizon-quarantine",
+  "category": "deduplication",
+  "description": "An event older than the automatic replay horizon is quarantined: it stays locally visible but is neither silently discarded nor automatically replayed without an explicit operator policy (SPECS.md 10.4).",
+  "expected": "quarantine",
+  "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TQ0",
+  "age_days": 45,
+  "replay_horizon_days": 30
+}

@@ -1,0 +1,81 @@
+{
+  "id": "http-reissue-replay-after-connection-loss-rejected",
+  "category": "http-binding",
+  "shape": "http-enrollment",
+  "expected": "reject",
+  "description": "A lost CredentialResult with the connection lost: the identical CredentialProof is valid only on the connection that its nonce_b was issued on, so on a new connection it is 403 session_mismatch. The client runs a new re-issuance with fresh nonces instead (HTTP-BINDING.md 9.7).",
+  "requirements": [
+    "TRZ-HTTP-102",
+    "TRZ-HTTP-103",
+    "TRZ-BIND-025"
+  ],
+  "transcript": "credential-reissue-replay-after-restart-session-mismatch",
+  "broker": {
+    "generations": [
+      "v1"
+    ]
+  },
+  "credentials": {
+    "runner": {
+      "kind": "runtime",
+      "state": "valid"
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/credential_request",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialRequest"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "message": "CredentialChallenge"
+      }
+    },
+    {
+      "request": {
+        "conn": "c1",
+        "method": "POST",
+        "path": "/enroll/v1/credential_proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialProof"
+      },
+      "lost": "connection-closed"
+    },
+    {
+      "request": {
+        "conn": "c2",
+        "method": "POST",
+        "path": "/enroll/v1/credential_proof",
+        "headers": {
+          "Authorization": "Bearer {{credential:runner}}",
+          "Content-Type": "application/json"
+        },
+        "message": "CredentialProof"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "error": "session_mismatch"
+        }
+      }
+    }
+  ]
+}

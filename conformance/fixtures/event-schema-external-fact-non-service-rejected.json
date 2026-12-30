@@ -1,0 +1,37 @@
+{
+  "id": "event-schema-external-fact-non-service-rejected",
+  "category": "event-schema",
+  "expected": "reject",
+  "reject_reason": "type_not_allowed_for_kind",
+  "grammar_reject": true,
+  "description": "The external bridge family is service-only (event-schemas.md, PROTOCOL.md 5): a human external.fact is rejected with type_not_allowed_for_kind. Only a service (a bridge or hub) admits discrete external events.",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB7",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.fact",
+    "actor": {
+      "kind": "human",
+      "id": "01JADZHMANAKM4P6R8S0V2W4X1"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "tool": "trenza-cli"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "x-1",
+      "source": "https://example.test/x",
+      "type": "com.example.thing"
+    }
+  }
+}

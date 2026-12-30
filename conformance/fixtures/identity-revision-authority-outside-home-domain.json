@@ -1,0 +1,34 @@
+{
+  "id": "identity-revision-authority-outside-home-domain",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "An attested broker of another domain rotates the subject: authority over a subject never crosses a domain — the subject's home is the domain of its genesis — so Phase A refuses authority_invalid (§17.2, §17.2.3).",
+  "expected": "reject",
+  "reject_reason": "authority_invalid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "publisher": "broker-other-domain",
+      "key": "k3",
+      "outcome": {
+        "phase": "A",
+        "result": "reject",
+        "reject_reason": "authority_invalid",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

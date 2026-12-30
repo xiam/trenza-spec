@@ -1,0 +1,49 @@
+{
+  "id": "identity-revision-self-revocation-lost-reply-receipt",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A self revocation commits but its reply is lost; the retry cannot be replayed because the credential it would return on is revoked — the next request's principal_suspended refusal is the receipt (§17.2).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "self",
+      "operation": "revocation",
+      "key_epoch": 3,
+      "signer_epoch": 2,
+      "retire": false,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "suspended",
+        "key_epoch": 3,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "live"
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "principal_suspended",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

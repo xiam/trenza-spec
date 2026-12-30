@@ -1,0 +1,10 @@
+{
+  "id": "broadcast-single-ack-not-collapsed",
+  "category": "broadcast-fanout",
+  "description": "One recipient's 'processed' ack must NOT be interpreted as covering the other recipients; collapsing per-recipient state into one ack is illegal (SPECS.md 6.2).",
+  "expected": "reject",
+  "reject_reason": "collapsed_broadcast_ack",
+  "membership": ["agentA", "agentB", "agentC"],
+  "processed_by": ["agentA"],
+  "illegally_marked_processed": ["agentB", "agentC"]
+}

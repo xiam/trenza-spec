@@ -1,0 +1,81 @@
+{
+  "id": "standalone-check-message-no-context",
+  "category": "standalone",
+  "shape": "standalone-check",
+  "expected": "accept",
+  "description": "The same bytes with an empty writer context: membership passes; intent is not-evaluated, missing_context.",
+  "writer_context": {},
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+    "type": "message",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "content_type": "text/plain",
+    "payload": "Nightly backup finished.",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "C57OpJbZwZSjv_OhzFgeUe552jGtoFNotdJEvTpuLzyKOjLuNkSetk1JAB-xWUjy54oK-1YZLrfvCp6bu3XbDQ"
+    }
+  },
+  "report": {
+    "events": [
+      {
+        "well_formed": true,
+        "read_as": "standalone",
+        "signature": "valid",
+        "core": "sha256:0e483872215df9919ea541120da1e18a08dbf29df34309685eac22f151a78e6a",
+        "writer": [
+          {
+            "check": "standalone_rules",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "annotation",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          },
+          {
+            "check": "membership",
+            "subject": null,
+            "verdict": "pass",
+            "code": null
+          }
+        ]
+      }
+    ],
+    "cores": {
+      "sha256:0e483872215df9919ea541120da1e18a08dbf29df34309685eac22f151a78e6a": {
+        "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+        "actor": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik",
+        "signature": "valid",
+        "copies": [
+          0
+        ],
+        "disposition": null
+      }
+    },
+    "streams": {},
+    "id_collisions": [],
+    "writer": [
+      {
+        "check": "intent",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "missing_context"
+      },
+      {
+        "check": "outside_format",
+        "subject": null,
+        "verdict": "not-evaluated",
+        "code": "outside_format"
+      }
+    ]
+  }
+}

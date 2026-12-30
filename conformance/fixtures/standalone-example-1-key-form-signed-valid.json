@@ -1,0 +1,32 @@
+{
+  "id": "standalone-example-1-key-form-signed-valid",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "PROTOCOL.md Appendix B.1: a minimal event signed with the key that its key-form actor.id embeds. The signed core is the whole event without sig (TRZ-ENV-038). The reader verifies it with no lookup (TRZ-ENV-041): valid.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+    "type": "message",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "content_type": "text/plain",
+    "payload": "Nightly backup finished.",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "C57OpJbZwZSjv_OhzFgeUe552jGtoFNotdJEvTpuLzyKOjLuNkSetk1JAB-xWUjy54oK-1YZLrfvCp6bu3XbDQ"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "pass",
+    "full_event_rules": "fail",
+    "well_formed": true,
+    "read_as": "standalone",
+    "signature": "valid",
+    "type_class": "format",
+    "carriage": "accept"
+  }
+}

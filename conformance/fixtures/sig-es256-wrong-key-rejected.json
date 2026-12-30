@@ -1,0 +1,59 @@
+{
+  "id": "sig-es256-wrong-key-rejected",
+  "category": "signature",
+  "expected": "reject",
+  "profile": "es256",
+  "description": "A well-formed es256 signature checked against a DIFFERENT well-formed es256 key: every profile rule passes and the verification is what fails. This is the one vector whose reject needs the curve arithmetic rather than the encoding rules (PROTOCOL.md 17.2.4).",
+  "key_record": {
+    "alg": "es256",
+    "key_id": "g_8Uh8M_zkQHx4a9q2LhAqIpedScjI5fefv7YkcG-7E",
+    "public_key": "AsEuuPrscg4Oike_2DBUPqeWcog_Og53xf--r7LYXAh4"
+  },
+  "supported_algs": [
+    "ed25519",
+    "es256"
+  ],
+  "reject_reason": "signature_invalid",
+  "signed_core_excludes": [
+    "broker_sig",
+    "broker_time",
+    "core_digest",
+    "fed_path",
+    "origin_broker_id",
+    "origin_domain",
+    "origin_seq",
+    "recv_seq",
+    "sig"
+  ],
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TS1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 5,
+    "producer_time": "2026-09-04T18:23:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "subject": "urn:trenza:host:db-01",
+    "content_type": "text/plain",
+    "payload": "hi",
+    "sig": {
+      "alg": "es256",
+      "key_id": "g_8Uh8M_zkQHx4a9q2LhAqIpedScjI5fefv7YkcG-7E",
+      "value": "00BgVSmACOEB0FJR6LqcKq_E25baktEx_uBl18c3dppuvFh9vTEIc2P7LIsi_4OMwgRlrkMUGYRsBIulCbgUBg"
+    }
+  }
+}

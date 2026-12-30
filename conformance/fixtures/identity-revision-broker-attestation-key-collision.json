@@ -1,0 +1,45 @@
+{
+  "id": "identity-revision-broker-attestation-key-collision",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "A new authority.attestation for an attested broker principal names a broker_key that a history this domain holds already binds (k9, another principal's): the key rule applies to every history — ordinary, broker and root, applied remote copies included — so the attestation is key_already_enrolled; a fresh key attests normally (§17.2, §17.2.3).",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "broker",
+    "state": "pinned",
+    "key_epoch": 1,
+    "key": "b1",
+    "credential": "cb1",
+    "other_keys": [
+      "k9"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "attest",
+      "key": "k9",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "key_already_enrolled",
+        "sequence_consumed": true
+      }
+    },
+    {
+      "kind": "attest",
+      "key": "b2",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "pinned",
+        "key_epoch": 2,
+        "key": "b2",
+        "credentials": "cb1",
+        "streams": "live"
+      }
+    }
+  ]
+}

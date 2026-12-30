@@ -1,0 +1,52 @@
+{
+  "id": "event-schema-identity-revision-root-rotation-missing-artifact",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "A rotation whose subject IS the domain authority principal but that carries neither grace_until nor the inner sig, signed by the current root like any root rotation. The root form is selected by the SUBJECT, never by the presence of its members: a root rotation must be the portable six-field artifact, so this is root_rotation_form_invalid rather than an ordinary rotation (PROTOCOL.md 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "root_rotation_form_invalid",
+  "grammar_reject": true,
+  "authority_actor_id": "01JADZATHRTY00000000000000",
+  "input": {
+    "event_id": "01JADZEVREVRM0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "identity.revision",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZATHRTY00000000000000"
+    },
+    "stream_id": "01JADZSTRMATHRTY0000000000",
+    "stream_epoch": 1,
+    "producer_seq": 31,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-authority"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "actor_id": "01JADZATHRTY00000000000000",
+      "key_epoch": 2,
+      "authority": "self",
+      "new_key": {
+        "alg": "ed25519",
+        "key_id": "38mvwEkONy-tIvT9RFOIv0KY5_7OecYzJcTzeT8_zkI",
+        "public_key": "vjtPldHYddcd0vrPbF5NpXwaLHnerZ4fxcO1wd5UwCI"
+      }
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+      "value": "H695DrXydR6C0DZWG6WXy6EFqdnrD8fFzXWPCYnk2DE14J6RoCkX8SDH8cXCUQCrlcvdxUqboQhVbUpW5ajfDA"
+    }
+  }
+}

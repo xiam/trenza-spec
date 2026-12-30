@@ -1,0 +1,53 @@
+{
+  "id": "egress-external-verbatim-absent-time",
+  "category": "bridge",
+  "shape": "bridge-egress",
+  "expected": "accept",
+  "description": "An external.* event delivered to a CloudEvents consumer is emitted as its STORED PAYLOAD, verbatim: omissions are preserved - the source sent no time, so none is materialized (producer_time is envelope-only) - and no attribute is added or re-derived from the lifted fields (PROTOCOL.md 15.3, egress).",
+  "event": {
+    "event_id": "01JADZEVTEGR01K4P6R8S0V2W4",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.fact",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCHBK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMHBK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-07T09:31:10.000Z",
+    "subject": "front-door",
+    "context": {
+      "host_id": "01JADZH0STHBK4P6R8S0V2W4X7",
+      "service": "device-hub",
+      "service_version": "2026.09",
+      "source_policy": "door-hub",
+      "time_source": "bridge",
+      "external_type": "com.example.door.opened"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "door-9f2c31",
+      "source": "https://hub.example.test/devices/front-door",
+      "type": "com.example.door.opened",
+      "subject": "front-door"
+    },
+    "on_behalf_of": {
+      "kind": "device",
+      "id": "https://hub.example.test/devices/front-door"
+    }
+  },
+  "cloudevent": {
+    "specversion": "1.0",
+    "id": "door-9f2c31",
+    "source": "https://hub.example.test/devices/front-door",
+    "type": "com.example.door.opened",
+    "subject": "front-door"
+  }
+}

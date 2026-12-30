@@ -1,0 +1,123 @@
+{
+  "id": "export-retention-origin-already-held-is-noop",
+  "category": "federated-replay",
+  "shape": "export-retention-trace",
+  "description": "Forward only. dom-a 100 reached this receiver by another path, so its cursor is already 100; for dom-a the accepted loss is a no-op (no rewind, no advance) while dom-b advances to 200 (PROTOCOL.md §14.4; REFERENCE.md §14.6 rule A).",
+  "expected": "transition-valid",
+  "receiver": {
+    "domain": "agg",
+    "now": 5000,
+    "cursors": {
+      "dom-a": 100,
+      "dom-b": 199
+    },
+    "controls": [],
+    "source": {
+      "exporter_domain": "hub-x",
+      "exporter_broker_id": "01JB000000000000000000000C",
+      "authority": {
+        "domain": "hub-x",
+        "authority_keys": [
+          "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q"
+        ],
+        "known": []
+      },
+      "incarnation": "01JE000000000000000000000N",
+      "pairing_id": "01JP000000000000000000000Z",
+      "export_checkpoint": 9
+    }
+  },
+  "steps": [
+    {
+      "kind": "control",
+      "control": {
+        "v": 1,
+        "kind": "trim",
+        "exporter_domain": "hub-x",
+        "exporter_broker_id": "01JB000000000000000000000C",
+        "export_stream": "trenza_fed_nb2welly",
+        "export_stream_incarnation": "01JE000000000000000000000N",
+        "control_id": "01JT000000000000000000004P",
+        "issued_at": "2026-10-09T01:00:00Z",
+        "attestation": {
+          "broker_id": "01JB000000000000000000000C",
+          "domain": "hub-x",
+          "broker_key": {
+            "alg": "ed25519",
+            "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+            "public_key": "Tn5I-12tcEY6CwsHm2PMocbTMSn0hQkxl0QtpXqqwuk"
+          },
+          "not_before": "2026-10-01T00:00:00Z",
+          "valid_until": "2027-10-01T00:00:00Z",
+          "sig": {
+            "key_id": "lGJHd9Q3mgyZ0pcnulX1AjjJj_o8PIoD-2BWG3z7u6Q",
+            "digest": "sha256:e7eb30d0a3c6a3b8d1f059b4be2b57eb51be14f3e63deaa9dc7085c0b688e286"
+          }
+        },
+        "body": {
+          "export_from": 10,
+          "export_to": 11,
+          "positions": [
+            {
+              "export_seq": 10,
+              "origin_domain": "dom-a",
+              "origin_seq": 100
+            },
+            {
+              "export_seq": 11,
+              "origin_domain": "dom-b",
+              "origin_seq": 200
+            }
+          ]
+        },
+        "sig": {
+          "key_id": "DjScf9UglyrUOIr82xFvgliPJMjYcXkrvgsv58g8k20",
+          "digest": "sha256:13f0315606485efe985e814c706f6aa0d134721d8003cb6b8fd86d6179b1c2ab"
+        }
+      },
+      "outcome": {
+        "result": "stored"
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 12,
+      "origin_domain": "dom-b",
+      "origin_seq": 201,
+      "outcome": {
+        "result": "stopped",
+        "reason": "export_gap"
+      }
+    },
+    {
+      "kind": "accept_gap",
+      "control_ids": [
+        "01JT000000000000000000004P"
+      ],
+      "operator": "ops@agg",
+      "note": "x",
+      "outcome": {
+        "result": "accepted",
+        "advanced": {
+          "dom-b": 200
+        }
+      },
+      "after": {
+        "cursors": {
+          "dom-a": 100,
+          "dom-b": 200
+        }
+      }
+    },
+    {
+      "kind": "message",
+      "export_seq": 12,
+      "origin_domain": "dom-b",
+      "origin_seq": 201,
+      "outcome": {
+        "result": "finalized",
+        "progress_floor": 12
+      }
+    }
+  ]
+}

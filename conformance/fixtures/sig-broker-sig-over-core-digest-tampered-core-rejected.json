@@ -1,0 +1,73 @@
+{
+  "id": "sig-broker-sig-over-core-digest-tampered-core-rejected",
+  "category": "signature",
+  "expected": "reject",
+  "reject_reason": "core_digest_mismatch",
+  "form": "federated",
+  "tampered_field": "payload",
+  "description": "A federated event with NO producer signature whose core was tampered with after acceptance. broker_sig still verifies \u2014 its message {event_id, core_digest, origin_domain, origin_seq, broker_time} did not change \u2014 but the core_digest recomputed from the received core no longer equals the digest the origin broker attested, so the peer rejects it. This is what makes federation tamper-evident when producer signatures are optional (PROTOCOL.md 4.7, 14.6, 17.2.3).",
+  "broker_public_key": {
+    "alg": "ed25519",
+    "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+    "value": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+  },
+  "broker_sig_covers": [
+    "event_id",
+    "core_digest",
+    "origin_domain",
+    "origin_seq",
+    "broker_time"
+  ],
+  "signed_core_excludes": [
+    "broker_sig",
+    "broker_time",
+    "core_digest",
+    "fed_path",
+    "origin_broker_id",
+    "origin_domain",
+    "origin_seq",
+    "recv_seq",
+    "sig"
+  ],
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TS1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "message",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 5,
+    "producer_time": "2026-09-04T18:23:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "subject": "urn:trenza:host:db-01",
+    "content_type": "text/plain",
+    "payload": "TAMPERED",
+    "origin_broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+    "origin_domain": "LEAF-A",
+    "origin_seq": 8801,
+    "broker_time": "2026-09-04T18:23:00.180Z",
+    "recv_seq": 4096,
+    "fed_path": [
+      "LEAF-A",
+      "AGG"
+    ],
+    "core_digest": "sha256:848cf9a2309da5b25b508348e3efe336edd867bcca476e9b19de962669f8dcb0",
+    "broker_sig": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "value": "LicN-rC1tW5mLp_clyXa-BScj2URIBAlscb7Agh-ewEwBRVJX8Jg5mRepK6uoZx-NcXPjyyEMZVT2guJj_P7Cg"
+    }
+  }
+}

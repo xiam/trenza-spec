@@ -1,0 +1,155 @@
+{
+  "id": "delivery-outbox-refused-decision-leaves-state-unchanged",
+  "category": "acknowledgement",
+  "shape": "delivery-trace",
+  "expected": "transition-valid",
+  "description": "At the bound a fetch, a `processed` ack and an enrollment commit are each refused with the typed outbox_full {size, bound, oldest un-emitted producer_seq} BEFORE anything is written: the rows keep their state (the acked row stays `delivered`, its token alive), no fetch record is written (the fetch_id stays unused), the broker cursor does not move and the outbox is untouched. The enrollment commit shares the same bound (REFERENCE.md 7.4).",
+  "rows": [
+    {
+      "event": "msg-1",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    {
+      "event": "msg-2",
+      "type": "message",
+      "recipient": {
+        "principal": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      }
+    }
+  ],
+  "bound_bytes": 1000,
+  "next_producer_seq": 10,
+  "outbox_before": [
+    {
+      "producer_seq": 8,
+      "bytes": 600
+    }
+  ],
+  "steps": [
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-1",
+      "batch": [
+        "msg-1"
+      ],
+      "projected_bytes": {
+        "msg-1": 300
+      },
+      "outcome": "answered",
+      "receipts": [
+        {
+          "event": "msg-1",
+          "state": "delivered",
+          "producer_seq": 10,
+          "bytes": 300,
+          "recipient": {
+            "principal": "01JADZAGENTAKM4P6R8S0V2W4X"
+          }
+        }
+      ],
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "msg-2": "entitled"
+        },
+        "next_producer_seq": 11,
+        "unemitted": [
+          8,
+          10
+        ],
+        "outbox_bytes": 900,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    },
+    {
+      "op": "fetch",
+      "fetch_id": "fetch-2",
+      "batch": [
+        "msg-2"
+      ],
+      "projected_bytes": {
+        "msg-2": 200
+      },
+      "outcome": "outbox_full",
+      "refusal": {
+        "size": 900,
+        "bound": 1000,
+        "oldest_producer_seq": 8
+      },
+      "receipts": [],
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "msg-2": "entitled"
+        },
+        "next_producer_seq": 11,
+        "unemitted": [
+          8,
+          10
+        ],
+        "outbox_bytes": 900,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    },
+    {
+      "op": "ack",
+      "event": "msg-1",
+      "ack": "processed",
+      "projected_bytes": 200,
+      "outcome": "outbox_full",
+      "refusal": {
+        "size": 900,
+        "bound": 1000,
+        "oldest_producer_seq": 8
+      },
+      "receipts": [],
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "msg-2": "entitled"
+        },
+        "next_producer_seq": 11,
+        "unemitted": [
+          8,
+          10
+        ],
+        "outbox_bytes": 900,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    },
+    {
+      "op": "enroll_commit",
+      "projected_bytes": 150,
+      "outcome": "outbox_full",
+      "refusal": {
+        "size": 900,
+        "bound": 1000,
+        "oldest_producer_seq": 8
+      },
+      "after": {
+        "rows": {
+          "msg-1": "delivered",
+          "msg-2": "entitled"
+        },
+        "next_producer_seq": 11,
+        "unemitted": [
+          8,
+          10
+        ],
+        "outbox_bytes": 900,
+        "fetch_ids_used": [
+          "fetch-1"
+        ]
+      }
+    }
+  ]
+}

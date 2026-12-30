@@ -1,0 +1,37 @@
+{
+  "id": "event-schema-bridge-fields-on-non-external-rejected",
+  "category": "event-schema",
+  "expected": "reject",
+  "reject_reason": "bridge_field_on_non_external",
+  "grammar_reject": true,
+  "description": "The bridge-only context fields are present iff the event is external.* (PROTOCOL.md 4.3): an ordinary service status carrying source_policy/time_source/external_type is rejected. Bridge context belongs only to the external bridge family.",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB9",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "status",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCAKM4P6R8S0V2W4X2"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "control-plane",
+      "source_policy": "webhook-hmac",
+      "time_source": "broker",
+      "external_type": "com.github.push"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "text": "indexing complete"
+    }
+  }
+}

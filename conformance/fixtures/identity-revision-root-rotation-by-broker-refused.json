@@ -1,0 +1,32 @@
+{
+  "id": "identity-revision-root-rotation-by-broker-refused",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "An attested broker rotates the root: the root rotates only through its own root-rotation form, so the broker's revision is authority_invalid (§17.2.3).",
+  "expected": "reject",
+  "reject_reason": "authority_invalid",
+  "subject": {
+    "kind": "root",
+    "state": "pinned",
+    "key_epoch": 1,
+    "key": "r1",
+    "credential": "cr1",
+    "history_keys": []
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "rotation",
+      "key_epoch": 2,
+      "publisher": "broker",
+      "key": "r2",
+      "outcome": {
+        "phase": "A",
+        "result": "reject",
+        "reject_reason": "authority_invalid",
+        "sequence_consumed": false
+      }
+    }
+  ]
+}

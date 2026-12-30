@@ -1,0 +1,40 @@
+{
+  "id": "identity-revision-suspended-then-retired",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "The second exit of the suspended state: the root retires a suspended subject (§17.2).",
+  "expected": "accept",
+  "subject": {
+    "kind": "ordinary",
+    "state": "suspended",
+    "key_epoch": 3,
+    "key": null,
+    "credential": null,
+    "history_keys": [
+      "k1",
+      "k2"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "revocation",
+      "key_epoch": 4,
+      "publisher": "root",
+      "retire": true,
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      },
+      "after": {
+        "state": "retired",
+        "key_epoch": 4,
+        "key": null,
+        "credentials": "revoked",
+        "streams": "retired"
+      }
+    }
+  ]
+}

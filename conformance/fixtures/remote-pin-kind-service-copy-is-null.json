@@ -1,0 +1,43 @@
+{
+  "id": "remote-pin-kind-service-copy-is-null",
+  "category": "federated-replay",
+  "shape": "remote-pin-copy",
+  "description": "Remote genesis of a service subject: the copy's actor_kind is SQL NULL too — the envelope's service kind coincides with the subject's and is still not copied, because it is the publishing broker's — and stays NULL through retirement and restart (REFERENCE.md §9.3, §14.2).",
+  "expected": "transition-valid",
+  "this_domain": "agg",
+  "steps": [
+    {
+      "kind": "genesis",
+      "home_domain": "leaf-a",
+      "actor_id": "01JA0000000000000000000028",
+      "envelope_actor_kind": "service",
+      "outcome": {
+        "result": "applied"
+      },
+      "after": {
+        "actor_kind": null,
+        "home_domain": "leaf-a"
+      }
+    },
+    {
+      "kind": "revocation",
+      "retire": true,
+      "outcome": {
+        "result": "applied"
+      },
+      "after": {
+        "actor_kind": null,
+        "state": "retired"
+      }
+    },
+    {
+      "kind": "restart",
+      "outcome": {
+        "result": "recovered"
+      },
+      "after": {
+        "actor_kind": null
+      }
+    }
+  ]
+}

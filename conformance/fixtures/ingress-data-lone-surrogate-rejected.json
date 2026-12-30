@@ -1,0 +1,33 @@
+{
+  "id": "ingress-data-lone-surrogate-rejected",
+  "category": "bridge",
+  "shape": "bridge-ingress",
+  "expected": "reject",
+  "description": "A lone surrogate is not well-formed Unicode and cannot be encoded as UTF-8, so the document has no canonical form: rule 0 rejects '\\udc00' with 400 malformed_cloudevent even though a JSON parser accepts the escape. The check runs on the PARSED string, and data is included (PROTOCOL.md 15.3 rule 0).",
+  "policy": {
+    "name": "gitlab-hooks",
+    "kind": "service",
+    "namespaces": [
+      {
+        "scheme": "https",
+        "authority": "hooks.example.test",
+        "path_prefix": "/hooks/gitlab"
+      }
+    ],
+    "routing": {
+      "scope": "domain"
+    },
+    "max_event_bytes": 4096,
+    "max_batch_members": 8
+  },
+  "request": {
+    "content_type": "application/cloudevents+json",
+    "body_text": "{\"specversion\": \"1.0\", \"id\": \"gl-pipeline-sur1\", \"source\": \"https://hooks.example.test/hooks/gitlab\", \"type\": \"com.gitlab.pipeline.success\", \"data\": {\"tag\": \"\\udc00\"}}"
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "malformed_cloudevent"
+    }
+  }
+}

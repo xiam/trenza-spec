@@ -1,0 +1,73 @@
+{
+  "id": "identity-revision-reserved-publish-survives-reissue-in-window",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "An ordinary publish over c1 is reserved and appended; before its acceptance transaction the enrollment responder re-issues the subject's credential (c2 minted, c1 revoked) and the broker crashes. The barrier finalizes the RECORDED decision — the fence was linearized at reservation time, before the re-issuance — so the record is accepted and its sequence consumed, never re-judged against the restart state; c1 is refused only afterwards and c2 publishes (§9 step 7, §17.2). Remove the re-issuance and the c1 refusal no longer holds: the trace fails.",
+  "expected": "transition-valid",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "append_only": true,
+      "outcome": {
+        "phase": "log",
+        "result": "appended",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "reissue",
+      "credential": "c2",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "crash",
+      "outcome": {
+        "phase": "crash",
+        "result": "pending",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "barrier",
+      "outcome": {
+        "phase": "barrier",
+        "result": "re-applied",
+        "sequence_consumed": true
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c1",
+      "outcome": {
+        "phase": "transport",
+        "result": "reject",
+        "reject_reason": "credential_revoked",
+        "sequence_consumed": false
+      }
+    },
+    {
+      "kind": "publish",
+      "credential": "c2",
+      "outcome": {
+        "phase": "B",
+        "result": "accept",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

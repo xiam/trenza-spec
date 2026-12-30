@@ -1,0 +1,57 @@
+{
+  "id": "standalone-carriage-key-succession-payload-broken-sig-invalid-minor-3",
+  "category": "standalone",
+  "shape": "standalone-carriage",
+  "expected": "reject",
+  "description": "Carriage table (TRZ-FAM-247), carrier at schema_minor 3, for a broker that supports minors 2 and 3. The inner key.succession: the payload schema is broken; a supported alg; the signature is invalid. Row 5 uses the catalog of the carrier's own schema_minor (TRZ-FAM-247): row 5 checks the key.succession payload schema of the catalog of minor 3. Answer: inner_event_malformed (row 5, before row 7).",
+  "reject_reason": "inner_event_malformed",
+  "input": {
+    "event_id": "01JB0S5D7F9G1H3J5K7M9N1P3Q",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 3,
+    "type": "standalone.event",
+    "actor": {
+      "kind": "service",
+      "id": "01JB0S0A2B4C6D8E0F2G4H6J8K"
+    },
+    "stream_id": "01JB0S0M3N5P7Q9R1S3T5V7W9X",
+    "stream_epoch": 1,
+    "producer_seq": 12,
+    "producer_time": "2026-12-02T21:20:00.000Z",
+    "routing": {
+      "scope": "group",
+      "target": {
+        "kind": "group",
+        "id": "ops"
+      }
+    },
+    "content_type": "application/json",
+    "context": {
+      "host_id": "01JB0S0B1C3D5E7F9G1H3J5K7M",
+      "service": "backup-relay"
+    },
+    "payload": {
+      "schema": "trenza.event",
+      "schema_major": 1,
+      "event_id": "01JB2AZS000000000000000001",
+      "type": "key.succession",
+      "actor": {
+        "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "stream_id": "01JB2S0000000000000000000S",
+      "producer_seq": 1,
+      "payload": {
+        "from": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+      },
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+        "value": "21YoRNYb97oiTRJg8-LhZNNmpuGvG1_v5fS1tIk8BYXWJ_Z7kz849Qu3Zxn8CBhVEwSemj1eqsG86laKa--pCg"
+      }
+    }
+  },
+  "outcome": {
+    "inner_signature": null
+  }
+}

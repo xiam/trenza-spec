@@ -1,0 +1,37 @@
+{
+  "id": "identity-revision-rotation-to-another-principals-key",
+  "category": "event-schema",
+  "shape": "identity-revision-trace",
+  "description": "The root rotates the subject to a key another principal's pin history holds (k9): every pin history the domain holds binds its keys to one principal for all time, so the rotation is key_already_enrolled in Phase B (PROTOCOL.md §17.2, §17.2.1 step 1).",
+  "expected": "reject",
+  "reject_reason": "key_already_enrolled",
+  "subject": {
+    "kind": "ordinary",
+    "state": "pinned",
+    "key_epoch": 2,
+    "key": "k2",
+    "credential": "c1",
+    "history_keys": [
+      "k1"
+    ],
+    "other_keys": [
+      "k9"
+    ]
+  },
+  "steps": [
+    {
+      "kind": "revision",
+      "route": "authority",
+      "operation": "rotation",
+      "key_epoch": 3,
+      "publisher": "root",
+      "key": "k9",
+      "outcome": {
+        "phase": "B",
+        "result": "reject",
+        "reject_reason": "key_already_enrolled",
+        "sequence_consumed": true
+      }
+    }
+  ]
+}

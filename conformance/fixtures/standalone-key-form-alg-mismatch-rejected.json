@@ -1,0 +1,35 @@
+{
+  "id": "standalone-key-form-alg-mismatch-rejected",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "reject",
+  "description": "A key-form ed25519 actor.id with sig.alg es256: sig.alg does not equal the alg of the id, so the event is malformed (TRZ-ENV-042). No signature result is established for an event that is not well-formed.",
+  "input": {
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "event_id": "01JB0Q6V7M3K8T2R5X9C4N1PZD",
+    "type": "message",
+    "actor": {
+      "id": "key:ed25519:TLWr9q15-_WrvMr8wmnYXNJlHtS4hbWGnyQa7fCluik"
+    },
+    "content_type": "text/plain",
+    "payload": "Nightly backup finished.",
+    "sig": {
+      "alg": "es256",
+      "key_id": "bmOk-cTEB4WF3kFu_uLTFSWzSwUQeBpsdB9Pt821WiU",
+      "value": "LyhJWPgXN8hngyLbj_4-wcrhhZ9Rmb_E4ksVQO8erBEKjB2jsslZfuX59avsEyGs2HjZ0h06KFtqrUFsFxXfzA"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "fail",
+    "well_formed": false,
+    "read_as": null,
+    "signature": null,
+    "type_class": "format",
+    "carriage": "inner_event_malformed"
+  },
+  "violates": [
+    "TRZ-ENV-042"
+  ]
+}

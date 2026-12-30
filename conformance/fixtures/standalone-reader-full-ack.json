@@ -1,0 +1,52 @@
+{
+  "id": "standalone-reader-full-ack",
+  "category": "standalone",
+  "shape": "standalone-event",
+  "expected": "accept",
+  "description": "A valid ack: well-formed for a reader under the full-event rules, refused as a standalone writer's output (exchange_only_type, TRZ-FAM-194) and as a carrier's inner event (inner_event_exchange_only).",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TA1",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "ack",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTBKM4P6R8S0V2W4Y"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 3,
+    "producer_time": "2026-09-04T18:20:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "codex",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "direct",
+      "target": {
+        "kind": "actor",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    "causation_id": "01JADZ8Q2K7B9V6X0M3F5R8T2C",
+    "content_type": "application/json",
+    "payload": {
+      "acked_event_id": "01JADZ8Q2K7B9V6X0M3F5R8T2C",
+      "state": "processed"
+    }
+  },
+  "outcome": {
+    "standalone_rules": "fail",
+    "full_event_rules": "pass",
+    "well_formed": true,
+    "read_as": "full-event",
+    "signature": "unsigned",
+    "type_class": "exchange-only",
+    "carriage": "inner_event_exchange_only"
+  },
+  "violates": [
+    "TRZ-FAM-194"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "stream-phase-b-permanent-reject-advances-seq",
+  "category": "stream-identity",
+  "description": "A bound, attributable, exactly-next-sequence candidate (3, 18) that fails a Phase B content check permanently (presence state not in online|idle|offline) records a rejected tombstone (event_id, producer_key, reason) and advances last_seq to 18, so the stream never wedges on an entry the client cannot re-sign; a retry of the same event_id gets the same rejection (PROTOCOL.md 9).",
+  "expected": "reject",
+  "reject_reason": "presence_invalid_state",
+  "grammar_reject": true,
+  "admission_phase": "B",
+  "permanent": true,
+  "registry_before": {
+    "key": {
+      "actor_id": "01JADZAGENTAKM4P6R8S0V2W4X",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "store_label": "default"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "state": "live",
+    "last_epoch": 3,
+    "last_seq": 17
+  },
+  "registry_after": {
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "last_epoch": 3,
+    "last_seq": 18,
+    "tombstone": "rejected"
+  },
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V14",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "presence",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 3,
+    "producer_seq": 18,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "state": "sleeping"
+    }
+  }
+}

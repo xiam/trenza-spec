@@ -1,0 +1,16 @@
+{
+  "schema": "trenza-tlc-probes/v1",
+  "module": "DeliveryResponder",
+  "mutations": [],
+  "reachability": [
+    {
+      "id": "R01",
+      "config": "DeliveryResponder",
+      "scenario": "Two stores at endpoint 1: the second fetch gets the held row and the endpoint processes it on the first attempt.",
+      "predicate": "st[1] = \"processed\" /\\ att[1] = 1 /\\ fid[1] = 1 /\\ ackEp[1] = 1 /\\ frEp[1] = 1 /\\ frEp[2] = 1 /\\ frSet[1] = {1} /\\ frSet[2] = {1}",
+      "fixtures": [
+        "direct-stream-two-stores-one-host-receipt"
+      ]
+    }
+  ]
+}

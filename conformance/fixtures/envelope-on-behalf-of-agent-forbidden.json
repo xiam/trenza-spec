@@ -1,0 +1,39 @@
+{
+  "id": "envelope-on-behalf-of-agent-forbidden",
+  "category": "envelope",
+  "description": "on_behalf_of.kind agent is forbidden: an agent is always a first-class enrolled principal, and one agent acting for another is directive/command correlation, not delegation (PROTOCOL.md 4.3).",
+  "expected": "reject",
+  "reject_reason": "delegated_agent_forbidden",
+  "grammar_reject": true,
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V0E",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "directive",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCAKM4P6R8S0V2W4X2"
+    },
+    "stream_id": "01JADZSTRMSKM4P6R8S0V2W4XV",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STBKM4P6R8S0V2W4XS",
+      "service": "control-plane",
+      "service_version": "2026.09"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "text": "stop"
+    },
+    "on_behalf_of": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    }
+  }
+}

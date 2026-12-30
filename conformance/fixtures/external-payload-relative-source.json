@@ -1,0 +1,56 @@
+{
+  "id": "external-payload-relative-source",
+  "category": "bridge",
+  "expected": "reject",
+  "reject_reason": "malformed_cloudevent",
+  "grammar_reject": true,
+  "description": "A stored source is the absolute URI the adapter minted: the dedup key, on_behalf_of.id, the retry identity and the payload all carry the same string, so a stored relative reference is malformed. The comparison of on_behalf_of.id with the payload's source does not apply, because the source does not have its valid form (PROTOCOL.md 9, 15.3).",
+  "input": {
+    "event_id": "01JADZEVTGH01K4P6R8S0V2W4X",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "external.fact",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZSRVCGHK4P6R8S0V2W4X7"
+    },
+    "stream_id": "01JADZSTRMGHK4P6R8S0V2W4X7",
+    "stream_epoch": 1,
+    "producer_seq": 2,
+    "producer_time": "2026-09-07T09:14:02.120Z",
+    "subject": "example/event-store#1284",
+    "context": {
+      "host_id": "01JADZH0STGHK4P6R8S0V2W4X7",
+      "service": "gitlab-bridge",
+      "service_version": "2026.09",
+      "source_policy": "gitlab-hooks",
+      "time_source": "source",
+      "external_type": "com.gitlab.pipeline.success",
+      "data_content_type": "application/json"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/cloudevents+json",
+    "payload": {
+      "specversion": "1.0",
+      "id": "gl-pipeline-4f21c9",
+      "source": "/hooks/gitlab/pipelines/1284",
+      "type": "com.gitlab.pipeline.success",
+      "subject": "example/event-store#1284",
+      "time": "2026-09-07T09:14:02.120Z",
+      "datacontenttype": "application/json",
+      "data": {
+        "project": "example/event-store",
+        "pipeline_id": 1284,
+        "ref": "main",
+        "status": "success"
+      }
+    },
+    "on_behalf_of": {
+      "kind": "service",
+      "id": "https://hooks.example.test/hooks/gitlab"
+    }
+  }
+}

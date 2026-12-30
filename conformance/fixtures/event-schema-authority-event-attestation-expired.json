@@ -1,0 +1,68 @@
+{
+  "id": "event-schema-authority-event-attestation-expired",
+  "category": "event-schema",
+  "expected": "reject",
+  "description": "A broker principal publishes an enrollment.decision while its attestation's [not_before, valid_until] window has already closed at broker_time. The envelope signature is perfectly valid - Phase A passes - and it is the AUTHORITY that fails: an expired attestation invalidates the broker's authority operations from that point, while pins it already committed keep their origin facts (PROTOCOL.md 17.2.3).",
+  "authority_key": {
+    "alg": "ed25519",
+    "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+    "public_key": "84FibkHnAn6kMb_jAJ6UvdJadGvuxGiUjWw8fF3JpUs"
+  },
+  "reject_reason": "authority_invalid",
+  "authority_actor_id": "01JADZATHRTY00000000000000",
+  "broker_time": "2026-09-07T12:00:05.000Z",
+  "attestations": [
+    {
+      "broker_id": "01JADZBRKRAKM4P6R8S0V2W4XT",
+      "broker_key": {
+        "alg": "ed25519",
+        "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+        "public_key": "dCK5iHWYBo4yxESKlJrbKQ0PTjW54BsO5fGh5gD-JnQ"
+      },
+      "domain": "LEAF-A",
+      "not_before": "2026-01-01T00:00:00.000Z",
+      "valid_until": "2026-06-01T00:00:00.000Z",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "__Ie16aOuOl4V413Plbjr9xWtG9dfwqaasBdfvCkCyA",
+        "value": "rrzmWtY3LJHU80f5p6mC_YHFcp_Cim7R-MwTkg4OGXV8bcowQJxm4IPi7Jp1S7lxh2YdDhXsZsDcMCEJmDU1Dw"
+      }
+    }
+  ],
+  "input": {
+    "event_id": "01JADZEVDECEX0000000000000",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "enrollment.decision",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZBRKRAKM4P6R8S0V2W4XT"
+    },
+    "stream_id": "01JADZSTRMBRKR000000000000",
+    "stream_epoch": 1,
+    "producer_seq": 7,
+    "producer_time": "2026-09-07T12:00:06.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "service": "trenza-broker"
+    },
+    "routing": {
+      "scope": "domain"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "enrollment_id": "01JADZENRA0000000000000000",
+      "decision": "approve",
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "delegation": [
+        "device"
+      ]
+    },
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "LJ0pIn5bzfOLglrVxw92R4sCFN5PjOW_IDU2_7PFhGI",
+      "value": "d8xkJTwx88bv8EBqBJ1VEQ1hmSWm9HbFeJymwe4B1wUHUTunIBzkHvxVvRmUQ9WxYAyLljaybRT18bEsUDz6AA"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "event-schema-ack-recipient-wrong-state-rejected",
+  "category": "event-schema",
+  "expected": "reject",
+  "reject_reason": "ack_recipient_state_invalid",
+  "grammar_reject": true,
+  "description": "`recipient` is valid only on `delivered` and `processed`: the other rungs (persisted_local, replicated_upstream, ...) are not per-recipient facts, and a recipient there would be read as one.",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8TC6",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 1,
+    "type": "ack",
+    "actor": {
+      "kind": "service",
+      "id": "01JADZBRKR0KM4P6R8S0V2W4XA"
+    },
+    "stream_id": "01JADZSTRMBRM4P6R8S0V2W4XB",
+    "stream_epoch": 1,
+    "producer_seq": 8,
+    "producer_time": "2026-10-09T10:00:08.000Z",
+    "context": {
+      "host_id": "01JADZH0STCKM4P6R8S0V2W4XT",
+      "service": "trenza-broker",
+      "service_version": "1.1"
+    },
+    "routing": {
+      "scope": "direct",
+      "target": {
+        "kind": "actor",
+        "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+      }
+    },
+    "causation_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+    "content_type": "application/json",
+    "payload": {
+      "acked_event_id": "01JADZ8Q2K7B9V6X0M3F5R8TB1",
+      "state": "persisted_local",
+      "recipient": {
+        "principal": "01JADZAGENTBKM4P6R8S0V2W4Y"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "event-schema-stream-start-unsigned",
+  "category": "event-schema",
+  "description": "A stream.start without sig is rejected in Phase A: stream.start, stream.end, identity.revision and group.membership are always-signed control events; a Phase A failure writes nothing and advances nothing (PROTOCOL.md 4.7, 9, 10.2).",
+  "expected": "reject",
+  "reject_reason": "control_event_unsigned",
+  "grammar_reject": true,
+  "admission_phase": "A",
+  "registry_after": "unchanged",
+  "input": {
+    "event_id": "01JADZ8Q2K7B9V6X0M3F5R8V0K",
+    "schema": "trenza.event",
+    "schema_major": 1,
+    "schema_minor": 0,
+    "type": "stream.start",
+    "actor": {
+      "kind": "agent",
+      "id": "01JADZAGENTAKM4P6R8S0V2W4X"
+    },
+    "stream_id": "01JADZSTRMAKM4P6R8S0V2W4XQ",
+    "stream_epoch": 1,
+    "producer_seq": 1,
+    "producer_time": "2026-09-05T09:00:00.000Z",
+    "context": {
+      "host_id": "01JADZH0STAKM4P6R8S0V2W4XR",
+      "harness": "claude",
+      "runtime_revision": "01JADZREVMD4P6R8S0V2W4XYZ2"
+    },
+    "routing": {
+      "scope": "host"
+    },
+    "content_type": "application/json",
+    "payload": {
+      "store_label": "default",
+      "protocol_capabilities": [
+        "v1"
+      ]
+    }
+  }
+}
